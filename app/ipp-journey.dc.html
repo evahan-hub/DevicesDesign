@@ -240,7 +240,7 @@ section.view.active{display:block}
 /* ---- drawer ---- */
 .scrim{position:fixed;inset:0;background:rgba(0,17,44,.38);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.22s;z-index:80}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,94vw);background:var(--panel);z-index:90;
+.drawer{position:fixed;top:0;right:0;height:100%;width:var(--sp-w);background:var(--panel);z-index:90;
   transform:translateX(102%);transition:transform .28s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow-lg);
   overflow-y:auto;border-left:1px solid var(--line)}
 .drawer.on{transform:none}
@@ -582,7 +582,7 @@ body{background:var(--bg);color:var(--ink);
 .ms-group-hdr .ms-grp-btn:hover{text-decoration:underline}
 
 /* ---- Canvas ---- */
-.bp-canvas{border:1px solid var(--line);border-radius:12px;overflow-x:auto;overflow-y:visible;
+.bp-canvas{position:relative;border:1px solid var(--line);border-radius:12px;overflow-x:auto;overflow-y:visible;
   background:#f8f9fb;background-image:radial-gradient(circle,#dfe3e8 .8px,transparent .8px);background-size:18px 18px;
   padding:28px 24px 32px}
 .bp-flow{display:flex;gap:0;min-width:min-content;align-items:flex-start}
@@ -649,7 +649,9 @@ body{background:var(--bg);color:var(--ink);
 /* ---- Drawer ---- */
 .scrim{position:fixed;inset:0;background:rgba(0,17,44,.38);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.22s;z-index:80}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(540px,94vw);background:var(--panel);z-index:90;
+/* shared width for all right-side panels (detail drawer + comments) */
+:root{--sp-w:min(460px,92vw)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:var(--sp-w);background:var(--panel);z-index:90;
   transform:translateX(102%);transition:transform .28s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow-lg);
   overflow-y:auto;border-left:1px solid var(--line)}
 .drawer.on{transform:none}
@@ -825,13 +827,23 @@ body{background:var(--bg);color:var(--ink);
 #journey .toolbar .ms-btn{height:34px;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:32px}
 #journey .toolbar .jtoggle{height:34px;box-sizing:border-box}
 #journey .toolbar .freset{height:34px;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:32px}
-.bp-canvas.is-expanded{position:fixed;inset:24px;z-index:400;margin:0;max-height:none;
-  border:1px solid var(--line);border-radius:14px;background:var(--panel);
-  box-shadow:0 24px 60px rgba(0,18,34,0.28);overflow:auto;padding:56px 28px 28px}
+.bp-canvas.is-expanded{position:fixed;inset:0;z-index:400;margin:0;max-height:none;max-width:none;
+  width:100vw;height:100vh;border:none;border-radius:0;background:var(--panel);
+  box-shadow:none;overflow:auto;padding:64px 32px 40px;
+  transition:left .24s ease,right .24s ease,width .24s ease}
+/* centre the board horizontally when expanded (stacked / journey-map layout) */
+.bp-canvas.is-expanded.bp-canvas--hug{display:flex;justify-content:safe center;align-items:flex-start}
 .bp-canvas.is-expanded .bp-flow{border:none;background:none;padding:0}
 body.bp-expanded-lock{overflow:hidden}
 body.bp-expanded-lock::before{content:"";position:fixed;inset:0;background:rgba(0,18,34,0.5);z-index:399}
 body.bp-expanded-lock .bp-expand{position:fixed;top:38px;right:42px;z-index:401}
+/* make room for the comments panel so it never covers the board */
+.main-content{transition:margin-right .24s ease}
+.cx-fab,.cx-help-btn{transition:right .24s ease}
+body.cx-panel-open .main-content{margin-right:var(--sp-w)}
+body.cx-panel-open .bp-canvas.is-expanded{left:0;right:var(--sp-w);width:auto}
+body.cx-panel-open .cx-fab{right:calc(var(--sp-w) + 20px)}
+body.cx-panel-open .cx-help-btn{right:calc(var(--sp-w) + 20px)}
 
 /* ===== Context sentiment dashboard ===== */
 .barlist{display:flex;flex-direction:column;gap:7px;margin-top:6px}
@@ -964,11 +976,11 @@ body.nav-collapsed .sb-divider{margin:10px 12px}
 .ins-desc,.exec-list li,.exec-blind p,.srcrow,.roadtbl,.roadtbl td,.whybox,.unmapped-note p,.lev .lwhy{font-size:12px}
 
 /* ===== comments feature ===== */
-.cx-fab{position:fixed;right:20px;bottom:20px;z-index:200;width:48px;height:48px;border-radius:50%;border:none;
+.cx-fab{position:fixed;right:20px;bottom:20px;z-index:410;width:48px;height:48px;border-radius:50%;border:none;
   background:var(--accent);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(10,191,83,.35)}
 .cx-fab:hover{background:var(--accent-deep)}
 .cx-fab-count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gap);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.cx-panel{position:fixed;top:0;right:0;width:340px;max-width:90vw;height:100vh;z-index:210;background:var(--panel);
+.cx-panel{position:fixed;top:0;right:0;width:var(--sp-w);max-width:none;height:100vh;z-index:420;background:var(--panel);
   border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,18,34,.10);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease}
 .cx-panel.on{transform:translateX(0)}
 .cx-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;border-bottom:1px solid var(--line)}
@@ -1009,9 +1021,9 @@ body.nav-collapsed .sb-divider{margin:10px 12px}
 .cx-composer{position:absolute;z-index:70;width:262px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,18,34,.18);padding:10px;transform:translate(-50%,8px)}
 body.cx-adding .main-content, body.cx-adding .main-content *{cursor:crosshair !important}
 /* how-to help */
-.cx-help-btn{position:fixed;right:20px;bottom:80px;z-index:200;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,18,34,.12)}
+.cx-help-btn{position:fixed;right:20px;bottom:80px;z-index:410;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,18,34,.12)}
 .cx-help-btn:hover{color:var(--ink);border-color:var(--ink-faint)}
-.cx-help-modal{position:fixed;inset:0;z-index:300;background:rgba(0,18,34,.45);display:none;align-items:center;justify-content:center;padding:24px}
+.cx-help-modal{position:fixed;inset:0;z-index:430;background:rgba(0,18,34,.45);display:none;align-items:center;justify-content:center;padding:24px}
 .cx-help-modal.on{display:flex}
 .cx-help-card{background:var(--panel);border-radius:14px;box-shadow:0 24px 60px rgba(0,18,34,.28);width:min(560px,94vw);max-height:86vh;overflow:auto}
 .cx-help-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);font-size:16px;font-weight:700;color:var(--ink);position:sticky;top:0;background:var(--panel)}
@@ -1021,6 +1033,19 @@ body.cx-adding .main-content, body.cx-adding .main-content *{cursor:crosshair !i
 .cx-help-body p,.cx-help-body li{font-size:12px;color:var(--ink-soft);line-height:1.6}
 .cx-help-body ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
 .cx-help-body b{color:var(--ink);font-weight:600}
+/* identity, edit & admin */
+.cx-you{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--accent-tint);color:var(--accent-deep);font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.cx-edited{color:var(--ink-faint);font-style:italic;margin-left:4px}
+.cx-msg-h{display:flex;align-items:center;gap:6px}
+.cx-msg-time{color:var(--ink-faint)}
+.cx-msgedit{margin-left:auto;border:none;background:none;color:var(--ink-faint);font:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:0}
+.cx-msgedit:hover{color:var(--accent-deep);text-decoration:underline}
+.cx-del{color:var(--gap);border-color:#f0cfc4}
+.cx-del:hover{background:#fdf0eb;border-color:var(--gap)}
+.cx-adminbar{padding:8px 16px 0}
+.cx-clearall{color:#fff;background:var(--gap);border-color:var(--gap);width:100%}
+.cx-clearall:hover{background:#b42e01;border-color:#b42e01}
+#cxAdmin{color:var(--ink-faint)}
 
 </style>
 </head>
@@ -3549,7 +3574,8 @@ document.querySelectorAll('#srcTabs button').forEach(btn=>{
     <div class="cx-head-actions"><button id="cxAdd" class="cx-btn cx-btn-primary">+ Comment</button><button id="cxClose" class="cx-iconbtn" aria-label="Close">&#10005;</button></div></div>
   <div class="cx-who">Commenting as <b id="cxWho">-</b> &middot; <a id="cxWhoEdit" href="#">change</a></div>
   <div class="cx-tabs"><button class="cx-tab on" data-tab="open">Open</button><button class="cx-tab" data-tab="resolved">Resolved</button>
-    <span class="cx-tabmenu"><a id="cxExport" href="#">Export</a> &middot; <a id="cxImport" href="#">Import</a></span></div>
+    <span class="cx-tabmenu"><a id="cxExport" href="#">Export</a> &middot; <a id="cxImport" href="#">Import</a> &middot; <a id="cxAdmin" href="#">Admin</a></span></div>
+  <div class="cx-adminbar"><button id="cxClearAll" class="cx-btn cx-mini cx-clearall" style="display:none">Clear all comments</button></div>
   <div class="cx-list" id="cxList"></div>
   <input type="file" id="cxImportFile" accept="application/json" style="display:none">
 </aside>
@@ -3571,42 +3597,63 @@ document.querySelectorAll('#srcTabs button').forEach(btn=>{
       <h4>Comment</h4>
       <ul>
         <li>Click the green <b>bubble</b> (bottom-right) to open Comments. Hit <b>+ Comment</b>, then click anywhere on a page to drop a pin.</li>
-        <li><b>Reply</b> to discuss; <b>Resolve</b> to archive it to the <b>Resolved</b> tab (history).</li>
-        <li>Comments are saved in <b>your browser</b>; use <b>Export / Import</b> to share them.</li>
+        <li>Everyone sees everyone's comments. <b>Reply</b> to any thread; <b>Resolve</b> to archive it to the <b>Resolved</b> tab (history).</li>
+        <li>You can <b>Edit</b> and <b>Delete</b> only the comments marked <b>You</b> (your own). Others' comments are reply-only.</li>
+        <li>Comments are shared and preserved for everyone. Set your display name via <b>change</b> at the top of the panel.</li>
       </ul>
     </div>
   </div>
 </div>
-<script>window.CX_SUPABASE={url:'https://icnwiwchwdzzsknbxduf.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imljbndpd2Nod2R6enNrbmJ4ZHVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyMzIyNzcsImV4cCI6MjEwNTgwODI3N30._c_4T5YdZdpuTjvojrqcExVkPClOxTx52QHSC6745Wo'};</script>
+<script>window.CX_SUPABASE={url:'https://icnwiwchwdzzsknbxduf.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imljbndpd2Nod2R6enNrbmJ4ZHVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyMzIyNzcsImV4cCI6MjEwNTgwODI3N30._c_4T5YdZdpuTjvojrqcExVkPClOxTx52QHSC6745Wo'};
+// Admin passphrase for Eva's in-app "Clear all comments" button. CHANGE THIS to a secret only you know.
+window.CX_ADMIN={pass:'delete'};</script>
 
 <script>
 (function(){
-  var LS='ipp_comments_v1', LSA='ipp_comment_author';
+  var LS='ipp_comments_v1', LSA='ipp_comment_author', LSID='ipp_comment_uid', LSADMIN='ipp_comment_admin';
   var CX=(window.CX_SUPABASE||{url:'',key:''});
+  var CXA=(window.CX_ADMIN||{pass:''});
   function remote(){return !!(CX.url&&CX.key);}
   function load(){try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}}
   function save(d){try{localStorage.setItem(LS,JSON.stringify(d||data))}catch(e){}}
   function sbFetch(path,opts){opts=opts||{};opts.headers=Object.assign({apikey:CX.key,Authorization:'Bearer '+CX.key,'Content-Type':'application/json'},opts.headers||{});return fetch(CX.url.replace(/\/$/,'')+'/rest/v1/'+path,opts);}
   function pushRemote(t){if(!remote())return;sbFetch('comments',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{id:t.id,data:t,updated_at:new Date().toISOString()}])}).catch(function(){});}
   function delRemote(id){if(!remote())return;sbFetch('comments?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{'Prefer':'return=minimal'}}).catch(function(){});}
+  function clearAllRemote(cb){if(!remote()){cb&&cb();return;}sbFetch('comments?id=not.is.null',{method:'DELETE',headers:{'Prefer':'return=minimal'}}).then(function(){cb&&cb();}).catch(function(){cb&&cb();});}
   function pullRemote(cb){if(!remote()){cb&&cb();return;}sbFetch('comments?select=id,data&order=updated_at.asc').then(function(r){return r.ok?r.json():null;}).then(function(rows){if(Array.isArray(rows)){data=rows.map(function(r){return r.data;}).filter(Boolean);save();}cb&&cb();}).catch(function(){cb&&cb();});}
   var data=load(), panel,list,fab,who,curTab='open',adding=false,composer=null;
   function author(){return localStorage.getItem(LSA)||''}
   function setAuthor(n){localStorage.setItem(LSA,n);}
   function ensureAuthor(){var a=author();if(!a){a=(prompt('Your name (shown on your comments):','')||'').trim();if(!a)return'';setAuthor(a);updateWho();}return a;}
   function updateWho(){if(who)who.textContent=author()||'anonymous';}
+  // Stable per-browser identity so "mine" is reliable (even if two people share a name).
+  function myId(){var id=localStorage.getItem(LSID);if(!id){id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(LSID,id);}return id;}
+  function isMineT(t){return !!t&&t.authorId===myId();}            // thread I created
+  function isMineM(m){return !!m&&(m.authorId?m.authorId===myId():false);} // message I wrote
+  function isAdmin(){try{return localStorage.getItem(LSADMIN)==='1';}catch(e){return false;}}
+  function setAdmin(v){try{v?localStorage.setItem(LSADMIN,'1'):localStorage.removeItem(LSADMIN);}catch(e){}}
   function viewName(id){var m={journey:'Journey map',business:'Business context',overview:'Customer context',sysinfo:'System context',datasource:'Data source'};return m[id]||id;}
   function activeView(){var s=document.querySelector('section.view.active');return s?s.id:'journey';}
+  // Pins on the journey view attach to the scrollable canvas wrapper (#bpCanvasWrap) instead of the
+  // section, so they survive canvas re-renders, scroll with the board, and stay anchored when the
+  // canvas is expanded to full-screen. Other views anchor to their section as before.
+  function pinWrap(v){if(v==='journey'){var w=document.getElementById('bpCanvasWrap');if(w)return w;}return document.getElementById(v);}
+  // Pin coordinates are stored relative to the board content (#bpCanvas) so they stay glued to the
+  // board even when it is centred or shifted (e.g. when the comments panel opens). flowOf() returns
+  // that content element; toDisplay() converts a stored coord to a position within the pin host.
+  function flowOf(v){return v==='journey'?document.getElementById('bpCanvas'):null;}
+  function toDisplay(v,x,y){var f=flowOf(v);return f?{x:x+f.offsetLeft,y:y+f.offsetTop}:{x:x,y:y};}
   function uid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
   function rel(ts){var s=(Date.now()-ts)/1000;if(s<60)return'just now';var m=s/60;if(m<60)return Math.floor(m)+'m ago';var h=m/60;if(h<24)return Math.floor(h)+'h ago';var d=h/24;if(d<7)return Math.floor(d)+'d ago';return new Date(ts).toLocaleDateString();}
   function esc(t){return(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function get(id){return data.filter(function(t){return t.id===id;})[0];}
   function clearPins(){document.querySelectorAll('.cx-pin').forEach(function(p){p.remove();});}
   function renderPins(){
-    clearPins();var v=activeView(),sec=document.getElementById(v);if(!sec)return;
+    clearPins();var v=activeView(),sec=pinWrap(v);if(!sec)return;
     if(getComputedStyle(sec).position==='static')sec.style.position='relative';
     data.forEach(function(t){if(t.view!==v||t.resolved)return;
-      var pin=document.createElement('button');pin.className='cx-pin';pin.style.left=t.x+'px';pin.style.top=t.y+'px';
+      var pin=document.createElement('button');pin.className='cx-pin';
+      var d=toDisplay(v,t.x,t.y);pin.style.left=d.x+'px';pin.style.top=d.y+'px';
       pin.textContent=(t.messages[0].author||'?').slice(0,1).toUpperCase();
       pin.title=(t.messages[0].author||'')+': '+t.messages[0].text;
       pin.onclick=function(e){e.stopPropagation();focus(t.id);};
@@ -3614,44 +3661,62 @@ document.querySelectorAll('#srcTabs button').forEach(btn=>{
   }
   function closeComposer(){if(composer){composer.remove();composer=null;}}
   function openComposer(v,x,y){
-    closeComposer();var sec=document.getElementById(v);if(!sec)return;
+    closeComposer();var sec=pinWrap(v);if(!sec)return;
     if(getComputedStyle(sec).position==='static')sec.style.position='relative';
-    composer=document.createElement('div');composer.className='cx-composer';composer.style.left=x+'px';composer.style.top=y+'px';
+    composer=document.createElement('div');composer.className='cx-composer';
+    var cd=toDisplay(v,x,y);composer.style.left=cd.x+'px';composer.style.top=cd.y+'px';
     composer.innerHTML='<textarea class="cx-ta" rows="3" placeholder="Add a comment..."></textarea><div class="cx-crow"><button class="cx-btn cx-btn-primary cx-post">Comment</button><button class="cx-btn cx-cancel">Cancel</button></div>';
     sec.appendChild(composer);var ta=composer.querySelector('.cx-ta');ta.focus();
     composer.querySelector('.cx-cancel').onclick=function(){closeComposer();};
     composer.querySelector('.cx-post').onclick=function(){var txt=ta.value.trim();if(!txt)return;var a=ensureAuthor();if(!a)return;
-      var nt={id:uid(),view:v,x:x,y:y,resolved:false,createdAt:Date.now(),resolvedAt:null,messages:[{author:a,text:txt,at:Date.now()}]};
+      var nt={id:uid(),view:v,x:x,y:y,resolved:false,createdAt:Date.now(),resolvedAt:null,authorId:myId(),messages:[{author:a,authorId:myId(),text:txt,at:Date.now()}]};
       data.push(nt);save();pushRemote(nt);closeComposer();exitAdd();setTab('open');render();openPanel();};
     ta.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key==='Enter')composer.querySelector('.cx-post').click();if(e.key==='Escape')closeComposer();});
   }
   function enterAdd(){adding=true;document.body.classList.add('cx-adding');}
   function exitAdd(){adding=false;document.body.classList.remove('cx-adding');}
-  function onContentClick(e){if(!adding)return;if(e.target.closest('.cx-pin,.cx-composer,.cx-panel,.cx-fab'))return;
-    e.preventDefault();e.stopPropagation();var v=activeView(),sec=document.getElementById(v);if(!sec){exitAdd();return;}
-    var r=sec.getBoundingClientRect();openComposer(v,e.clientX-r.left,e.clientY-r.top);exitAdd();}
+  function onContentClick(e){if(!adding)return;if(e.target.closest('.cx-pin,.cx-composer,.cx-panel,.cx-fab,.cx-help-btn,.cx-help-modal'))return;
+    e.preventDefault();e.stopPropagation();var v=activeView(),sec=pinWrap(v);if(!sec){exitAdd();return;}
+    var f=flowOf(v),ref=f||sec,r=ref.getBoundingClientRect();
+    var x=e.clientX-r.left+(f?0:(sec.scrollLeft||0)),y=e.clientY-r.top+(f?0:(sec.scrollTop||0));
+    openComposer(v,x,y);exitAdd();}
   function resolve(id){var t=get(id);if(t){t.resolved=true;t.resolvedAt=Date.now();save();pushRemote(t);render();}}
   function reopen(id){var t=get(id);if(t){t.resolved=false;t.resolvedAt=null;save();pushRemote(t);render();}}
-  function del(id){if(!confirm('Delete this comment thread?'))return;data=data.filter(function(t){return t.id!==id;});save();delRemote(id);render();}
-  function reply(id,txt){var t=get(id);if(!t)return;var a=ensureAuthor();if(!a)return;t.messages.push({author:a,text:txt,at:Date.now()});save();pushRemote(t);render();}
+  function del(id){var t=get(id);if(!t)return;if(!(isMineT(t)||isAdmin())){alert('You can only delete comments you created.');return;}if(!confirm('Delete this comment thread?'))return;data=data.filter(function(x){return x.id!==id;});save();delRemote(id);render();}
+  function reply(id,txt){var t=get(id);if(!t)return;var a=ensureAuthor();if(!a)return;t.messages.push({author:a,authorId:myId(),text:txt,at:Date.now()});save();pushRemote(t);render();}
+  function editMsg(id,mi,txt){var t=get(id);if(!t||!t.messages[mi])return;var m=t.messages[mi];if(!(isMineM(m)||isAdmin())){alert('You can only edit your own comments.');return;}m.text=txt;m.editedAt=Date.now();save();pushRemote(t);render();}
+  function clearAll(){if(!isAdmin()){alert('Admin only.');return;}if(!confirm('Delete ALL comments for everyone? This cannot be undone.'))return;data=[];save();clearAllRemote(function(){render();});render();}
   function focus(id){var t=get(id);if(!t)return;if(typeof window.switchTab==='function')window.switchTab(t.view);openPanel();
     setTimeout(function(){renderPins();var el=document.getElementById('cxItem-'+id);if(el){el.scrollIntoView({block:'nearest'});el.classList.add('cx-flash');setTimeout(function(){el.classList.remove('cx-flash');},1200);}},60);}
   function setTab(t){curTab=t;document.querySelectorAll('.cx-tab').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});}
   function render(){
     updateWho();
+    var adm=document.getElementById('cxAdmin');if(adm)adm.textContent=isAdmin()?'Admin \u2713':'Admin';
+    var ca=document.getElementById('cxClearAll');if(ca)ca.style.display=isAdmin()?'':'none';
     var open=data.filter(function(t){return !t.resolved;}),res=data.filter(function(t){return t.resolved;});
     var cnt=document.getElementById('cxFabCount');if(cnt){cnt.textContent=open.length;cnt.style.display=open.length?'':'none';}
     var arr=(curTab==='open'?open:res).slice().sort(function(a,b){return b.createdAt-a.createdAt;});
     if(!arr.length){list.innerHTML='<div class="cx-empty">'+(curTab==='open'?'No open comments. Click <b>+ Comment</b>, then click anywhere on the page to drop a pin.':'No resolved comments yet.')+'</div>';renderPins();return;}
     list.innerHTML=arr.map(function(t){
-      var msgs=t.messages.map(function(m){return '<div class="cx-msg"><div class="cx-msg-h"><b>'+esc(m.author)+'</b><span>'+rel(m.at)+'</span></div><div class="cx-msg-t">'+esc(m.text)+'</div></div>';}).join('');
-      var actions=t.resolved?'<button class="cx-mini" data-act="reopen" data-id="'+t.id+'">Reopen</button><button class="cx-mini" data-act="del" data-id="'+t.id+'">Delete</button>':'<button class="cx-mini" data-act="replytog" data-id="'+t.id+'">Reply</button><button class="cx-mini cx-resolve" data-act="resolve" data-id="'+t.id+'">Resolve</button>';
+      var msgs=t.messages.map(function(m,mi){
+        var canEdit=isMineM(m)||isAdmin();
+        var youtag=isMineM(m)?' <span class="cx-you">You</span>':'';
+        var edited=m.editedAt?' <span class="cx-edited">(edited)</span>':'';
+        var editbtn=canEdit?'<button class="cx-msgedit" data-act="editmsg" data-id="'+t.id+'" data-mi="'+mi+'">Edit</button>':'';
+        return '<div class="cx-msg"><div class="cx-msg-h"><b>'+esc(m.author)+'</b>'+youtag+'<span class="cx-msg-time">'+rel(m.at)+edited+'</span>'+editbtn+'</div><div class="cx-msg-t" id="cxMsgT-'+t.id+'-'+mi+'">'+esc(m.text)+'</div></div>';
+      }).join('');
+      var canDel=isMineT(t)||isAdmin();
+      var delBtn=canDel?'<button class="cx-mini cx-del" data-act="del" data-id="'+t.id+'">Delete</button>':'';
+      var actions=t.resolved
+        ?'<button class="cx-mini" data-act="reopen" data-id="'+t.id+'">Reopen</button>'+delBtn
+        :'<button class="cx-mini" data-act="replytog" data-id="'+t.id+'">Reply</button><button class="cx-mini cx-resolve" data-act="resolve" data-id="'+t.id+'">Resolve</button>'+delBtn;
       return '<div class="cx-item" id="cxItem-'+t.id+'"><div class="cx-item-top"><span class="cx-vbadge" data-act="focus" data-id="'+t.id+'">'+viewName(t.view)+'</span><span class="cx-item-time">'+rel(t.createdAt)+'</span></div>'+msgs+'<div class="cx-reply" id="cxReply-'+t.id+'" style="display:none"><textarea class="cx-ta" rows="2" placeholder="Reply..."></textarea><div class="cx-crow"><button class="cx-btn cx-btn-primary cx-mini" data-act="replysend" data-id="'+t.id+'">Reply</button></div></div><div class="cx-actions">'+actions+'</div></div>';
     }).join('');
     renderPins();
   }
-  function openPanel(){panel.classList.add('on');panel.setAttribute('aria-hidden','false');}
-  function closePanel(){panel.classList.remove('on');panel.setAttribute('aria-hidden','true');closeComposer();exitAdd();}
+  function closeDrawerPanels(){var dr=document.getElementById('drawer');if(dr)dr.classList.remove('on');var sc=document.getElementById('scrim');if(sc)sc.classList.remove('on');}
+  function openPanel(){closeDrawerPanels();panel.classList.add('on');panel.setAttribute('aria-hidden','false');document.body.classList.add('cx-panel-open');setTimeout(renderPins,0);setTimeout(renderPins,280);}
+  function closePanel(){panel.classList.remove('on');panel.setAttribute('aria-hidden','true');document.body.classList.remove('cx-panel-open');closeComposer();exitAdd();setTimeout(renderPins,0);setTimeout(renderPins,280);}
   function exportJSON(){var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ipp-comments.json';a.click();}
   function importJSON(file){var fr=new FileReader();fr.onload=function(){try{var d=JSON.parse(fr.result);if(Array.isArray(d)&&confirm('Replace current comments with the imported file?')){data=d;save();if(remote())d.forEach(pushRemote);render();}}catch(e){alert('Invalid JSON file');}};fr.readAsText(file);}
   function init(){
@@ -3665,17 +3730,36 @@ document.querySelectorAll('#srcTabs button').forEach(btn=>{
     document.getElementById('cxExport').onclick=function(e){e.preventDefault();exportJSON();};
     document.getElementById('cxImport').onclick=function(e){e.preventDefault();document.getElementById('cxImportFile').click();};
     document.getElementById('cxImportFile').onchange=function(e){if(e.target.files[0])importJSON(e.target.files[0]);};
+    var adm=document.getElementById('cxAdmin');if(adm)adm.onclick=function(e){e.preventDefault();
+      if(isAdmin()){if(confirm('Turn off admin mode?'))setAdmin(false);}
+      else{var p=prompt('Enter admin passphrase:','')||'';if(!CXA.pass){alert('No admin passphrase is configured yet.');return;}if(p===CXA.pass)setAdmin(true);else{alert('Incorrect passphrase.');return;}}
+      render();};
+    var ca=document.getElementById('cxClearAll');if(ca)ca.onclick=function(){clearAll();};
     list.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var id=b.dataset.id,act=b.dataset.act;
       if(act==='resolve')resolve(id);else if(act==='reopen')reopen(id);else if(act==='del')del(id);else if(act==='focus')focus(id);
       else if(act==='replytog'){var r=document.getElementById('cxReply-'+id);if(r){r.style.display=r.style.display==='none'?'block':'none';var ta=r.querySelector('textarea');if(ta&&r.style.display!=='none')ta.focus();}}
-      else if(act==='replysend'){var r=document.getElementById('cxReply-'+id),ta=r&&r.querySelector('textarea'),v=ta&&ta.value.trim();if(v)reply(id,v);}});
+      else if(act==='replysend'){var r=document.getElementById('cxReply-'+id),ta=r&&r.querySelector('textarea'),v=ta&&ta.value.trim();if(v)reply(id,v);}
+      else if(act==='editmsg'){var mi=parseInt(b.dataset.mi,10),td=document.getElementById('cxMsgT-'+id+'-'+mi);if(!td||td.querySelector('textarea'))return;var t=get(id),cur=t&&t.messages[mi]?t.messages[mi].text:'';
+        td.innerHTML='<textarea class="cx-ta" rows="2"></textarea><div class="cx-crow"><button class="cx-btn cx-btn-primary cx-mini cx-savemsg">Save</button><button class="cx-btn cx-mini cx-cancelmsg">Cancel</button></div>';
+        var ea=td.querySelector('textarea');ea.value=cur;ea.focus();
+        td.querySelector('.cx-cancelmsg').onclick=function(){render();};
+        td.querySelector('.cx-savemsg').onclick=function(){var nv=ea.value.trim();if(nv)editMsg(id,mi,nv);else render();};
+        ea.addEventListener('keydown',function(ev){if((ev.metaKey||ev.ctrlKey)&&ev.key==='Enter')td.querySelector('.cx-savemsg').click();if(ev.key==='Escape')render();});}});
     var mc=document.querySelector('.main-content')||document.body;
     mc.addEventListener('click',onContentClick,true);
     if(typeof window.switchTab==='function'){var _st=window.switchTab;window.switchTab=function(v){_st(v);setTimeout(renderPins,0);};}
+    // keep pins in sync when the journey canvas is expanded/collapsed or its layout changes
+    if(typeof window.toggleJourneyExpand==='function'){var _te=window.toggleJourneyExpand;window.toggleJourneyExpand=function(){_te();setTimeout(renderPins,0);};}
+    var _lt=document.getElementById('bpLayoutToggle');if(_lt)_lt.addEventListener('click',function(){setTimeout(renderPins,90);});
+    // re-anchor pins whenever the board reflows (filters, layout, centring, viewport resize)
+    if(window.ResizeObserver){var _bc=document.getElementById('bpCanvas');if(_bc){new ResizeObserver(function(){renderPins();}).observe(_bc);}}
+    window.addEventListener('resize',function(){renderPins();});
+    // mutual exclusivity: when the detail drawer opens, close the comments panel
+    if(window.MutationObserver){var _dr=document.getElementById('drawer');if(_dr){new MutationObserver(function(){if(_dr.classList.contains('on')&&panel.classList.contains('on'))closePanel();}).observe(_dr,{attributes:true,attributeFilter:['class']});}}
     // seed one sample comment on first visit (local-only mode)
     if(!remote() && !data.length && !localStorage.getItem('ipp_comments_seeded')){
-      data=[{id:'sample1',view:'journey',x:150,y:170,resolved:false,createdAt:Date.now(),resolvedAt:null,
-        messages:[{author:'Eva (example)',text:'Welcome! This is a sample comment. Click + Comment, then click anywhere on a page to leave your own. Reply to discuss, and Resolve when done - it moves to the Resolved tab (history).',at:Date.now()}]}];
+      data=[{id:'sample1',view:'journey',x:150,y:170,resolved:false,createdAt:Date.now(),resolvedAt:null,authorId:'seed',
+        messages:[{author:'Eva (example)',authorId:'seed',text:'Welcome! This is a sample comment. Click + Comment, then click anywhere on a page to leave your own. Reply to discuss, and Resolve when done - it moves to the Resolved tab (history).',at:Date.now()}]}];
       save(data);localStorage.setItem('ipp_comments_seeded','1');
     }
     // how-to help modal
@@ -3684,7 +3768,8 @@ document.querySelectorAll('#srcTabs button').forEach(btn=>{
       hm.addEventListener('click',function(e){if(e.target===hm)hm.classList.remove('on');});
       document.addEventListener('keydown',function(e){if(e.key==='Escape')hm.classList.remove('on');});}
     updateWho();render();
-    if(remote()){ pullRemote(render); setInterval(function(){ if(!adding && !composer) pullRemote(render); },15000); }
+    function busyEditing(){return !!document.querySelector('.cx-savemsg')||!!(list&&list.querySelector('.cx-reply[style*="block"]'));}
+    if(remote()){ pullRemote(render); setInterval(function(){ if(!adding && !composer && !busyEditing()) pullRemote(render); },15000); }
   }
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();
