@@ -24,7 +24,8 @@ mkdir -p app
 python3 - <<'PYEOF'
 s = open("index.html", encoding="utf-8").read()
 s = (s.replace('"_ds/', '"../_ds/').replace("'_ds/", "'../_ds/")
-       .replace('"assets/', '"../assets/').replace('./support.js', '../support.js'))
+       .replace('"assets/', '"../assets/').replace('./support.js', '../support.js')
+       .replace("'bento-kit.js'", "'../bento-kit.js'"))
 open("app/index.html", "w", encoding="utf-8").write(s)
 PYEOF
 
