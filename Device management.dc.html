@@ -272,7 +272,7 @@
           <div style="display:flex;flex-direction:column;gap:1px;padding-left:16px">
             <a href="#" class="b-nav-fav" onClick="{{ goDeviceList }}" style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 28px; border-radius: 8px; background: {{ navDevicesBg }}; color: {{ navDevicesColor }}; font-weight: {{ navDevicesWeight }}; text-decoration: none; cursor: pointer; flex-wrap: nowrap">Device list<span style="width:16px;height:16px;margin-left:auto;display:inline-flex;line-height:0" aria-label="Favorite"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"><path fill="var(--b-color-green-900)" d="M10.4998 5.32304L7.99981 0.322998L5.49979 5.32304L0.527344 6.15178L4.18057 10.2109L2.97162 15.399L8.00327 12.8397L13.1419 15.4004L11.8252 10.2041L15.4723 6.15178L10.4998 5.32304Z"></path></svg></span></a>
             <a href="#" class="b-nav-fav" onClick="{{ goStores }}" style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 28px; border-radius: 8px; background: {{ navStoresBg }}; color: {{ navStoresColor }}; font-weight: {{ navStoresWeight }}; text-decoration: none; cursor: pointer; flex-wrap: nowrap">Stores<span style="width:16px;height:16px;margin-left:auto;display:inline-flex;line-height:0" aria-label="Favorite"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"><path fill="var(--b-color-green-900)" d="M10.4998 5.32304L7.99981 0.322998L5.49979 5.32304L0.527344 6.15178L4.18057 10.2109L2.97162 15.399L8.00327 12.8397L13.1419 15.4004L11.8252 10.2041L15.4723 6.15178L10.4998 5.32304Z"></path></svg></span></a>
-            <a href="#" class="b-nav-fav" onClick="{{ goJpStores }}" style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 28px; border-radius: 8px; background: {{ navJpStoresBg }}; color: {{ navJpStoresColor }}; font-weight: {{ navJpStoresWeight }}; text-decoration: none; cursor: pointer; flex-wrap: nowrap">Stores (JP)<span style="margin-left:auto;font-size:11px;font-weight:600;line-height:16px;padding:0 6px;border-radius:4px;background:var(--b-color-background-highlight-weak);color:var(--b-color-label-primary)">New</span></a>
+            <a href="#" class="b-nav-fav" onClick="{{ goJpStores }}" style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 28px; border-radius: 8px; background: {{ navJpStoresBg }}; color: {{ navJpStoresColor }}; font-weight: {{ navJpStoresWeight }}; text-decoration: none; cursor: pointer; flex-wrap: nowrap">(JP) Add stores<span style="margin-left:auto;font-size:11px;font-weight:600;line-height:16px;padding:0 6px;border-radius:4px;background:var(--b-color-background-highlight-weak);color:var(--b-color-label-primary)">New</span></a>
             
             <a href="#" class="b-nav-fav" style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 28px; border-radius: 8px; color: var(--b-color-grey-1500); font-weight: 400; text-decoration: none; flex-wrap: nowrap;background:{{ navMiscBg8 }};color:{{ navMiscColor8 }};cursor:pointer" onClick="{{ navMiscPick8 }}">Orders &amp; returns</a>
             <a href="#" class="b-nav-fav" style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 28px; border-radius: 8px; color: var(--b-color-grey-1500); font-weight: 400; text-decoration: none; flex-wrap: nowrap;background:{{ navTermAppsBg }};color:{{ navTermAppsColor }};font-weight:{{ navTermAppsWeight }};cursor:pointer" onClick="{{ goTermApps }}">Terminal apps</a>
@@ -1027,15 +1027,6 @@
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--b-spacer-060);margin-bottom:var(--b-spacer-080)">
-          <sc-for list="{{ storeSummary }}" as="s" hint-placeholder-count="4">
-          <div style="padding:var(--b-spacer-070) var(--b-spacer-080);background:var(--b-color-background-secondary);border-radius:var(--b-border-radius-l);box-sizing:border-box">
-            <div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:{{ s.dot }}"></span><span style="font-size:13px;color:var(--b-color-label-secondary)">{{ s.label }}</span></div>
-            <div style="font-size:var(--b-text-title-m-font-size);line-height:var(--b-text-title-m-line-height);font-weight:600;font-family:var(--b-text-title-font-family);color:var(--b-color-label-primary);margin-top:var(--b-spacer-020)">{{ s.value }}</div>
-          </div>
-          </sc-for>
-        </div>
-
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px">
           <label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--b-color-outline-secondary);border-radius:8px;background:var(--b-color-background-primary);width:260px">
             <span style="width:16px;height:16px;color:var(--b-color-label-tertiary);display:inline-flex;flex-shrink:0"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="search" size="16" hint-size="16px,16px"></x-import></span>
@@ -1246,7 +1237,7 @@
       </sc-if>
       <!-- ============ JAPAN STORES (PMM-2345: localized store fields) ============ -->
       <sc-if value="{{ isJpStores }}" hint-placeholder-val="{{ false }}">
-      <div style="max-width:960px;margin:0 auto;padding:var(--b-spacer-110) var(--b-spacer-130) var(--b-spacer-140);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);line-height:var(--b-text-body-line-height);color:var(--b-color-label-primary)">
+      <div style="max-width:1500px;margin:0 auto;padding:20px 24px 64px;font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);line-height:var(--b-text-body-line-height);color:var(--b-color-label-primary)">
         <x-import component-from-global-scope="BentoKit.PageHeader" title="Add stores in Japan" description="Stores in Japan need Japanese store details in Kanji and Katakana. We show them to shoppers in Japan on receipts and card statements." hint-size="100%,80px"></x-import>
 
         <div style="display:flex;align-items:center;gap:var(--b-spacer-090);padding:var(--b-spacer-060) 0">
@@ -1275,229 +1266,250 @@
         <div style="padding-top:var(--b-spacer-110)">
           <div style="display:flex;align-items:center;gap:var(--b-spacer-040);margin-bottom:var(--b-spacer-070)">
             <h2 class="b-text-title-m" style="flex:1;margin:0">Stores <span style="color:var(--b-color-label-tertiary);font-weight:400">{{ jpStoresCount }}</span></h2>
-            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ openJpCsv }}" hint-size="130px,36px">Upload a CSV</x-import>
-            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" iconLeft="plus" onClick="{{ openJpDrawer }}" hint-size="120px,36px">Add store</x-import>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ openJpCsv }}" hint-size="130px,36px">Upload CSV</x-import>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ openJpDrawer }}" hint-size="130px,36px">Add manually</x-import>
           </div>
           <sc-if value="{{ jpBannerShow }}" hint-placeholder-val="{{ false }}">
-          <div style="margin-bottom:var(--b-spacer-070)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="success" title="{{ jpBannerText }}" onClose="{{ jpDismissBanner }}" hint-size="100%,56px"></x-import></div>
+          <div style="margin-bottom:var(--b-spacer-070)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="success" icon="checkmark-circle-fill" title="{{ jpBannerText }}" onClose="{{ jpDismissBanner }}" hint-size="100%,56px"><sc-if value="{{ jpBannerLink }}" hint-placeholder-val="{{ false }}"><a href="#" id="jp-banner-go" onClick="{{ jpBannerGo }}" style="color:var(--b-color-label-primary);text-decoration:underline">View stores</a></sc-if></x-import></div>
           </sc-if>
           <sc-if value="{{ jpOutcomeShow }}" hint-placeholder-val="{{ false }}">
           <div id="jp-csv-outcome" data-csv-outcome="jp" role="status" tabindex="-1" style="margin-bottom:var(--b-spacer-070);outline:none">
             <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="{{ jpOutcomeType }}" title="{{ jpOutcomeTitle }}" onClose="{{ jpOutcomeDismiss }}" hint-size="100%,80px"><span>{{ jpOutcomeText }}</span><sc-if value="{{ jpOutcomeHasReport }}" hint-placeholder-val="{{ false }}"> <x-import component-from-global-scope="BentoKit.Link" onClick="{{ jpOutcomeReport }}">Download error report</x-import></sc-if></x-import>
           </div>
           </sc-if>
+          <sc-if value="{{ jpStoresEmpty }}" hint-placeholder-val="{{ true }}">
           <x-import component-from-global-scope="PXDesignSystem_25da7e.Card" hint-size="100%,200px">
-            <sc-if value="{{ jpStoresEmpty }}" hint-placeholder-val="{{ true }}">
             <x-import component-from-global-scope="PXDesignSystem_25da7e.EmptyState" icon="store" title="No stores added yet" description="Your added stores will appear here. Add stores one by one, or upload a CSV to add many at once." hint-size="100%,200px"></x-import>
-            </sc-if>
-            <sc-for list="{{ jpStoresList }}" as="p" hint-placeholder-count="0">
-            <div data-jp-row="{{ p.num }}" style="display:flex;align-items:flex-start;gap:var(--b-spacer-070);padding:{{ p.rowPad }};border-top:{{ p.rowBorder }}">
-              <div style="flex:1;min-width:0">
-                <div style="display:flex;align-items:center;gap:var(--b-spacer-040);margin-bottom:var(--b-spacer-020)"><span style="font-weight:var(--b-text-body-strongest-font-weight)">{{ p.title }}</span><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="{{ p.tagVariant }}" label="{{ p.source }}" hint-size="90px,20px"></x-import></div>
-                <x-import component-from-global-scope="BentoKit.StructuredList" items="{{ p.summary }}" layout="25-75" hint-size="100%,120px"></x-import>
-                <div style="margin-top:var(--b-spacer-040)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" iconRight="{{ p.toggleIcon }}" onClick="{{ p.toggle }}" hint-size="200px,28px">{{ p.toggleLabel }}</x-import></div>
-                <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
-                <div style="margin-top:var(--b-spacer-040);padding:var(--b-spacer-050) var(--b-spacer-070);border-radius:var(--b-border-radius-m);background:var(--b-color-background-secondary)"><x-import component-from-global-scope="BentoKit.StructuredList" items="{{ p.details }}" layout="33-66" hint-size="100%,240px"></x-import></div>
-                </sc-if>
-              </div>
-              <x-import component-from-global-scope="PXDesignSystem_25da7e.IconButton" icon="bin" variant="tertiary" onClick="{{ p.remove }}" aria-label="Remove store" hint-size="36px,36px"></x-import>
-            </div>
-            </sc-for>
           </x-import>
+          </sc-if>
           <sc-if value="{{ jpStoresAny }}" hint-placeholder-val="{{ false }}">
+          <x-import component-from-global-scope="BentoKit.Table" ariaLabel="Stores to create" columns="{{ jpListCols }}" rows="{{ jpListRows }}" rowAttr="data-jp-store-row" onRowClick="{{ openJpPending }}" maxHeight="{{ 420 }}" hint-size="100%,300px"></x-import>
           <div style="display:flex;justify-content:flex-end;margin-top:var(--b-spacer-080)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" onClick="{{ jpCreateStores }}" hint-size="140px,36px">{{ jpCreateLabel }}</x-import></div>
           </sc-if>
         </div>
       </div>
       </sc-if>
 
+
       <!-- ============ JAPAN: ADD STORE SIDE PANEL ============ -->
       <sc-if value="{{ jpDrawerOpen }}" hint-placeholder-val="{{ false }}">
-      <x-import component-from-global-scope="BentoKit.Sidepanel" title="Add store in Japan" onClose="{{ closeJpDrawer }}" hint-size="0px,0px">
+      <x-import component-from-global-scope="BentoKit.Sidepanel" title="{{ jpDrawerTitle }}" onClose="{{ closeJpDrawer }}" hint-size="0px,0px">
         <x-import component-from-global-scope="BentoKit.SidepanelContent" id="jp-drawer-body">
           <div style="display:flex;flex-direction:column;gap:var(--b-spacer-080);padding-top:var(--b-spacer-020)">
-            <div id="jp-layout-switch" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:var(--b-spacer-060);border-bottom:1px solid var(--b-color-separator-primary)">
-              <span style="font-size:12px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;color:var(--b-color-label-tertiary)">Prototype layout</span>
-              <x-import component-from-global-scope="PXDesignSystem_25da7e.SegmentedControl" condensed="{{ true }}" value="{{ jpLayout }}" onChange="{{ jpSetLayout }}" options="{{ jpLayoutOpts }}" hint-size="220px,32px"></x-import>
-            </div>
             <sc-if value="{{ jpShowSummary }}" hint-placeholder-val="{{ false }}">
             <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="critical" title="{{ jpSummaryTitle }}" hint-size="100%,120px"><ul style="margin:0;padding-left:18px">
               <sc-for list="{{ jpSummaryItems }}" as="it" hint-placeholder-count="2"><li><a href="#" onClick="{{ it.go }}" style="color:inherit;text-decoration:underline">{{ it.label }}</a></li></sc-for>
             </ul></x-import>
             </sc-if>
 
-            <sc-if value="{{ jpLayoutField }}" hint-placeholder-val="{{ false }}">
             <x-import component-from-global-scope="BentoKit.FormTitle" title="General information"></x-import>
-            <sc-for list="{{ jpGenFieldsF }}" as="f" hint-placeholder-count="2">
+            <sc-for list="{{ jpcGen }}" as="f" hint-placeholder-count="2">
             <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" description="{{ f.desc }}" placeholder="{{ f.placeholder }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,80px"></x-import>
             </sc-for>
-            <sc-for list="{{ jpGroupsGeneral }}" as="g" hint-placeholder-count="2">
-            <x-import component-from-global-scope="BentoKit.FieldGroup" id="{{ g.id }}" label="{{ g.label }}" description="{{ g.desc }}" hint-size="100%,120px">
-              <sc-for list="{{ g.rows }}" as="f" hint-placeholder-count="2">
-              <div style="min-width:0">
-                <x-import component-from-global-scope="BentoKit.LangInput" id="{{ f.id }}" tag="{{ f.tag }}" tagLang="{{ f.tagLang }}" ariaLabel="{{ f.aria }}" lang="{{ f.lang }}" placeholder="{{ f.placeholder }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,36px"></x-import>
-                <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
-              </div>
-              </sc-for>
-            </x-import>
-            </sc-for>
 
-            <x-import component-from-global-scope="BentoKit.FormTitle" title="Store address" description="Enter each part in English, Kanji and full-width Katakana." subsection="{{ true }}"></x-import>
-            <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpPostal.id }}" label="{{ jpPostal.label }}" placeholder="{{ jpPostal.placeholder }}" value="{{ jpPostal.value }}" onChange="{{ jpPostal.onChange }}" errorMessage="{{ jpPostal.err }}" hint-size="100%,64px"></x-import>
-            <x-import component-from-global-scope="BentoKit.FieldGroup" id="jp-g-pref" label="Prefecture" description="Kanji and Katakana fill in from your selection." hint-size="100%,140px">
-              <x-import component-from-global-scope="BentoKit.Dropdown" id="jp-f-state" ariaLabel="Prefecture, English" staticValue="EN" staticLang="en" placeholder="Select prefecture" options="{{ jpPrefDd }}" value="{{ jpPrefValue }}" onChange="{{ jpPickPref }}" filterable="{{ true }}" filterPlaceholder="Search by name or code…" emptyText="No prefecture matches your search" errorMessage="{{ jpPrefErr }}" maxHeight="{{ 280 }}" hint-size="100%,36px"></x-import>
-              <x-import component-from-global-scope="BentoKit.LangInput" id="jp-f-prefKanji" tag="漢字" tagLang="ja" ariaLabel="Prefecture, Kanji" lang="ja" placeholder="Select a prefecture" value="{{ jpPrefKanji }}" readonly="{{ true }}" hint-size="100%,36px"></x-import>
-              <x-import component-from-global-scope="BentoKit.LangInput" id="jp-f-prefKana" tag="カナ" tagLang="ja" ariaLabel="Prefecture, Katakana" lang="ja" placeholder="Select a prefecture" value="{{ jpPrefKana }}" readonly="{{ true }}" hint-size="100%,36px"></x-import>
-            </x-import>
-            <sc-for list="{{ jpGroupsAddr }}" as="g" hint-placeholder-count="3">
-            <x-import component-from-global-scope="BentoKit.FieldGroup" id="{{ g.id }}" label="{{ g.label }}" description="{{ g.desc }}" hint-size="100%,140px">
-              <sc-for list="{{ g.rows }}" as="f" hint-placeholder-count="3">
-              <div style="min-width:0">
-                <x-import component-from-global-scope="BentoKit.LangInput" id="{{ f.id }}" tag="{{ f.tag }}" tagLang="{{ f.tagLang }}" ariaLabel="{{ f.aria }}" lang="{{ f.lang }}" placeholder="{{ f.placeholder }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,36px"></x-import>
-                <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
-              </div>
-              </sc-for>
-            </x-import>
-            </sc-for>
-            <sc-for list="{{ jpExtraLines }}" as="f" hint-placeholder-count="0">
-            <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" description="{{ f.desc }}" placeholder="{{ f.placeholder }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
-            </sc-for>
-            <sc-if value="{{ jpCanAddLine }}" hint-placeholder-val="{{ true }}">
-            <div style="margin-top:calc(-1 * var(--b-spacer-040))"><span id="jp-add-line"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" iconLeft="plus" onClick="{{ jpAddLine }}" hint-size="150px,28px">Add address line</x-import></span></div>
-            </sc-if>
-            <x-import component-from-global-scope="BentoKit.PhoneField" id="jp-f-phone" label="Phone number" dial="+81" dialOptions="{{ jpDialDd }}" dialDisabled="{{ true }}" placeholder="{{ jpPhone.placeholder }}" value="{{ jpPhone.value }}" onChange="{{ jpPhone.onChange }}" errorMessage="{{ jpPhone.err }}" hint-size="100%,64px"></x-import>
-            </sc-if>
-
-            <sc-if value="{{ jpLayoutLang }}" hint-placeholder-val="{{ true }}">
-            <div style="display:flex;flex-direction:column;gap:var(--b-spacer-060)">
-            <x-import component-from-global-scope="BentoKit.Accordion" id="jp-sec-gen" card="{{ true }}" title="General information" description="Names and shopper statements" tagLabel="{{ jpSecGen.tag }}" tagVariant="{{ jpSecGen.variant }}" tagIcon="{{ jpSecGen.icon }}" open="{{ jpSecGen.open }}" onToggle="{{ jpSecGen.toggle }}" hint-size="100%,72px">
-              <div style="display:flex;flex-direction:column;gap:var(--b-spacer-080)">
-                <sc-for list="{{ jpGenFieldsL }}" as="f" hint-placeholder-count="3">
-                <div>
-                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" description="{{ f.desc }}" placeholder="{{ f.placeholder }}" lang="{{ f.lang }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,80px"></x-import>
+            <div>
+              <div style="font-size:14px;font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary)">Store name</div>
+              <div style="margin:var(--b-spacer-010) 0 var(--b-spacer-040);font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">{{ jpcNameDesc }}</div>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
+                <sc-for list="{{ jpcName }}" as="f" hint-placeholder-count="2">
+                <div style="min-width:0">
+                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="{{ f.lang }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
                   <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
                 </div>
                 </sc-for>
               </div>
-            </x-import>
-
-            <x-import component-from-global-scope="BentoKit.Accordion" id="jp-sec-addr" card="{{ true }}" title="Store address" description="In Latin characters" tagLabel="{{ jpSecAddr.tag }}" tagVariant="{{ jpSecAddr.variant }}" tagIcon="{{ jpSecAddr.icon }}" open="{{ jpSecAddr.open }}" onToggle="{{ jpSecAddr.toggle }}" hint-size="100%,72px">
-              <div style="display:flex;flex-direction:column;gap:var(--b-spacer-080)">
-                <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
-                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpPostal.id }}" label="{{ jpPostal.label }}" placeholder="{{ jpPostal.placeholder }}" value="{{ jpPostal.value }}" onChange="{{ jpPostal.onChange }}" errorMessage="{{ jpPostal.err }}" hint-size="100%,64px"></x-import>
-                  <x-import component-from-global-scope="BentoKit.Dropdown" id="jp-f-state" label="Prefecture" placeholder="Select prefecture" options="{{ jpPrefDd }}" value="{{ jpPrefValue }}" onChange="{{ jpPickPref }}" filterable="{{ true }}" filterPlaceholder="Search by name or code…" emptyText="No prefecture matches your search" errorMessage="{{ jpPrefErr }}" maxHeight="{{ 280 }}" hint-size="100%,64px"></x-import>
-                </div>
-                <sc-for list="{{ jpAddrFields }}" as="f" hint-placeholder-count="4">
-                <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
-                </sc-for>
-                <x-import component-from-global-scope="BentoKit.PhoneField" id="jp-f-phone" label="Phone number" dial="+81" dialOptions="{{ jpDialDd }}" dialDisabled="{{ true }}" placeholder="{{ jpPhone.placeholder }}" value="{{ jpPhone.value }}" onChange="{{ jpPhone.onChange }}" errorMessage="{{ jpPhone.err }}" hint-size="100%,64px"></x-import>
-              </div>
-            </x-import>
-
-            <x-import component-from-global-scope="BentoKit.Accordion" id="jp-sec-jp" card="{{ true }}" title="Japanese store details" description="Kanji and Katakana, shown to shoppers in Japan" tagLabel="{{ jpSecJp.tag }}" tagVariant="{{ jpSecJp.variant }}" tagIcon="{{ jpSecJp.icon }}" open="{{ jpSecJp.open }}" onToggle="{{ jpSecJp.toggle }}" hint-size="100%,72px">
-              <div style="display:flex;flex-direction:column;gap:var(--b-spacer-080)">
-                <sc-for list="{{ jpPairRowsA }}" as="r" hint-placeholder-count="1">
-                <div>
-                  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
-                    <sc-for list="{{ r.cells }}" as="f" hint-placeholder-count="2">
-                    <div style="min-width:0">
-                      <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="ja" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
-                      <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
-                    </div>
-                    </sc-for>
-                  </div>
-                  <sc-if value="{{ r.desc }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-040);font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">{{ r.desc }}</div></sc-if>
-                </div>
-                </sc-for>
-                <div id="jp-pref-text" style="display:flex;flex-direction:column;gap:var(--b-spacer-020)">
-                  <span style="font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary)">Prefecture</span>
-                  <sc-if value="{{ jpPrefPicked }}" hint-placeholder-val="{{ false }}"><span lang="ja" style="color:var(--b-color-label-primary)"><span id="jp-f-prefKanji">{{ jpPrefKanji }}</span><span aria-hidden="true" style="color:var(--b-color-label-secondary)">  ·  </span><span id="jp-f-prefKana">{{ jpPrefKana }}</span></span></sc-if>
-                  <span style="font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">{{ jpPrefNote }}</span>
-                </div>
-                <sc-for list="{{ jpPairRowsB }}" as="r" hint-placeholder-count="3">
-                <div>
-                  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
-                    <sc-for list="{{ r.cells }}" as="f" hint-placeholder-count="2">
-                    <div style="min-width:0">
-                      <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="ja" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
-                      <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
-                    </div>
-                    </sc-for>
-                  </div>
-                  <sc-if value="{{ r.desc }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-040);font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">{{ r.desc }}</div></sc-if>
-                </div>
-                </sc-for>
-              </div>
-            </x-import>
             </div>
-            </sc-if>
+
+            <div>
+              <div style="display:flex;align-items:center;gap:var(--b-spacer-030);margin-bottom:var(--b-spacer-040)">
+                <span style="font-size:14px;font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary)">Shopper statement</span>
+                <x-import component-from-global-scope="PXDesignSystem_25da7e.Tooltip" content="{{ jpShopperTip }}" placement="right" hint-size="16px,16px"><span style="display:inline-flex;align-items:center;width:16px;height:16px;color:var(--b-color-label-secondary);cursor:help"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="info" size="16px" hint-size="16px,16px"></x-import></span></x-import>
+              </div>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
+                <sc-for list="{{ jpcShopper }}" as="f" hint-placeholder-count="2">
+                <div style="min-width:0">
+                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="{{ f.lang }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+                  <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
+                </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="height:1px;background:var(--b-color-separator-primary);margin:var(--b-spacer-040) 0"></div>
+            <x-import component-from-global-scope="BentoKit.FormTitle" title="Store address" description="Enter each part in English; add Kanji and full-width Katakana for the local receipt." subsection="{{ true }}"></x-import>
+            <div>
+              <div style="font-size:14px;font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary);margin-bottom:var(--b-spacer-030)">Postal code</div>
+              <div style="display:flex;align-items:center;gap:var(--b-spacer-050)">
+                <div style="flex:1;min-width:0"><x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="jp-f-postal3" placeholder="e.g. 000" value="{{ jpPostal3 }}" onChange="{{ setJpPostal3 }}" hint-size="120px,36px"></x-import></div>
+                <span style="color:var(--b-color-label-secondary)">—</span>
+                <div style="flex:1;min-width:0"><x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="jp-f-postal4" placeholder="e.g. 0000" value="{{ jpPostal4 }}" onChange="{{ setJpPostal4 }}" hint-size="140px,36px"></x-import></div>
+              </div>
+              <sc-if value="{{ jpPostalErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020);font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-background-critical-strong)">{{ jpPostalErr }}</div></sc-if>
+            </div>
+            <div>
+              <x-import component-from-global-scope="BentoKit.Dropdown" id="jp-f-state" label="Prefecture" placeholder="Select prefecture" options="{{ jpPrefDd }}" value="{{ jpPrefValue }}" onChange="{{ jpPickPref }}" filterable="{{ true }}" filterPlaceholder="Search by name or code…" emptyText="No prefecture matches your search" errorMessage="{{ jpPrefErr }}" maxHeight="{{ 280 }}" hint-size="100%,64px"></x-import>
+              <sc-if value="{{ jpPrefPicked }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020);font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)" lang="ja">{{ jpPrefKanji }}  ·  {{ jpPrefKana }}</div></sc-if>
+            </div>
+
+            <div>
+              <div style="font-size:14px;font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary);margin-bottom:var(--b-spacer-040)">City/Ward</div>
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpcCityEn.id }}" label="{{ jpcCityEn.label }}" placeholder="{{ jpcCityEn.placeholder }}" value="{{ jpcCityEn.value }}" onChange="{{ jpcCityEn.onChange }}" errorMessage="{{ jpcCityEn.err }}" hint-size="100%,64px"></x-import>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start;margin-top:var(--b-spacer-060)">
+                <sc-for list="{{ jpcCityJa }}" as="f" hint-placeholder-count="2">
+                <div style="min-width:0">
+                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="{{ f.lang }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+                  <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
+                </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:14px;font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary);margin-bottom:var(--b-spacer-040)">District/Town area</div>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
+                <sc-for list="{{ jpcDistrictJa }}" as="f" hint-placeholder-count="2">
+                <div style="min-width:0">
+                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="{{ f.lang }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+                  <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
+                </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:14px;font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary);margin-bottom:var(--b-spacer-040)">Chōme and Banchi</div>
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpcStreetEn.id }}" label="{{ jpcStreetEn.label }}" description="{{ jpcStreetEn.desc }}" placeholder="{{ jpcStreetEn.placeholder }}" value="{{ jpcStreetEn.value }}" onChange="{{ jpcStreetEn.onChange }}" errorMessage="{{ jpcStreetEn.err }}" hint-size="100%,80px"></x-import>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start;margin-top:var(--b-spacer-060)">
+                <sc-for list="{{ jpcStreetJa }}" as="f" hint-placeholder-count="2">
+                <div style="min-width:0">
+                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="{{ f.lang }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+                  <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
+                </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpcBuilding.id }}" label="{{ jpcBuilding.label }}" placeholder="{{ jpcBuilding.placeholder }}" value="{{ jpcBuilding.value }}" onChange="{{ jpcBuilding.onChange }}" errorMessage="{{ jpcBuilding.err }}" hint-size="100%,64px"></x-import>
+            <x-import component-from-global-scope="BentoKit.PhoneField" id="jp-f-phone" label="Phone number" dial="+81" dialOptions="{{ jpDialDd }}" dialDisabled="{{ true }}" placeholder="{{ jpPhone.placeholder }}" value="{{ jpPhone.value }}" onChange="{{ jpPhone.onChange }}" errorMessage="{{ jpPhone.err }}" hint-size="100%,64px"></x-import>
+            <div style="margin-top:calc(-1 * var(--b-spacer-040));font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">Enter your number without the 0 at the start.</div>
           </div>
         </x-import>
         <x-import component-from-global-scope="BentoKit.SidepanelActions">
-          <span title="Prototype helper"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" onClick="{{ jpFillExample }}" hint-size="140px,36px">Fill example data</x-import></span>
+          <span title="Prototype helper" style="display:inline-flex;align-items:center;gap:var(--b-spacer-040)">
+            <sc-if value="{{ jpFormEmpty }}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ jpFillValid }}" hint-size="130px,32px">Valid example</x-import>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ jpFillErrors }}" hint-size="150px,32px">Error example</x-import>
+            </sc-if>
+            <sc-if value="{{ jpFormFilled }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ jpClearForm }}" hint-size="120px,32px">Clear example</x-import>
+            </sc-if>
+          </span>
           <span style="flex:1"></span>
           <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ closeJpDrawer }}" hint-size="90px,36px">Cancel</x-import>
-          <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" onClick="{{ jpAddStore }}" hint-size="100px,36px">Add store</x-import>
+          <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" onClick="{{ jpAddStore }}" hint-size="120px,36px">{{ jpDrawerCta }}</x-import>
+        </x-import>
+      </x-import>
+      </sc-if>
+
+      <!-- ============ JAPAN: EDIT STORE POPUP (Device settings (JP)) ============ -->
+      <sc-if value="{{ jpeOpen }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="BentoKit.Modal" size="medium" title="Edit store" description="{{ jpeSub }}" onClose="{{ jpeClose }}" hint-size="0px,0px">
+        <x-import component-from-global-scope="BentoKit.ModalContent" id="jpe-body">
+          <div style="display:flex;flex-direction:column;gap:var(--b-spacer-080);padding-top:var(--b-spacer-040)">
+            <sc-if value="{{ jpeShowSummary }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="critical" title="{{ jpeSummaryTitle }}" hint-size="100%,100px"><ul style="margin:0;padding-left:18px">
+              <sc-for list="{{ jpeSummaryItems }}" as="it" hint-placeholder-count="2"><li><a href="#" onClick="{{ it.go }}" style="color:inherit;text-decoration:underline">{{ it.label }}</a></li></sc-for>
+            </ul></x-import>
+            </sc-if>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpeDesc.id }}" label="{{ jpeDesc.label }}" description="{{ jpeDesc.desc }}" value="{{ jpeDesc.value }}" onChange="{{ jpeDesc.onChange }}" errorMessage="{{ jpeDesc.err }}" hint-size="100%,80px"></x-import>
+
+            <x-import component-from-global-scope="BentoKit.FormTitle" title="Store address" description="In Latin characters" subsection="{{ true }}"></x-import>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpePostal.id }}" label="{{ jpePostal.label }}" placeholder="{{ jpePostal.placeholder }}" value="{{ jpePostal.value }}" onChange="{{ jpePostal.onChange }}" errorMessage="{{ jpePostal.err }}" hint-size="100%,64px"></x-import>
+              <x-import component-from-global-scope="BentoKit.Dropdown" id="jpe-f-state" label="Prefecture" placeholder="Select prefecture" options="{{ jpPrefDd }}" value="{{ jpePrefValue }}" onChange="{{ jpePickPref }}" filterable="{{ true }}" filterPlaceholder="Search by name or code…" emptyText="No prefecture matches your search" errorMessage="{{ jpePrefErr }}" maxHeight="{{ 240 }}" hint-size="100%,64px"></x-import>
+            </div>
+            <sc-for list="{{ jpeAddrFields }}" as="f" hint-placeholder-count="4">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+            </sc-for>
+            <x-import component-from-global-scope="BentoKit.PhoneField" id="jpe-f-phone" label="Phone number" dial="+81" dialOptions="{{ jpDialDd }}" dialDisabled="{{ true }}" placeholder="{{ jpePhone.placeholder }}" value="{{ jpePhone.value }}" onChange="{{ jpePhone.onChange }}" errorMessage="{{ jpePhone.err }}" hint-size="100%,64px"></x-import>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpeExtRef.id }}" label="{{ jpeExtRef.label }}" description="{{ jpeExtRef.desc }}" value="{{ jpeExtRef.value }}" onChange="{{ jpeExtRef.onChange }}" errorMessage="{{ jpeExtRef.err }}" hint-size="100%,80px"></x-import>
+
+            <x-import component-from-global-scope="BentoKit.FormTitle" title="Japanese store details" description="Kanji and Katakana, shown to shoppers in Japan" subsection="{{ true }}"></x-import>
+            <sc-for list="{{ jpePairRowsA }}" as="r" hint-placeholder-count="1">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
+              <sc-for list="{{ r.cells }}" as="f" hint-placeholder-count="2">
+              <div style="min-width:0">
+                <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" lang="ja" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+                <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
+              </div>
+              </sc-for>
+            </div>
+            </sc-for>
+            <div id="jpe-pref-text" style="display:flex;flex-direction:column;gap:var(--b-spacer-020)">
+              <span style="font-weight:var(--b-text-body-stronger-font-weight)">Prefecture</span>
+              <sc-if value="{{ jpePrefPicked }}" hint-placeholder-val="{{ true }}"><span lang="ja">{{ jpePrefKanji }}<span aria-hidden="true" style="color:var(--b-color-label-secondary)">  ·  </span>{{ jpePrefKana }}</span></sc-if>
+              <span style="font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">Filled in from the store address.</span>
+            </div>
+            <sc-for list="{{ jpePairRowsB }}" as="r" hint-placeholder-count="3">
+            <div>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start">
+                <sc-for list="{{ r.cells }}" as="f" hint-placeholder-count="2">
+                <div style="min-width:0">
+                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" lang="ja" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+                  <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
+                </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:var(--b-spacer-040);font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">{{ r.desc }}</div>
+            </div>
+            </sc-for>
+
+            <div id="jpe-fixed" style="padding:var(--b-spacer-060) var(--b-spacer-070);border-radius:var(--b-border-radius-m);background:var(--b-color-background-secondary)">
+              <div style="display:flex;align-items:center;gap:var(--b-spacer-040);font-weight:var(--b-text-body-stronger-font-weight);margin-bottom:var(--b-spacer-020)"><span style="width:16px;height:16px;display:inline-flex;line-height:0;color:var(--b-color-label-secondary)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="lock" size="16" hint-size="16px,16px"></x-import></span>Can’t be changed</div>
+              <div style="font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary);margin-bottom:var(--b-spacer-040)">The store reference and shopper statements are set when the store is created.</div>
+              <x-import component-from-global-scope="BentoKit.StructuredList" items="{{ jpeFixed }}" layout="42-58" hint-size="100%,90px"></x-import>
+            </div>
+
+            <sc-if value="{{ jpeRisky }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="warning" title="Before you save" hint-size="100%,72px"><span>Address changes flow through to reconciliation, acquirer records and terminal routing.</span></x-import>
+            </sc-if>
+          </div>
+        </x-import>
+        <x-import component-from-global-scope="BentoKit.ModalActions">
+          <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ jpeClose }}" hint-size="90px,36px">Cancel</x-import>
+          <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" disabled="{{ jpeSaveDisabled }}" onClick="{{ jpeSave }}" hint-size="120px,36px">Save changes</x-import>
         </x-import>
       </x-import>
       </sc-if>
 
       <!-- ============ CSV UPLOAD MODAL (shared by Add stores and Japan stores) ============ -->
       <sc-if value="{{ csvOpen }}" hint-placeholder-val="{{ false }}">
-      <x-import component-from-global-scope="BentoKit.Modal" size="large" title="Upload stores from a CSV" description="{{ csvIntro }}" onClose="{{ csvClose }}" hint-size="0px,0px">
+      <x-import component-from-global-scope="BentoKit.Modal" size="{{ 1040 }}" title="Upload stores from a CSV" description="{{ csvIntro }}" onClose="{{ csvClose }}" hint-size="0px,0px">
         <x-import component-from-global-scope="BentoKit.ModalContent" id="csv-body">
-          <div style="display:flex;flex-direction:column;gap:var(--b-spacer-090)">
-            <!-- File requirements stay in the same place in every state, so the rules are always one click away. -->
-            <section aria-labelledby="csv-req-title" style="border:1px solid var(--b-color-outline-primary);border-radius:var(--b-border-radius-m)">
-              <div style="display:flex;align-items:center;gap:var(--b-spacer-080);padding:var(--b-spacer-070)">
-                <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:var(--b-border-radius-xl);background:var(--b-color-background-tertiary);color:var(--b-color-label-primary)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="document-1" size="{{ 16 }}" hint-size="16px,16px"></x-import></span>
-                <div style="flex:1;min-width:0">
-                  <h3 id="csv-req-title" style="margin:0;font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:var(--b-text-body-strongest-font-weight);line-height:var(--b-text-body-line-height);color:var(--b-color-label-primary)">Start from our template</h3>
-                  <div style="margin-top:var(--b-spacer-010);color:var(--b-color-label-secondary)">{{ csvReqText }}</div>
-                </div>
-                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" condensed="{{ true }}" iconLeft="download" onClick="{{ csvTemplate }}" hint-size="170px,28px">Download template</x-import>
-              </div>
-              <x-import component-from-global-scope="BentoKit.Accordion" id="csv-guide-toggle" contained="{{ true }}" title="Column requirements" meta="{{ csvGuideMeta }}" open="{{ csvGuideOpen }}" onToggle="{{ csvGuideToggle }}" hint-size="100%,44px">
-                <div style="display:flex;flex-direction:column;gap:var(--b-spacer-080)">
-                  <sc-for list="{{ csvGuide }}" as="g" hint-placeholder-count="1">
-                  <div>
-                    <sc-if value="{{ g.heading }}" hint-placeholder-val="{{ false }}">
-                    <h4 style="margin:0;font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:var(--b-text-body-strongest-font-weight);line-height:var(--b-text-body-line-height);color:var(--b-color-label-primary)">{{ g.heading }}</h4>
-                    <p style="margin:var(--b-spacer-010) 0 var(--b-spacer-050);color:var(--b-color-label-secondary)">{{ g.note }}</p>
-                    </sc-if>
-                    <x-import component-from-global-scope="BentoKit.Table" ariaLabel="{{ g.label }}" columns="{{ csvGuideCols }}" rows="{{ g.rows }}" rowAttr="data-csv-guide" hint-size="100%,300px"></x-import>
-                  </div>
-                  </sc-for>
-                </div>
-              </x-import>
-            </section>
+          <div style="display:flex;flex-direction:column;gap:var(--b-spacer-080)">
+            <!-- Start from our template: sits above the drop box -->
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="highlight" title="Start from our template" actions="{{ csvStartActions }}" hint-size="100%,120px">
+              <div>{{ csvReqText }}</div>
+            </x-import>
 
             <!-- One file slot: uploader -> checking -> review. The file card is the anchor between states. -->
-            <section aria-labelledby="csv-file-title" style="display:flex;flex-direction:column;gap:var(--b-spacer-070)">
-              <h3 id="csv-file-title" style="margin:0;font-family:var(--b-text-subtitle-font-family);font-size:var(--b-text-subtitle-font-size);font-weight:var(--b-text-subtitle-font-weight);line-height:var(--b-text-subtitle-line-height);color:var(--b-color-label-primary)">{{ csvFileTitle }}</h3>
+            <section aria-label="Upload your file" style="display:flex;flex-direction:column;gap:var(--b-spacer-070)">
               <sc-if value="{{ csvShowUploader }}" hint-placeholder-val="{{ true }}">
-              <x-import component-from-global-scope="BentoKit.FileUploader" inputId="csv-input" accept=".csv,text/csv" title="Drop your CSV file here" description="or" buttonLabel="Browse files" restrictions="{{ csvRestrictions }}" error="{{ csvUploaderError }}" onFiles="{{ csvFiles }}" onBrowse="{{ csvBrowse }}" hint-size="100%,190px"></x-import>
+              <x-import component-from-global-scope="BentoKit.FileUploader" inputId="csv-input" accept=".csv,text/csv" title="Drag and drop your CSV here" description="or" buttonLabel="browse files" restrictions="{{ csvRestrictions }}" error="{{ csvUploaderError }}" onFiles="{{ csvFiles }}" onBrowse="{{ csvBrowse }}" hint-size="100%,190px">
+                <span style="color:var(--b-color-label-secondary)">Sample data for the prototype</span>
+                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" condensed="{{ true }}" onClick="{{ csvSampleBig }}" hint-size="150px,28px">{{ csvSampleBigLabel }}</x-import>
+                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" condensed="{{ true }}" onClick="{{ csvSampleBigFix }}" hint-size="150px,28px">{{ csvSampleBigFixLabel }}</x-import>
+                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" condensed="{{ true }}" onClick="{{ csvSampleValid }}" hint-size="130px,28px">{{ csvSampleValidLabel }}</x-import>
+                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" condensed="{{ true }}" onClick="{{ csvSampleErrors }}" hint-size="150px,28px">{{ csvSampleErrorsLabel }}</x-import>
+              </x-import>
               </sc-if>
               <sc-if value="{{ csvHasFile }}" hint-placeholder-val="{{ false }}">
               <div role="status"><x-import component-from-global-scope="BentoKit.FileCard" name="{{ csvFileName }}" meta="{{ csvMeta }}" error="{{ csvFileError }}" loading="{{ csvLoading }}" onRemove="{{ csvReset }}" removeLabel="Remove file" hint-size="100%,40px"></x-import></div>
               </sc-if>
-              <sc-if value="{{ csvShowSamples }}" hint-placeholder-val="{{ true }}">
-              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:var(--b-spacer-020) var(--b-spacer-040);color:var(--b-color-label-secondary)">
-                <span>No file to hand? Try a sample:</span>
-                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ csvSampleValid }}" hint-size="120px,28px">{{ csvSampleValidLabel }}</x-import>
-                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ csvSampleErrors }}" hint-size="140px,28px">{{ csvSampleErrorsLabel }}</x-import>
-                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ csvSampleBig }}" hint-size="90px,28px">{{ csvSampleBigLabel }}</x-import>
-                <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ csvSampleBigFix }}" hint-size="140px,28px">{{ csvSampleBigFixLabel }}</x-import>
-              </div>
-              </sc-if>
 
               <sc-if value="{{ csvParsed }}" hint-placeholder-val="{{ false }}">
-              <x-import component-from-global-scope="BentoKit.SummaryGrid" items="{{ csvStats }}" hint-size="100%,80px"></x-import>
               <sc-if value="{{ csvHasIgnored }}" hint-placeholder-val="{{ false }}">
               <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="warning" variant="tip" description="{{ csvIgnoredText }}" hint-size="100%,40px"></x-import>
-              </sc-if>
-              <sc-if value="{{ csvAllOk }}" hint-placeholder-val="{{ false }}">
-              <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="success" description="{{ csvAllOkText }}" hint-size="100%,64px"></x-import>
               </sc-if>
               <sc-if value="{{ csvHasErrors }}" hint-placeholder-val="{{ false }}">
               <div>
@@ -1523,6 +1535,23 @@
               </sc-if>
               </sc-if>
             </section>
+
+            <!-- Column requirements: required/optional counts + expandable column reference with examples -->
+            <x-import component-from-global-scope="BentoKit.Accordion" id="csv-guide-toggle" card="{{ true }}" title="{{ csvGuideTitleNode }}" meta="{{ csvGuideMetaLabel }}" open="{{ csvGuideOpen }}" onToggle="{{ csvGuideToggle }}" hint-size="100%,44px">
+                <div style="display:flex;flex-direction:column;gap:var(--b-spacer-070)">
+                  <div style="color:var(--b-color-label-secondary)">{{ csvColsNote }}</div>
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--b-spacer-090);align-items:start">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:var(--b-spacer-050);margin-bottom:var(--b-spacer-050)"><span style="font-weight:var(--b-text-body-strongest-font-weight);color:var(--b-color-label-primary)">Required</span><span style="color:var(--b-color-label-secondary)">{{ csvReqNote }}</span></div>
+                      <x-import component-from-global-scope="BentoKit.Table" ariaLabel="Required columns" columns="{{ csvExCols }}" rows="{{ csvReqRows }}" rowAttr="data-csv-req" hint-size="100%,440px"></x-import>
+                    </div>
+                    <div>
+                      <div style="display:flex;align-items:center;gap:var(--b-spacer-050);margin-bottom:var(--b-spacer-050)"><span style="font-weight:var(--b-text-body-strongest-font-weight);color:var(--b-color-label-primary)">Optional</span><span style="color:var(--b-color-label-secondary)">{{ csvOptNote }}</span></div>
+                      <x-import component-from-global-scope="BentoKit.Table" ariaLabel="Optional columns" columns="{{ csvExCols }}" rows="{{ csvOptRows }}" rowAttr="data-csv-opt" hint-size="100%,440px"></x-import>
+                    </div>
+                  </div>
+                </div>
+              </x-import>
           </div>
         </x-import>
         <x-import component-from-global-scope="BentoKit.ModalActions">
@@ -1532,6 +1561,34 @@
         </x-import>
       </x-import>
       </sc-if>
+
+      <!-- ============ CSV TEMPLATE PAGE ============ -->
+      <sc-if value="{{ csvTplPageOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;z-index:200;overflow:auto;background:var(--b-color-background-primary)">
+      <div style="max-width:1040px;margin:0 auto;padding:20px 24px 64px;font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);line-height:var(--b-text-body-line-height);color:var(--b-color-label-primary)">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+          <span onClick="{{ csvTplBack }}" style="cursor:pointer;color:var(--b-color-link-primary, #0065C9);text-decoration:underline">Upload stores from a CSV</span>
+          <span style="width:14px;height:14px;color:var(--b-color-label-tertiary);display:inline-flex;line-height:0"><svg xmlns="http://www.w3.org/2000/svg" fill="none" width="100%" height="100%"><path fill="currentColor" d="M5.43924 10.9999L8.43924 7.99989L5.43924 4.99989L6.4999 3.93923L10.5606 7.99989L6.4999 12.0605L5.43924 10.9999Z"></path></svg></span>
+          <span>CSV template</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px;margin-bottom:24px">
+          <div style="flex:1;min-width:0">
+            <h1 style="margin:0 0 6px;font-family:var(--b-text-title-font-family);font-size:24px;font-weight:600">{{ csvTplTitle }}</h1>
+            <div style="color:var(--b-color-label-secondary);max-width:640px">{{ csvTplIntro }}</div>
+          </div>
+          <div style="flex-shrink:0;display:flex;gap:var(--b-spacer-040)">
+            <sc-if value="{{ csvTplHasPref }}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ csvTplPrefPage }}" hint-size="170px,36px">Prefecture reference</x-import>
+            </sc-if>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" iconLeft="download" onClick="{{ csvTplDownloadPage }}" hint-size="160px,36px">Download template</x-import>
+          </div>
+        </div>
+        <x-import component-from-global-scope="BentoKit.Table" ariaLabel="CSV template columns" columns="{{ csvTplRefCols }}" rows="{{ csvTplRef }}" rowAttr="data-csv-tpl" hint-size="100%,600px"></x-import>
+        <div style="margin-top:24px"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ csvTplBack }}" hint-size="150px,36px">Back to upload</x-import></div>
+      </div>
+      </div>
+      </sc-if>
+
       <!-- ============ STORE DETAIL ============ -->
       <sc-if value="{{ isStoreDetail }}" hint-placeholder-val="{{ false }}">
       <div style="max-width:1500px;margin:0 auto;padding:20px 24px 64px">
@@ -2991,19 +3048,32 @@
           <div style="grid-column:4 / -1;max-width:900px">
             <div style="display:flex;align-items:center;gap:24px;margin-bottom:28px">
               <span style="width:56px;height:56px;border-radius:var(--b-border-radius-l);border:1px solid var(--b-color-outline-secondary);display:inline-flex;align-items:center;justify-content:center;color:var(--b-color-label-primary);flex-shrink:0"><span style="width:32px;height:32px;display:inline-flex;line-height:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="100%" height="100%" fill="none"><path fill="currentColor" d="M11.5596 1.25C12.666 1.25 13.6671 1.91298 14.0947 2.92773L14.1729 3.13574L14.1855 3.17676L14.1943 3.21875L14.7344 5.84961L14.75 5.92383V6.87988C14.75 7.71477 14.3808 8.54208 13.75 9.09277V13.25H14.75V14.75H1.25V13.25H2.25V9.10449C1.61449 8.55344 1.25 7.71835 1.25 6.87988V5.92285L1.26562 5.84668L1.8252 3.16016L1.84082 3.11523C2.22379 2.00737 3.26584 1.25 4.4502 1.25H11.5596ZM9.99707 8.88086C9.49495 9.41361 8.78659 9.75 8 9.75C7.21317 9.75 6.5041 9.41389 6.00195 8.88086C5.44704 9.47132 4.63596 9.81723 3.75 9.73633V13.25H12.25V9.73633C11.3637 9.81732 10.552 9.47162 9.99707 8.88086ZM6.75 6.75V7C6.75 7.68579 7.31421 8.25 8 8.25C8.68579 8.25 9.25 7.68579 9.25 7V6.75H6.75ZM2.75 6.75V6.87988C2.75 7.5767 3.21341 8.13782 3.7793 8.22949L3.78418 8.23047C4.56692 8.36197 5.25 7.75617 5.25 7V6.75H2.75ZM10.75 6.75V7C10.75 7.75617 11.4331 8.36197 12.2158 8.23047C12.784 8.12963 13.25 7.55748 13.25 6.87988V6.75H10.75ZM4.4502 2.75C3.92615 2.75 3.45735 3.07847 3.27148 3.57227L2.92188 5.25H5.41504L6.04004 2.75H4.4502ZM6.95996 5.25H9.03906L8.41406 2.75H7.58496L6.95996 5.25ZM10.585 5.25H13.0811L12.7363 3.57324C12.5596 3.08154 12.0881 2.75 11.5596 2.75H9.95996L10.585 5.25Z"></path></svg></span></span>
-              <div style="font-family:var(--b-text-title-font-family);font-size:20px;font-weight:600">Store 1_Amsterdam</div>
+              <div style="font-family:var(--b-text-title-font-family);font-size:20px;font-weight:600">{{ storeViewName }}</div>
             </div>
             <h3 style="margin:0 0 16px;font-family:var(--b-text-title-font-family);font-size:16px;font-weight:600">Details</h3>
             <dl style="margin:0 0 36px;display:grid;grid-template-columns:270px minmax(0,1fr);row-gap:16px;column-gap:24px;font-size:14px;align-items:center">
-              <dt style="color:var(--b-color-label-secondary)">Store status</dt><dd style="margin:0;display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="{{ storeDetailStatusVariant }}" hint-size="80px,22px">{{ storeDetailStatus }}</x-import><span class="b-status-help" tabindex="0" style="position:relative;display:inline-flex;width:16px;height:16px;color:var(--b-color-label-primary);cursor:help;outline:none"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="info" size="16px" hint-size="16px,16px"></x-import><div class="b-status-pop" role="tooltip" style="position:absolute;top:24px;left:0;z-index:60;width:320px;padding:var(--b-spacer-080);background:var(--b-color-background-primary);border:1px solid var(--b-color-separator-primary);border-radius:var(--b-border-radius-l);box-shadow:0 8px 24px rgba(0,18,34,0.16);cursor:default;color:var(--b-color-label-primary)"><div style="display:flex;flex-direction:column;gap:var(--b-spacer-070)"><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="green" hint-size="70px,20px">Active</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store is open and its assigned terminals can accept payments.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="orange" hint-size="70px,20px">Inactive</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store is paused and its terminals cannot accept new payments. Payments already in progress can still be captured, and you can reactivate the store at any time.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="orange" hint-size="140px,20px">Inactive with modification</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store cannot accept new payments, but existing payments can still be changed, for example to issue refunds. You can reactivate the store at any time.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="blue" hint-size="70px,20px">Pending</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store is in the process of closing. New payments have stopped and its assigned terminals are being returned to your inventory. Once this completes, the store becomes Closed.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="grey" hint-size="70px,20px">Closed</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">Payments stop permanently and terminals are returned to your inventory. A closed store cannot be reopened.</div></div></div></div></span></dd>
-              <dt style="color:var(--b-color-label-secondary)">Store reference</dt><dd style="margin:0;display:flex;align-items:center;gap:10px">Store 1_Amsterdam<button type="button" aria-label="Copy store reference" style="width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;color:var(--b-color-label-secondary);display:inline-flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"><path fill="currentColor" d="M8 1.25C9.51878 1.25 10.75 2.48122 10.75 4V5.25H12C13.5188 5.25 14.75 6.48122 14.75 8V12C14.75 13.5188 13.5188 14.75 12 14.75H8C6.48122 14.75 5.25 13.5188 5.25 12V10.75H4C2.48122 10.75 1.25 9.51878 1.25 8V4C1.25 2.48122 2.48122 1.25 4 1.25H8ZM8 6.75C7.30964 6.75 6.75 7.30964 6.75 8V12C6.75 12.6904 7.30964 13.25 8 13.25H12C12.6904 13.25 13.25 12.6904 13.25 12V8C13.25 7.30964 12.6904 6.75 12 6.75H8ZM4 2.75C3.30964 2.75 2.75 3.30964 2.75 4V8C2.75 8.69036 3.30964 9.25 4 9.25H5.25V8C5.25 6.48122 6.48122 5.25 8 5.25H9.25V4C9.25 3.30964 8.69036 2.75 8 2.75H4Z"></path></svg></button></dd>
-              <dt style="color:var(--b-color-label-secondary)">Store ID</dt><dd style="margin:0;display:flex;align-items:center;gap:10px">ST3294D22322BD5PPM6852ZKW<button type="button" aria-label="Copy store ID" style="width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;color:var(--b-color-label-secondary);display:inline-flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"><path fill="currentColor" d="M8 1.25C9.51878 1.25 10.75 2.48122 10.75 4V5.25H12C13.5188 5.25 14.75 6.48122 14.75 8V12C14.75 13.5188 13.5188 14.75 12 14.75H8C6.48122 14.75 5.25 13.5188 5.25 12V10.75H4C2.48122 10.75 1.25 9.51878 1.25 8V4C1.25 2.48122 2.48122 1.25 4 1.25H8ZM8 6.75C7.30964 6.75 6.75 7.30964 6.75 8V12C6.75 12.6904 7.30964 13.25 8 13.25H12C12.6904 13.25 13.25 12.6904 13.25 12V8C13.25 7.30964 12.6904 6.75 12 6.75H8ZM4 2.75C3.30964 2.75 2.75 3.30964 2.75 4V8C2.75 8.69036 3.30964 9.25 4 9.25H5.25V8C5.25 6.48122 6.48122 5.25 8 5.25H9.25V4C9.25 3.30964 8.69036 2.75 8 2.75H4Z"></path></svg></button></dd>
-              <dt style="color:var(--b-color-label-secondary)">Address</dt><dd style="margin:0">Depijp</dd>
-              <dt style="color:var(--b-color-label-secondary)">Zip code</dt><dd style="margin:0">1075NS</dd>
-              <dt style="color:var(--b-color-label-secondary)">City</dt><dd style="margin:0">Amsterdam</dd>
-              <dt style="color:var(--b-color-label-secondary)">Country/Region</dt><dd style="margin:0">Netherlands</dd>
+              <dt style="color:var(--b-color-label-secondary)">Store status</dt><dd style="margin:0;display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="{{ storeViewStatusVariant }}" hint-size="80px,22px">{{ storeViewStatus }}</x-import><span class="b-status-help" tabindex="0" style="position:relative;display:inline-flex;width:16px;height:16px;color:var(--b-color-label-primary);cursor:help;outline:none"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="info" size="16px" hint-size="16px,16px"></x-import><div class="b-status-pop" role="tooltip" style="position:absolute;top:24px;left:0;z-index:60;width:320px;padding:var(--b-spacer-080);background:var(--b-color-background-primary);border:1px solid var(--b-color-separator-primary);border-radius:var(--b-border-radius-l);box-shadow:0 8px 24px rgba(0,18,34,0.16);cursor:default;color:var(--b-color-label-primary)"><div style="display:flex;flex-direction:column;gap:var(--b-spacer-070)"><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="green" hint-size="70px,20px">Active</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store is open and its assigned terminals can accept payments.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="orange" hint-size="70px,20px">Inactive</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store is paused and its terminals cannot accept new payments. Payments already in progress can still be captured, and you can reactivate the store at any time.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="orange" hint-size="140px,20px">Inactive with modification</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store cannot accept new payments, but existing payments can still be changed, for example to issue refunds. You can reactivate the store at any time.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="blue" hint-size="70px,20px">Pending</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">The store is in the process of closing. New payments have stopped and its assigned terminals are being returned to your inventory. Once this completes, the store becomes Closed.</div></div><div><x-import component-from-global-scope="PXDesignSystem_25da7e.Tag" variant="grey" hint-size="70px,20px">Closed</x-import><div style="font-size:13px;line-height:1.5;color:var(--b-color-label-secondary);margin-top:var(--b-spacer-030)">Payments stop permanently and terminals are returned to your inventory. A closed store cannot be reopened.</div></div></div></div></span></dd>
+              <dt style="color:var(--b-color-label-secondary)">Store reference</dt><dd style="margin:0;display:flex;align-items:center;gap:10px">{{ storeViewRef }}<button type="button" aria-label="Copy store reference" style="width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;color:var(--b-color-label-secondary);display:inline-flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"><path fill="currentColor" d="M8 1.25C9.51878 1.25 10.75 2.48122 10.75 4V5.25H12C13.5188 5.25 14.75 6.48122 14.75 8V12C14.75 13.5188 13.5188 14.75 12 14.75H8C6.48122 14.75 5.25 13.5188 5.25 12V10.75H4C2.48122 10.75 1.25 9.51878 1.25 8V4C1.25 2.48122 2.48122 1.25 4 1.25H8ZM8 6.75C7.30964 6.75 6.75 7.30964 6.75 8V12C6.75 12.6904 7.30964 13.25 8 13.25H12C12.6904 13.25 13.25 12.6904 13.25 12V8C13.25 7.30964 12.6904 6.75 12 6.75H8ZM4 2.75C3.30964 2.75 2.75 3.30964 2.75 4V8C2.75 8.69036 3.30964 9.25 4 9.25H5.25V8C5.25 6.48122 6.48122 5.25 8 5.25H9.25V4C9.25 3.30964 8.69036 2.75 8 2.75H4Z"></path></svg></button></dd>
+              <dt style="color:var(--b-color-label-secondary)">Store ID</dt><dd style="margin:0;display:flex;align-items:center;gap:10px">{{ storeViewId }}<button type="button" aria-label="Copy store ID" style="width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;color:var(--b-color-label-secondary);display:inline-flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"><path fill="currentColor" d="M8 1.25C9.51878 1.25 10.75 2.48122 10.75 4V5.25H12C13.5188 5.25 14.75 6.48122 14.75 8V12C14.75 13.5188 13.5188 14.75 12 14.75H8C6.48122 14.75 5.25 13.5188 5.25 12V10.75H4C2.48122 10.75 1.25 9.51878 1.25 8V4C1.25 2.48122 2.48122 1.25 4 1.25H8ZM8 6.75C7.30964 6.75 6.75 7.30964 6.75 8V12C6.75 12.6904 7.30964 13.25 8 13.25H12C12.6904 13.25 13.25 12.6904 13.25 12V8C13.25 7.30964 12.6904 6.75 12 6.75H8ZM4 2.75C3.30964 2.75 2.75 3.30964 2.75 4V8C2.75 8.69036 3.30964 9.25 4 9.25H5.25V8C5.25 6.48122 6.48122 5.25 8 5.25H9.25V4C9.25 3.30964 8.69036 2.75 8 2.75H4Z"></path></svg></button></dd>
+              <dt style="color:var(--b-color-label-secondary)">Address</dt><dd style="margin:0">{{ storeViewAddress }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Zip code</dt><dd style="margin:0">{{ storeViewZip }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">City</dt><dd style="margin:0">{{ storeViewCity }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Country/Region</dt><dd style="margin:0">{{ storeViewCountry }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Shopper statement</dt><dd style="margin:0">{{ storeViewShopper }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Phone number</dt><dd style="margin:0">{{ storeViewPhone }}</dd>
               <dt style="color:var(--b-color-label-secondary)">One-time password</dt><dd style="margin:0;display:flex;align-items:center;gap:10px">757238 · 10 seconds remaining<button type="button" aria-label="Copy one-time password" style="width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;color:var(--b-color-label-secondary);display:inline-flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"><path fill="currentColor" d="M8 1.25C9.51878 1.25 10.75 2.48122 10.75 4V5.25H12C13.5188 5.25 14.75 6.48122 14.75 8V12C14.75 13.5188 13.5188 14.75 12 14.75H8C6.48122 14.75 5.25 13.5188 5.25 12V10.75H4C2.48122 10.75 1.25 9.51878 1.25 8V4C1.25 2.48122 2.48122 1.25 4 1.25H8ZM8 6.75C7.30964 6.75 6.75 7.30964 6.75 8V12C6.75 12.6904 7.30964 13.25 8 13.25H12C12.6904 13.25 13.25 12.6904 13.25 12V8C13.25 7.30964 12.6904 6.75 12 6.75H8ZM4 2.75C3.30964 2.75 2.75 3.30964 2.75 4V8C2.75 8.69036 3.30964 9.25 4 9.25H5.25V8C5.25 6.48122 6.48122 5.25 8 5.25H9.25V4C9.25 3.30964 8.69036 2.75 8 2.75H4Z"></path></svg></button></dd>
             </dl>
+            <sc-if value="{{ storeViewHasJa }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:var(--b-spacer-030);margin:0 0 16px">
+              <h3 style="margin:0;font-family:var(--b-text-title-font-family);font-size:16px;font-weight:600">Japanese store details</h3>
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.Tooltip" content="{{ jpDetailJaTip }}" placement="right" hint-size="16px,16px"><span style="display:inline-flex;align-items:center;width:16px;height:16px;color:var(--b-color-label-secondary);cursor:help"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="info" size="16px" hint-size="16px,16px"></x-import></span></x-import>
+            </div>
+            <dl style="margin:0 0 36px;display:grid;grid-template-columns:270px minmax(0,1fr);row-gap:16px;column-gap:24px;font-size:14px;align-items:center">
+              <dt style="color:var(--b-color-label-secondary)">Store name</dt><dd style="margin:0" lang="ja">{{ storeViewNameJa }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Prefecture</dt><dd style="margin:0" lang="ja">{{ storeViewPrefJa }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">City/Ward</dt><dd style="margin:0" lang="ja">{{ storeViewCityJa }}</dd>
+            </dl>
+            </sc-if>
             <h3 style="margin:0 0 16px;font-family:var(--b-text-title-font-family);font-size:16px;font-weight:600">Payment methods and currencies</h3>
             <dl style="margin:0 0 36px;display:grid;grid-template-columns:270px minmax(0,1fr);row-gap:16px;column-gap:24px;font-size:14px;align-items:center">
               <dt style="color:var(--b-color-label-secondary)">Currencies</dt><dd style="margin:0"><span style="padding:2px 8px;border-radius:var(--b-border-radius-s);background:var(--b-color-background-secondary);font-size:13px;color:var(--b-color-label-secondary)">EUR</span></dd>
@@ -3011,10 +3081,10 @@
             </dl>
             <h3 style="margin:0 0 16px;font-family:var(--b-text-title-font-family);font-size:16px;font-weight:600">Terminal status</h3>
             <dl style="margin:0;display:grid;grid-template-columns:270px minmax(0,1fr);row-gap:16px;column-gap:24px;font-size:14px;align-items:center">
-              <dt style="color:var(--b-color-label-secondary)">Total terminals</dt><dd style="margin:0">1</dd>
-              <dt style="color:var(--b-color-label-secondary)">Online today</dt><dd style="margin:0;display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--b-color-decorative-green)"></span>0</dd>
-              <dt style="color:var(--b-color-label-secondary)">Online last 7 days</dt><dd style="margin:0;display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--b-color-decorative-orange)"></span>1</dd>
-              <dt style="color:var(--b-color-label-secondary)">Switched off</dt><dd style="margin:0;display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--b-color-decorative-red)"></span>0</dd>
+              <dt style="color:var(--b-color-label-secondary)">Total terminals</dt><dd style="margin:0">{{ storeViewTerminals }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Online today</dt><dd style="margin:0;display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--b-color-decorative-green)"></span>{{ storeViewTermOnline }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Online last 7 days</dt><dd style="margin:0;display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--b-color-decorative-orange)"></span>{{ storeViewTermWeek }}</dd>
+              <dt style="color:var(--b-color-label-secondary)">Switched off</dt><dd style="margin:0;display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--b-color-decorative-red)"></span>{{ storeViewTermOff }}</dd>
             </dl>
           </div>
           </sc-if>
@@ -3185,6 +3255,46 @@
       </div>
       </sc-if>
 
+      <!-- ============ JP STORE SELECTION ACTION BAR ============ -->
+      <sc-if value="{{ jpsShowActionBar }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:400;max-width:calc(100vw - 48px);font-family:var(--b-text-body-font-family)">
+        <div style="display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);padding-left:20px;padding-right:16px">
+          <button type="button" aria-label="Clear selection" onClick="{{ clearJpsSelection }}" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--b-border-radius-m);background:none;color:var(--b-color-label-inverse-primary);cursor:pointer;flex-shrink:0" style-hover="background-color:rgba(255,255,255,0.12)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="cross" size="16" hint-size="16px,16px"></x-import></button>
+          <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ jpsSelectionLabel }}</span>
+          <div role="group" style="margin-left:32px;display:flex;align-items:center;gap:8px">
+            <button type="button" onClick="{{ openJpsBulkClose }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background-color:rgba(255,255,255,0.22)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="cross-circle" size="16" hint-size="16px,16px"></x-import>Close store</button>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ JP CLOSE STORE(S) CONFIRM MODAL ============ -->
+      <sc-if value="{{ jpsBulkCloseOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,18,34,0.5);padding:24px;font-family:var(--b-text-body-font-family);color:var(--b-color-label-primary)">
+        <div style="width:100%;max-width:600px;max-height:90vh;display:flex;flex-direction:column;background:var(--b-color-background-primary);border-radius:12px;overflow:hidden;box-shadow:0 32px 80px rgba(0,18,34,0.28)">
+          <div style="flex-shrink:0;display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--b-color-separator-primary)">
+            <div style="font-family:var(--b-text-title-font-family);font-size:16px;font-weight:700">{{ jpsBulkCloseTitle }}</div>
+            <span style="margin-left:auto"><x-import component-from-global-scope="PXDesignSystem_25da7e.IconButton" icon="cross" variant="tertiary" onClick="{{ jpsBulkCloseCancel }}" aria-label="Close" hint-size="36px,36px"></x-import></span>
+          </div>
+          <div style="flex:1;overflow:auto;padding:16px 24px 0">
+            <div style="margin:0 0 16px"><x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="critical" description="Closing a store is permanent and can&rsquo;t be undone. Review the impact below before you close it." hint-size="100%,60px"></x-import></div>
+            <ul style="margin:0;padding-left:18px;font-size:14px;line-height:20px;color:var(--b-color-label-primary)">
+              <li><b>Payments and refunds </b>stop immediately on all assigned devices.</li>
+              <li><b>Offline transactions </b>(store-and-forward payments) will be lost if a device isn&rsquo;t online before the store closes.</li>
+              <li><b>Devices </b>are unassigned and returned to your inventory.</li>
+              <li><b>Reports </b>stay available, and past data isn&rsquo;t deleted.</li>
+            </ul>
+          </div>
+          <div style="flex-shrink:0;display:flex;align-items:center;gap:12px;padding:16px 24px">
+            <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ jpsBulkCloseCancel }}" hint-size="90px,40px">Cancel</x-import>
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" critical="{{ true }}" onClick="{{ jpsBulkCloseConfirm }}" hint-size="100px,40px">Close</x-import>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
       <!-- ============ CLOSE STORE(S) — REVIEW MODAL ============ -->
       <sc-if value="{{ bulkModalReview }}" hint-placeholder-val="{{ false }}">
       <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,18,34,0.5);padding:24px;font-family:var(--b-text-body-font-family);color:var(--b-color-label-primary)">
@@ -3280,6 +3390,43 @@
             <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
               <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ closeBulk }}" hint-size="90px,40px">Cancel</x-import>
               <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" critical="{{ true }}" disabled="{{ confirmDisabled }}" onClick="{{ confirmClose }}" hint-size="110px,40px">Close</x-import>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ CHANGE STORE STATUS MODAL ============ -->
+      <sc-if value="{{ statusModalOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,18,34,0.5);padding:24px;font-family:var(--b-text-body-font-family);color:var(--b-color-label-primary)">
+        <div style="width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;background:var(--b-color-background-primary);border-radius:12px;overflow:hidden;box-shadow:0 32px 80px rgba(0,18,34,0.28)">
+          <div style="flex-shrink:0;display:flex;align-items:flex-start;gap:14px;padding:20px 24px 0">
+            <div style="min-width:0">
+              <div style="font-family:var(--b-text-title-font-family);font-size:18px;font-weight:700">Change store status?</div>
+              <sc-if value="{{ statusModalStoreName }}" hint-placeholder-val="{{ true }}"><div style="margin-top:2px;font-size:13px;color:var(--b-color-label-secondary)">{{ statusModalStoreName }}</div></sc-if>
+            </div>
+            <span style="margin-left:auto"><x-import component-from-global-scope="PXDesignSystem_25da7e.IconButton" icon="cross" variant="tertiary" onClick="{{ closeStatusModal }}" aria-label="Close" hint-size="36px,36px"></x-import></span>
+          </div>
+
+          <div style="flex:1;overflow:auto;padding:16px 24px 0;display:flex;flex-direction:column;gap:var(--b-spacer-070)">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Dropdown" id="status-target" options="{{ statusOptions }}" value="{{ statusTargetValue }}" onChange="{{ pickStatusTarget }}" hint-size="100%,40px"></x-import>
+            <sc-if value="{{ statusAlertShow }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="{{ statusAlertType }}" description="{{ statusAlertDesc }}" hint-size="100%,60px"></x-import>
+            </sc-if>
+            <sc-if value="{{ statusShowCloseBullets }}" hint-placeholder-val="{{ false }}">
+            <ul style="margin:0;padding-left:18px;font-size:14px;line-height:20px;color:var(--b-color-label-primary)">
+              <li><b>Payments and refunds </b>stop immediately on all assigned devices.</li>
+              <li><b>Offline transactions </b>(store-and-forward payments) will be lost if a device isn&rsquo;t online before the store closes.</li>
+              <li><b>Devices </b>are unassigned and returned to your inventory.</li>
+              <li><b>Reports </b>stay available, and past data isn&rsquo;t deleted.</li>
+            </ul>
+            </sc-if>
+          </div>
+
+          <div style="flex-shrink:0;display:flex;align-items:center;gap:12px;padding:20px 24px">
+            <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" onClick="{{ closeStatusModal }}" hint-size="90px,40px">Cancel</x-import>
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" critical="{{ true }}" disabled="{{ statusConfirmDisabled }}" onClick="{{ confirmStatusChange }}" hint-size="100px,40px">Change</x-import>
             </div>
           </div>
         </div>
@@ -3994,8 +4141,10 @@ class Component extends DCLogic {
     fleetVariant:'A', fleetState:'warning',
     expanded:null, retried:{}, excluded:{}, installRow:null,
     strategy:'optimized', openDropdown:'vos', selectedVos:null, submitted:false,
-    editId:null, editVals:{}, efStatusMenuOpen:false,
+    editId:null, editVals:{}, efStatusMenuOpen:false, statusModal:null, storeView:null,
     bulkOpen:false, bulkStep:0, bulkTarget:null, ack:false, typed:'', outcome:null,
+    jpsChecked:{}, jpsQuery:'', jpsPage:1, jpsPageSize:20, jpsBulkClose:false,
+    dlSel:{ 'store:country': ['Japan'] },
   };
 
   // Bento overflow menu for a Card's headerActions slot. Shares state.rowMenu so the document click handler closes it.
@@ -4515,8 +4664,130 @@ class Component extends DCLogic {
     };
   }
 
+  // Realistic scenario: UNIQLO rolls out 50 stores across Tokyo, each with terminals set up.
+  // These seed the main Stores list; stores the user creates via the Add stores (JP) flow are appended.
+  _jpStores() {
+    const UNIQLO = [
+      ['UNIQLO TOKYO','Chuo-ku','3-2-1 Ginza, Marronnier Gate Ginza 2','104-0061'],
+      ['UNIQLO Ginza','Chuo-ku','6-9-5 Ginza, Ginza Komatsu East','104-0061'],
+      ['UNIQLO Shinjuku Honten','Shinjuku-ku','3-29-1 Shinjuku, MI Shinjuku Bldg','160-0022'],
+      ['UNIQLO Shibuya Dogenzaka','Shibuya-ku','2-29-5 Dogenzaka, Shibuya Prime','150-0043'],
+      ['UNIQLO Shinjuku-sanchome','Shinjuku-ku','3-13-3 Shinjuku, Shinjuku Bunka Bldg','160-0022'],
+      ['UNIQLO Shinjuku Southeast Flags','Shinjuku-ku','3-37-1 Shinjuku, Flags','160-0022'],
+      ['UNIQLO Takashimaya Shinjuku','Shibuya-ku','5-24-2 Sendagaya, Takashimaya Times Square','151-0051'],
+      ['UNIQLO Harajuku','Shibuya-ku','1-14-30 Jingumae, With Harajuku','150-0001'],
+      ['UNIQLO Okachimachi','Taito-ku','3-27-12 Ueno, Yoshiike Main Bldg','110-0005'],
+      ['UNIQLO Ikebukuro Tobu','Toshima-ku','1-1-25 Nishiikebukuro, Ikebukuro Tobu 9-10F','171-0021'],
+      ['UNIQLO Nakano Sun Mall','Nakano-ku','5-64-8 Nakano, Sun Mall','164-0001'],
+      ['UNIQLO Setagaya Chitosedai','Setagaya-ku','3-20-1 Chitosedai, Carino 1F','157-0071'],
+      ['UNIQLO Yaesu Underground','Chuo-ku','2-1 Yaesu, Yaesu Shopping Mall','104-0028'],
+      ['UNIQLO Itabashi Hasune','Itabashi-ku','2-9-12 Hasune','174-0046'],
+      ['UNIQLO Asakusa','Taito-ku','2-6-7 Asakusa, Rakutenchi Bldg 1-2F','111-0032'],
+      ['UNIQLO Ebisu','Shibuya-ku','1-8-12 Ebisu, Q Plaza 1-2F','150-0013'],
+      ['UNIQLO Yodobashi Akiba','Chiyoda-ku','1-1 Kandahanaokacho, Yodobashi Akiba 7F','101-0028'],
+      ['UNIQLO Mita','Minato-ku','1-4-17 Mita','108-0073'],
+      ['UNIQLO Tokyo Midtown','Minato-ku','9-7-4 Akasaka, Midtown Galleria B1F','107-0052'],
+      ['UNIQLO Tokyo Dome LaQua','Bunkyo-ku','1-1-1 Kasuga, LaQua 4F','112-0003'],
+      ['UNIQLO Ueno Hirokoji','Taito-ku','6-12-9 Ueno','110-0005'],
+      ['UNIQLO atre Meguro','Shinagawa-ku','2-16-9 Kamiosaki, atre Meguro 5F','141-0021'],
+      ['UNIQLO atre Oimachi','Shinagawa-ku','1-2-1 Oi, atre Oimachi 4F','140-0014'],
+      ['UNIQLO atre Gotanda','Shinagawa-ku','1-26-3 Higashigotanda, atre Gotanda 2F','141-0022'],
+      ['UNIQLO Gotanda TOC','Shinagawa-ku','7-22-17 Nishigotanda, Gotanda TOC 1F','141-0031'],
+      ['UNIQLO Nakanobu','Shinagawa-ku','2-9-15 Higashinakanobu','142-0052'],
+      ['UNIQLO atre Omori','Ota-ku','1-6-16 Omorikita, atre Omori 2F','143-0016'],
+      ['UNIQLO Omori Kita','Ota-ku','4-11-5 Omorikita','143-0016'],
+      ['UNIQLO Tokyu Plaza Kamata','Ota-ku','7-69-1 Nishikamata, Tokyu Plaza 5F','144-0051'],
+      ['UNIQLO Komazawa Jiyu Dori','Setagaya-ku','3-17-10 Kamiuma','154-0011'],
+      ['UNIQLO Kichijoji','Musashino-shi','2-2-17 Kichijojihoncho','180-0004'],
+      ['UNIQLO Kinshicho','Sumida-ku','3-1-2 Kotobashi','130-0022'],
+      ['UNIQLO Toyosu','Koto-ku','2-4-9 Toyosu, LaLaport Toyosu','135-0061'],
+      ['UNIQLO Nishi-Shinjuku','Shinjuku-ku','1-5-1 Nishishinjuku','160-0023'],
+      ['UNIQLO Akihabara','Chiyoda-ku','4-3-3 Sotokanda','101-0021'],
+      ['UNIQLO Tama Center Cocolia','Tama-shi','1-46-1 Ochiai, Cocolia 3F','206-0033'],
+      ['UNIQLO Kasai','Edogawa-ku','3-9-19 Nakakasai','134-0083'],
+      ['UNIQLO Kameari','Katsushika-ku','3-26-1 Kameari, Ario Kameari','125-0061'],
+      ['UNIQLO Oji','Kita-ku','1-10-20 Oji','114-0002'],
+      ['UNIQLO Nerima','Nerima-ku','1-16-1 Toyotamakita','176-0012'],
+      ['UNIQLO Machida','Machida-shi','6-1-11 Haramachida','194-0013'],
+      ['UNIQLO Tachikawa','Tachikawa-shi','3-2-1 Akebonocho','190-0012'],
+      ['UNIQLO Hachioji','Hachioji-shi','1-19-1 Asahicho','192-0083'],
+      ['UNIQLO Oshiage Solamachi','Sumida-ku','1-1-2 Oshiage, Tokyo Solamachi','131-0045'],
+      ['UNIQLO Shinagawa Konan','Minato-ku','2-18-1 Konan','108-0075'],
+      ['UNIQLO Roppongi Hills','Minato-ku','6-10-1 Roppongi, Roppongi Hills','106-0032'],
+      ['UNIQLO Jiyugaoka','Meguro-ku','1-9-8 Jiyugaoka','152-0035'],
+      ['UNIQLO Nakameguro','Meguro-ku','1-21-12 Kamimeguro','153-0051'],
+      ['UNIQLO Futakotamagawa Rise','Setagaya-ku','2-21-1 Tamagawa, Rise S.C.','158-0094'],
+      ['UNIQLO Kinshicho Olinas','Sumida-ku','4-1-2 Taihei, Olinas Mall','130-0012']
+    ];
+    // Japanese store name (Kanji, Katakana) per store, same order as UNIQLO above
+    const UQ_JA = [
+      ['ユニクロ トウキョウ','ユニクロ トウキョウ'],['ユニクロ銀座店','ユニクロ ギンザテン'],['ユニクロ新宿本店','ユニクロ シンジュクホンテン'],
+      ['ユニクロ渋谷道玄坂店','ユニクロ シブヤドウゲンザカテン'],['ユニクロ新宿三丁目店','ユニクロ シンジュクサンチョウメテン'],['ユニクロ新宿サウスイースト店','ユニクロ シンジュクサウスイーストテン'],
+      ['ユニクロ新宿高島屋店','ユニクロ シンジュクタカシマヤテン'],['ユニクロ原宿店','ユニクロ ハラジュクテン'],['ユニクロ御徒町店','ユニクロ オカチマチテン'],
+      ['ユニクロ池袋東武店','ユニクロ イケブクロトウブテン'],['ユニクロ中野サンモール店','ユニクロ ナカノサンモールテン'],['ユニクロ世田谷千歳台店','ユニクロ セタガヤチトセダイテン'],
+      ['ユニクロ八重洲地下街店','ユニクロ ヤエスチカガイテン'],['ユニクロ板橋蓮根店','ユニクロ イタバシハスネテン'],['ユニクロ浅草店','ユニクロ アサクサテン'],
+      ['ユニクロ恵比寿店','ユニクロ エビステン'],['ユニクロヨドバシ秋葉原店','ユニクロ ヨドバシアキバテン'],['ユニクロ三田店','ユニクロ ミタテン'],
+      ['ユニクロ東京ミッドタウン店','ユニクロ トウキョウミッドタウンテン'],['ユニクロ東京ドームラクーア店','ユニクロ トウキョウドームラクーアテン'],['ユニクロ上野広小路店','ユニクロ ウエノヒロコウジテン'],
+      ['ユニクロアトレ目黒店','ユニクロ アトレメグロテン'],['ユニクロアトレ大井町店','ユニクロ アトレオオイマチテン'],['ユニクロアトレ五反田店','ユニクロ アトレゴタンダテン'],
+      ['ユニクロ五反田TOC店','ユニクロ ゴタンダティーオーシーテン'],['ユニクロ中延店','ユニクロ ナカノブテン'],['ユニクロアトレ大森店','ユニクロ アトレオオモリテン'],
+      ['ユニクロ大森北店','ユニクロ オオモリキタテン'],['ユニクロ東急プラザ蒲田店','ユニクロ トウキュウプラザカマタテン'],['ユニクロ駒沢自由通り店','ユニクロ コマザワジユウドオリテン'],
+      ['ユニクロ吉祥寺店','ユニクロ キチジョウジテン'],['ユニクロ錦糸町店','ユニクロ キンシチョウテン'],['ユニクロ豊洲店','ユニクロ トヨステン'],
+      ['ユニクロ西新宿店','ユニクロ ニシシンジュクテン'],['ユニクロ秋葉原店','ユニクロ アキハバラテン'],['ユニクロ多摩センターココリア店','ユニクロ タマセンターココリアテン'],
+      ['ユニクロ葛西店','ユニクロ カサイテン'],['ユニクロ亀有店','ユニクロ カメアリテン'],['ユニクロ王子店','ユニクロ オウジテン'],
+      ['ユニクロ練馬店','ユニクロ ネリマテン'],['ユニクロ町田店','ユニクロ マチダテン'],['ユニクロ立川店','ユニクロ タチカワテン'],
+      ['ユニクロ八王子店','ユニクロ ハチオウジテン'],['ユニクロ押上ソラマチ店','ユニクロ オシアゲソラマチテン'],['ユニクロ品川港南店','ユニクロ シナガワコウナンテン'],
+      ['ユニクロ六本木ヒルズ店','ユニクロ ロッポンギヒルズテン'],['ユニクロ自由が丘店','ユニクロ ジユウガオカテン'],['ユニクロ中目黒店','ユニクロ ナカメグロテン'],
+      ['ユニクロ二子玉川ライズ店','ユニクロ フタコタマガワライズテン'],['ユニクロ錦糸町オリナス店','ユニクロ キンシチョウオリナステン']
+    ];
+    const WARD_JA = {
+      'Chuo-ku':['中央区','チュウオウク'],'Shinjuku-ku':['新宿区','シンジュクク'],'Shibuya-ku':['渋谷区','シブヤク'],'Taito-ku':['台東区','タイトウク'],
+      'Toshima-ku':['豊島区','トシマク'],'Nakano-ku':['中野区','ナカノク'],'Setagaya-ku':['世田谷区','セタガヤク'],'Itabashi-ku':['板橋区','イタバシク'],
+      'Chiyoda-ku':['千代田区','チヨダク'],'Minato-ku':['港区','ミナトク'],'Bunkyo-ku':['文京区','ブンキョウク'],'Shinagawa-ku':['品川区','シナガワク'],
+      'Ota-ku':['大田区','オオタク'],'Musashino-shi':['武蔵野市','ムサシノシ'],'Sumida-ku':['墨田区','スミダク'],'Koto-ku':['江東区','コウトウク'],
+      'Tama-shi':['多摩市','タマシ'],'Edogawa-ku':['江戸川区','エドガワク'],'Katsushika-ku':['葛飾区','カツシカク'],'Kita-ku':['北区','キタク'],
+      'Nerima-ku':['練馬区','ネリマク'],'Machida-shi':['町田市','マチダシ'],'Tachikawa-shi':['立川市','タチカワシ'],'Hachioji-shi':['八王子市','ハチオウジシ'],'Meguro-ku':['目黒区','メグロク']
+    };
+    const tTotal = [3,4,2,5,3,6,2,4,3,5], tOff = [0,1,0,2,0,1,0,0,1,0], tWeek = [0,0,1,1,0,2,0,1,0,1];
+    const seed = UNIQLO.map((r, i) => {
+      const status = (i === 11 || i === 33) ? 'Inactive' : (i === 47 ? 'Closed' : 'Active');
+      const total = status === 'Closed' ? 0 : tTotal[i % 10];
+      const off = status === 'Closed' ? 0 : tOff[i % 10];
+      const week = status === 'Closed' ? 0 : tWeek[i % 10];
+      const ward = WARD_JA[r[1]] || ['', ''];
+      return {
+        id: 'uq-tky-' + String(i + 1).padStart(3, '0'),
+        ref: 'UQ-TKY-' + String(i + 1).padStart(3, '0'),
+        desc: r[0], status, city: r[1], addr1: r[2], postal: r[3], state: '13', merchant: 'UNIQLO_JP',
+        shopper: 'UNIQLO', shopperKana: 'ユニクロ', phone: '3 ' + String(6200 + i) + ' ' + String(1000 + (i * 37) % 9000),
+        nameKanji: (UQ_JA[i] || [])[0] || '', nameKana: (UQ_JA[i] || [])[1] || '',
+        cityKanji: ward[0], cityKana: ward[1],
+        terminals: total, termOff: off, termWeek: week, termOnline: Math.max(0, total - off - week)
+      };
+    });
+    const created = (this.state && this.state.jpCreated) || [];
+    return seed.concat(created).map((st, i) => ({
+      id: st.id || ('jp-' + i),
+      code: st.ref || ('JP-' + (i + 1)),
+      name: st.desc || 'Untitled store',
+      status: st.status || 'Active',
+      country: 'Japan',
+      city: st.city || '',
+      addr1: st.addr1 || '', addr2: st.addr2 || '', addr3: st.addr3 || '',
+      street: [st.addr1, st.addr2, st.addr3].filter(Boolean).join(' '),
+      zip: st.postal || '',
+      merchant: st.merchant || 'UNIQLO_JP',
+      shopper: st.shopper || 'UNIQLO', shopperKana: st.shopperKana || 'ユニクロ', phone: st.phone || '',
+      nameKanji: st.nameKanji || '', nameKana: st.nameKana || '',
+      cityKanji: st.cityKanji || '', cityKana: st.cityKana || '',
+      districtKanji: st.districtKanji || '', districtKana: st.districtKana || '',
+      streetKanji: st.streetKanji || '', streetKana: st.streetKana || '',
+      prefJa: (st.state === '13') ? '東京都 · トウキョウト' : (st.prefJa || ''),
+      terminals: st.terminals || 0, termOff: st.termOff || 0, termWeek: st.termWeek || 0, termOnline: st.termOnline || 0
+    }));
+  }
+
   buildStores() {
-    if (this._stores) return this._stores;
+    if (this._storesBase) return this._storesBase.concat(this._jpStores());
     const MERCHANTS = [
       'AdyenTechSupport_NL',
       'AdyenTechSupport_KhushbooSinghviDev_TEST',
@@ -4595,8 +4866,8 @@ class Component extends DCLogic {
     ATELIER.forEach(st => { if (COUNTRIES.indexOf(st.country) === -1) COUNTRIES.push(st.country); });
     COUNTRIES.sort();
     this._countries = COUNTRIES;
-    this._stores = ATELIER.concat(out);
-    return this._stores;
+    this._storesBase = ATELIER.concat(out);
+    return this._storesBase.concat(this._jpStores());
   }
 
   storesVals() {
@@ -4615,6 +4886,10 @@ class Component extends DCLogic {
     const storeSelCount = Object.keys(s.dlSel || {}).filter(k => k.indexOf('store:') === 0 && (s.dlSel[k] || []).length).length;
     // surface stores with inactive (switched-off) terminals at the top
     filtered.sort((a, b) => ((b.termOff || 0) > 0 ? 1 : 0) - ((a.termOff || 0) > 0 ? 1 : 0));
+    // stores from the last "Create N stores" go above everything else
+    const fresh = {};
+    (s.jpJustCreated || []).forEach(id => { fresh[id] = true; });
+    filtered.sort((a, b) => (fresh[b.id] ? 1 : 0) - (fresh[a.id] ? 1 : 0));
     const pageSize = s.storePageSize || 20;
     const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
     const page = Math.min(s.storePage || 1, totalPages);
@@ -4675,12 +4950,20 @@ class Component extends DCLogic {
         auth7Color: auPct > 0 ? 'var(--b-color-background-success-strong)' : 'var(--b-color-background-critical-strong)',
         selected: !!selected[st.id],
         onSelect: () => this.setState({ storeSelected: Object.assign({}, selected, { [st.id]: !selected[st.id] }) }),
-        open: (e) => { if (e) e.preventDefault(); this.setState({ view:'store', navMisc: null, settingsSection: null }); },
+        open: (e) => { if (e) e.preventDefault(); this.setState({ view:'store', navMisc: null, settingsSection: null, storeView: { name: st.name, code: st.code, status: st.status, street: st.street, addr1: st.addr1, addr2: st.addr2, addr3: st.addr3, zip: st.zip, city: st.city, country: st.country, merchant: st.merchant, shopper: st.shopper, shopperKana: st.shopperKana, phone: st.phone, terminals: st.terminals, termOnline: st.termOnline, termWeek: st.termWeek, termOff: st.termOff, nameKanji: st.nameKanji, nameKana: st.nameKana, cityKanji: st.cityKanji, cityKana: st.cityKana, districtKanji: st.districtKanji, districtKana: st.districtKana, streetKanji: st.streetKanji, streetKana: st.streetKana, prefJa: st.prefJa } }); },
         menuOpen: s.rowMenu === ('store:' + st.id),
         toggleMenu: (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } this.setState(st2 => ({ rowMenu: st2.rowMenu === ('store:' + st.id) ? null : ('store:' + st.id) })); },
-        doEditStore: (e) => { if (e) e.preventDefault(); this.setState({ rowMenu: null, editId: st.id, editVals: {}, efStatusMenuOpen: false, efTried: false }); },
+        doEditStore: (e) => {
+          if (e) e.preventDefault();
+          if (st.country === 'Japan') {
+            const f = { ref: st.code || '', desc: st.name || '', shopper: st.shopper || 'UNIQLO', shopperKana: st.shopperKana || 'ユニクロ', nameKanji: st.nameKanji || '', nameKana: st.nameKana || '', postal: st.zip || '', state: '13', city: st.city || '', cityKanji: st.cityKanji || '', cityKana: st.cityKana || '', districtKanji: st.districtKanji || '', districtKana: st.districtKana || '', addr1: st.addr1 || st.street || '', streetKanji: st.streetKanji || '', streetKana: st.streetKana || '', addr2: st.addr2 || '', phone: st.phone || '' };
+            this.setState({ rowMenu: null, jpDrawerOpen: true, jpEditId: st.id, jpEditName: st.name, jpForm: f, jpTried: false, jpBanner: null, jpLines: (st.addr2 ? 1 : 0), jpSec: {} });
+            return;
+          }
+          this.setState({ rowMenu: null, editId: st.id, editVals: {}, efStatusMenuOpen: false, efTried: false });
+        },
         doChangeStatus: (e) => { if (e) e.preventDefault(); this.setState({ rowMenu: null, storeSelected: { [st.id]: true }, bulkOpen: true, bulkStep: 1, bulkTarget: null, ack: false, typed: '' }); },
-        doStatusChange: (e) => { if (e) e.preventDefault(); this.setState({ rowMenu: null, editId: st.id, editVals: {}, efStatusMenuOpen: true, efTried: false }); },
+        doStatusChange: (e) => { if (e) e.preventDefault(); this.setState({ rowMenu: null, statusModal: { id: st.id, name: st.name, status: st.status, target: null } }); },
         doOwnership: (e) => { if (e) e.preventDefault(); this.setState({ rowMenu: null, ownerPanelOpen: true, ownerNow: false }); },
         isClosed: st.status === 'Closed',
         notClosed: st.status !== 'Closed',
@@ -4879,7 +5162,7 @@ class Component extends DCLogic {
             { key: 'ref', label: 'Store reference', width: '160px' }
           ],
           readyRow: (st) => ({ title: st.desc, addr: st.addr1 + ', ' + st.postal + ' ' + st.city, ref: st.ref || 'Generated', refColor: st.ref ? undefined : 'var(--b-color-label-tertiary)' }),
-          createLabel: 'Create ' + plural(newStores.length, 'store', 'stores'),
+          createLabel: 'Add ' + plural(newStores.length, 'store', 'stores'),
           add: (added) => ({ newStores: newStores.concat(added), asBanner: null })
         };
       })(),
@@ -4902,7 +5185,7 @@ class Component extends DCLogic {
       newStoresCount: newStores.length || '',
       newStoresEmpty: newStores.length === 0,
       newStoresAny: newStores.length > 0,
-      createNewStoresLabel: 'Create ' + plural(newStores.length, 'store', 'stores'),
+      createNewStoresLabel: 'Add ' + plural(newStores.length, 'store', 'stores'),
       createNewStores: (e) => {
         prevent(e);
         if (!newStores.length) return;
@@ -5033,28 +5316,30 @@ class Component extends DCLogic {
     const stateIssue = (v) => PREF[normState(v)] ? null : { msg: 'Use a prefecture code from 01 to 47 (Tokyo is 13).' };
     const countryIssue = (v) => nfkc(v).trim().toUpperCase() === 'JP' ? null : { msg: 'Use JP. This page only creates stores in Japan.' };
 
+    // CSV columns use the same labels as the single-store form, so a column maps 1:1 to a drawer field.
+    // The original Adyen API names stay as `api` aliases, so files exported with those headers still import.
     const FIELDS = [
-      { k:'desc', csv:'StoreDescription', label:'Store description', req:true, col:true },
-      { k:'ref', csv:'StoreReference', label:'Store reference' },
-      { k:'shopper', csv:'ShopperStatement', label:'Shopper statement', req:true, col:true, check:latinIssue },
-      { k:'addr1', csv:'AddressLine1', label:'Address line 1', req:true, col:true, check:latinIssue },
-      { k:'addr2', csv:'AddressLine2', label:'Address line 2', check:latinIssue },
-      { k:'addr3', csv:'AddressLine3', label:'Address line 3', check:latinIssue },
-      { k:'postal', csv:'PostalCode', label:'Postal code', req:true, col:true, check:postalIssue },
-      { k:'city', csv:'City', label:'City', req:true, col:true, check:latinIssue },
-      { k:'state', csv:'State', label:'Prefecture', req:true, col:true, check:stateIssue },
-      { k:'country', csv:'Country', label:'Country', req:true, col:true, check:countryIssue, csvOnly:true },
-      { k:'phone', csv:'Phone', label:'Phone number', req:true, col:true, check:phoneIssue },
-      { k:'extRef', csv:'ExternalReferenceId', label:'External reference ID' },
-      { k:'shopperKana', csv:'LocalShopperStatementKana', label:'Shopper statement in Katakana', req:true, col:true, check:kanaIssue },
-      { k:'nameKana', csv:'LocalStoreNameKana', label:'Store name (Katakana)', req:true, col:true, check:kanaIssue },
-      { k:'nameKanji', csv:'LocalStoreNameHani', label:'Store name (Kanji)', req:true, col:true, check:kanjiIssue },
-      { k:'streetKana', csv:'LocalizedAddressKanaStreet', label:'Street (Katakana)', req:true, col:true, check:kanaIssue },
-      { k:'cityKana', csv:'LocalizedAddressKanaCity', label:'City (Katakana)', req:true, col:true, check:kanaIssue },
-      { k:'districtKana', csv:'LocalizedAddressKanaDistrict', label:'District (Katakana)', check:kanaIssue },
-      { k:'streetKanji', csv:'LocalizedAddressHaniStreet', label:'Street (Kanji)', req:true, col:true, check:kanjiIssue },
-      { k:'cityKanji', csv:'LocalizedAddressHaniCity', label:'City (Kanji)', req:true, col:true, check:kanjiIssue },
-      { k:'districtKanji', csv:'LocalizedAddressHaniDistrict', label:'District (Kanji)', check:kanjiIssue }
+      { k:'desc', csv:'Store description', api:'StoreDescription', label:'Store description', req:true, col:true },
+      { k:'ref', csv:'Store reference', api:'StoreReference', label:'Store reference' },
+      { k:'shopper', csv:'Shopper statement', api:'ShopperStatement', label:'Shopper statement', req:true, col:true, check:latinIssue },
+      { k:'addr1', csv:'Address line 1', api:'AddressLine1', label:'Address line 1', req:true, col:true, check:latinIssue },
+      { k:'addr2', csv:'Address line 2', api:'AddressLine2', label:'Address line 2', check:latinIssue },
+      { k:'addr3', csv:'Address line 3', api:'AddressLine3', label:'Address line 3', check:latinIssue },
+      { k:'postal', csv:'Postal code', api:'PostalCode', label:'Postal code', req:true, col:true, check:postalIssue },
+      { k:'city', csv:'City', api:'City', label:'City', req:true, col:true, check:latinIssue },
+      { k:'state', csv:'Prefecture', api:'State', label:'Prefecture', req:true, col:true, check:stateIssue },
+      { k:'country', csv:'Country', api:'Country', label:'Country', req:true, col:true, check:countryIssue, csvOnly:true },
+      { k:'phone', csv:'Phone number', api:'Phone', label:'Phone number', req:true, col:true, check:phoneIssue },
+      { k:'extRef', csv:'External reference ID', api:'ExternalReferenceId', label:'External reference ID' },
+      { k:'shopperKana', csv:'Shopper statement (Katakana)', api:'LocalShopperStatementKana', label:'Shopper statement (Katakana)', req:true, col:true, check:kanaIssue },
+      { k:'nameKana', csv:'Store name (Katakana)', api:'LocalStoreNameKana', label:'Store name (Katakana)', req:true, col:true, check:kanaIssue },
+      { k:'nameKanji', csv:'Store name (Kanji)', api:'LocalStoreNameHani', label:'Store name (Kanji)', req:true, col:true, check:kanjiIssue },
+      { k:'streetKana', csv:'Street (Katakana)', api:'LocalizedAddressKanaStreet', label:'Street (Katakana)', check:kanaIssue },
+      { k:'cityKana', csv:'City (Katakana)', api:'LocalizedAddressKanaCity', label:'City (Katakana)', check:kanaIssue },
+      { k:'districtKana', csv:'District (Katakana)', api:'LocalizedAddressKanaDistrict', label:'District (Katakana)', check:kanaIssue },
+      { k:'streetKanji', csv:'Street (Kanji)', api:'LocalizedAddressHaniStreet', label:'Street (Kanji)', check:kanjiIssue },
+      { k:'cityKanji', csv:'City (Kanji)', api:'LocalizedAddressHaniCity', label:'City (Kanji)', check:kanjiIssue },
+      { k:'districtKanji', csv:'District (Kanji)', api:'LocalizedAddressHaniDistrict', label:'District (Kanji)', check:kanjiIssue }
     ];
     const FIELD = {};
     FIELDS.forEach(f => { FIELD[f.k] = f; });
@@ -5080,11 +5365,18 @@ class Component extends DCLogic {
       return o;
     };
 
-    // ---- CSV samples (the valid set also backs "Fill example data") ----
+    // ---- CSV samples: 10 UNIQLO Tokyo stores (the valid set also backs the "valid stores" sample) ----
     const SAMPLE_VALID = [
-      ['Shibuya Flagship','JP-0001','ADYEN SHIBUYA','1-1-1 Dogenzaka','','','150-0043','Shibuya-ku','13','JP','+81312345678','','アディエン シブヤ','アディエン シブヤテン','アディエン渋谷店','1チョウメ1-1','シブヤク','ドウゲンザカ','1丁目1-1','渋谷区','道玄坂'],
-      ['Umeda Store','JP-0002','ADYEN UMEDA','3-1-1 Umeda','Grand Front Osaka 5F','','530-0001','Osaka-shi Kita-ku','27','JP','+81661234567','','アディエン ウメダ','アディエン ウメダテン','アディエン梅田店','3チョウメ1-1','オオサカシキタク','ウメダ','3丁目1-1','大阪市北区','梅田'],
-      ['Kyoto Shijo','JP-0003','ADYEN KYOTO','80 Naginatahoko-cho','','','600-8008','Kyoto-shi Shimogyo-ku','26','JP','+81752123456','','アディエン キョウト','アディエン シジョウテン','アディエン四条店','80','キョウトシシモギョウク','ナギナタホコチョウ','80','京都市下京区','長刀鉾町']
+      ['UNIQLO Ginza','UQ-TKY-001','UNIQLO GINZA','6-9-5 Ginza','Ginza Komatsu East','','104-0061','Chuo-ku','13','JP','+81362525181','','ユニクロ ギンザ','ユニクロ ギンザテン','ユニクロ銀座店','6チョウメ9-5','チュウオウク','ギンザ','6丁目9-5','中央区','銀座'],
+      ['UNIQLO Shinjuku Honten','UQ-TKY-002','UNIQLO SHINJUKU','3-29-1 Shinjuku','MI Shinjuku Bldg','','160-0022','Shinjuku-ku','13','JP','+81362732010','','ユニクロ シンジュク','ユニクロ シンジュクホンテン','ユニクロ新宿本店','3チョウメ29-1','シンジュクク','シンジュク','3丁目29-1','新宿区','新宿'],
+      ['UNIQLO Harajuku','UQ-TKY-003','UNIQLO HARAJUKU','1-14-30 Jingumae','With Harajuku','','150-0001','Shibuya-ku','13','JP','+81364389500','','ユニクロ ハラジュク','ユニクロ ハラジュクテン','ユニクロ原宿店','1チョウメ14-30','シブヤク','ジングウマエ','1丁目14-30','渋谷区','神宮前'],
+      ['UNIQLO Shibuya Dogenzaka','UQ-TKY-004','UNIQLO SHIBUYA','2-29-5 Dogenzaka','Shibuya Prime','','150-0043','Shibuya-ku','13','JP','+81364559520','','ユニクロ シブヤ','ユニクロ シブヤドウゲンザカテン','ユニクロ渋谷道玄坂店','2チョウメ29-5','シブヤク','ドウゲンザカ','2丁目29-5','渋谷区','道玄坂'],
+      ['UNIQLO Ikebukuro Tobu','UQ-TKY-005','UNIQLO IKEBUKURO','1-1-25 Nishiikebukuro','Ikebukuro Tobu 9-10F','','171-0021','Toshima-ku','13','JP','+81359579071','','ユニクロ イケブクロ','ユニクロ イケブクロトウブテン','ユニクロ池袋東武店','1チョウメ1-25','トシマク','ニシイケブクロ','1丁目1-25','豊島区','西池袋'],
+      ['UNIQLO Okachimachi','UQ-TKY-006','UNIQLO OKACHIMACHI','3-27-12 Ueno','Yoshiike Main Bldg','','110-0005','Taito-ku','13','JP','+81338330001','','ユニクロ オカチマチ','ユニクロ オカチマチテン','ユニクロ御徒町店','3チョウメ27-12','タイトウク','ウエノ','3丁目27-12','台東区','上野'],
+      ['UNIQLO Akihabara','UQ-TKY-007','UNIQLO AKIHABARA','4-3-3 Sotokanda','','','101-0021','Chiyoda-ku','13','JP','+81352096301','','ユニクロ アキハバラ','ユニクロ アキハバラテン','ユニクロ秋葉原店','4チョウメ3-3','チヨダク','ソトカンダ','4丁目3-3','千代田区','外神田'],
+      ['UNIQLO Toyosu','UQ-TKY-008','UNIQLO TOYOSU','2-4-9 Toyosu','LaLaport Toyosu','','135-0061','Koto-ku','13','JP','+81336139201','','ユニクロ トヨス','ユニクロ トヨステン','ユニクロ豊洲店','2チョウメ4-9','コウトウク','トヨス','2丁目4-9','江東区','豊洲'],
+      ['UNIQLO Roppongi Hills','UQ-TKY-009','UNIQLO ROPPONGI','6-10-1 Roppongi','Roppongi Hills','','106-0032','Minato-ku','13','JP','+81357869001','','ユニクロ ロッポンギ','ユニクロ ロッポンギヒルズテン','ユニクロ六本木ヒルズ店','6チョウメ10-1','ミナトク','ロッポンギ','6丁目10-1','港区','六本木'],
+      ['UNIQLO Kinshicho','UQ-TKY-010','UNIQLO KINSHICHO','3-1-2 Kotobashi','','','130-0022','Sumida-ku','13','JP','+81356379001','','ユニクロ キンシチョウ','ユニクロ キンシチョウテン','ユニクロ錦糸町店','3チョウメ1-2','スミダク','コウトウバシ','3丁目1-2','墨田区','江東橋']
     ];
     const SAMPLE_ERRORS = [
       ['Ginza Store','JP-1001','ADYEN GINZA','4-6-16 Ginza','','','104-0061','Chuo-ku','13','JP','+81335671234','','アディエン ギンザ','アディエン ギンザテン','アディエン銀座店','4チョウメ6-16','チュウオウク','ギンザ','4丁目6-16','中央区','銀座'],
@@ -5115,11 +5407,15 @@ class Component extends DCLogic {
 
     // ---- "Add store" drawer ----
     const stores = s.jpStores || [];
+    const jpMixed = stores.some(x => x.source === 'CSV') && stores.some(x => x.source !== 'CSV');
+    const TERTIARY = 'var(--b-color-label-tertiary)';
+    const stackCell = (lines) => React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--b-spacer-010)' } },
+      lines.map((l, k) => React.createElement('span', { key: k, lang: l.lang, style: k ? { fontSize: 'var(--b-text-caption-font-size)', lineHeight: 'var(--b-text-caption-line-height)', color: l.tone || 'var(--b-color-label-secondary)' } : { color: l.tone } }, l.text)));
     const jf = s.jpForm || {};
     const tried = !!s.jpTried;
     const formErrs = validateStore(jf, false);
     const refNow = str(jf.ref).trim();
-    if (refNow && !formErrs.ref && stores.some(x => x.ref === refNow)) formErrs.ref = { msg: 'A store with this reference is already in your list.' };
+    if (refNow && !formErrs.ref && stores.some((x, j) => j !== s.jpEditIdx && x.ref === refNow)) formErrs.ref = { msg: 'A store with this reference is already in your list.' };
     const shownErr = (k) => { const e = formErrs[k]; if (!e) return null; return (e.required && !tried) ? null : e; };
     const setJf = (k, v) => this.setState(st => ({ jpForm: Object.assign({}, st.jpForm, { [k]: v }) }));
     const jpByField = (s.jpLayout || 'language') === 'field';
@@ -5151,7 +5447,7 @@ class Component extends DCLogic {
     const SEC_KEYS = {
       gen: { title: 'General information', keys: ['ref','desc','shopper','shopperKana'], req: ['desc','shopper','shopperKana'] },
       addr: { title: 'Store address', keys: ['postal','state','city','addr1','addr2','addr3','phone'], req: ['postal','state','city','addr1','phone'] },
-      jp: { title: 'Japanese store details', keys: ['nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'], req: ['nameKanji','nameKana','cityKanji','cityKana','streetKanji','streetKana'] }
+      jp: { title: 'Japanese store details', keys: ['nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'], req: ['nameKanji','nameKana'] }
     };
     const secOf = (k) => Object.keys(SEC_KEYS).find(id => SEC_KEYS[id].keys.indexOf(k) !== -1) || null;
     const secOpen = Object.assign({ gen: true }, s.jpSec || {});
@@ -5171,7 +5467,7 @@ class Component extends DCLogic {
         toggle: (v) => this.setState(st => ({ jpSec: Object.assign({}, st.jpSec, { [id]: v }) }))
       };
     };
-    const SUMMARY_LABEL = jpByField ? { shopper: 'Shopper statement (English)', shopperKana: 'Shopper statement (Katakana)', city: 'City (English)', addr1: 'Street (English)' } : {};
+    const SUMMARY_LABEL = { shopper: 'Shopper statement (English)', shopperKana: 'Shopper statement (Katakana)', nameKanji: 'Store name (Kanji)', nameKana: 'Store name (Katakana)', city: 'City/Ward (English)', addr1: 'Chōme and Banchi (English)' };
     const summary = tried ? ORDER.filter(k => formErrs[k]) : [];
     const prefSel = PREF[jf.state] || null;
     const prefErr = shownErr('state');
@@ -5184,9 +5480,231 @@ class Component extends DCLogic {
     const pmOff = (s.jpPmOff && s.jpPmOff.JP) || {};
     const methods = METHODS.filter(m => !pmOff[m.id]);
 
+    // ---- created stores, shown on Device settings (JP) ----
+    const ID_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const mkStoreId = (seed) => {
+      let h = 2166136261; const s2 = String(seed || '');
+      for (let i = 0; i < s2.length; i++) h = Math.imul(h ^ s2.charCodeAt(i), 16777619) >>> 0;
+      let out = 'ST';
+      for (let i = 0; i < 23; i++) { h = Math.imul(h ^ (h >>> 13), 1597334677) >>> 0; out += ID_CHARS[h % 32]; }
+      return out;
+    };
+    const SEED_CREATED = SAMPLE_VALID.map((r, n) => {
+      const raw = {};
+      FIELDS.forEach((f, i) => { raw[f.k] = r[i]; });
+      raw.ref = raw.ref || ('JP-' + (n + 1));
+      return Object.assign(finalizeStore(raw, 'CSV'), { id: mkStoreId(raw.ref), status: 'Active', merchant: MERCHANTS[0] });
+    });
+    const created = s.jpCreated || SEED_CREATED;
+    const prefLabel = (code) => { const p = PREF[code]; return p ? p.en + ' (' + code + ')' : str(code); };
+    const jaAddrKanji = (st) => { const p = PREF[st.state] || {}; return '\u3012' + st.postal + ' ' + [p.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join(''); };
+    const jaAddrKana = (st) => { const p = PREF[st.state] || {}; return [p.kana, st.cityKana, st.districtKana, st.streetKana].filter(Boolean).join(' '); };
+    const jpsSel = created.find(x => x.id === s.jpsStoreId) || null;
+    const openEdit = (id) => this.setState({ jpsMenu: null, jpEdit: { id, vals: {}, tried: false } });
+
+    // ---- JP stores grid: search / filters / selection / pagination (parity with the main Stores list) ----
+    const jpsTV = { Active:'green', Inactive:'orange', 'Inactive with modifications':'orange', Pending:'blue', Closed:'grey' };
+    const JPS_DEFS = [
+      { key:'status', label:'Store status', valueOf: (st) => st.status || 'Active' },
+      { key:'prefecture', label:'Prefecture', valueOf: (st) => prefLabel(st.state) }
+    ];
+    const jpsQ = (s.jpsQuery || '').trim().toLowerCase();
+    const jpsSearched = jpsQ ? created.filter(st => ((st.ref || '') + ' ' + (st.desc || '') + ' ' + (st.nameKanji || '') + ' ' + (st.nameKana || '')).toLowerCase().indexOf(jpsQ) !== -1) : created;
+    const jpsFiltered = this._applyFilters('jps', jpsSearched, JPS_DEFS);
+    const jpsFilterCount = JPS_DEFS.reduce((n, d) => n + ((((s.dlSel || {})['jps:' + d.key]) || []).length ? 1 : 0), 0);
+    const jpsPageSize = s.jpsPageSize || 20;
+    const jpsTotalPages = Math.max(1, Math.ceil(jpsFiltered.length / jpsPageSize));
+    const jpsPage = Math.min(s.jpsPage || 1, jpsTotalPages);
+    const jpsPaged = jpsFiltered.slice((jpsPage - 1) * jpsPageSize, (jpsPage - 1) * jpsPageSize + jpsPageSize);
+    const jpsChecked = s.jpsChecked || {};
+    const jpsSelCount = Object.keys(jpsChecked).filter(k => jpsChecked[k]).length;
+    const setJpsChecked = (next) => this.setState({ jpsChecked: next });
+
+    // ---- "Edit store" popup: same fields and checks as the Add store panel, minus what is fixed at creation ----
+    const ed = s.jpEdit || null;
+    const edOrig = ed ? (created.find(x => x.id === ed.id) || null) : null;
+    const edVals = (ed && ed.vals) || {};
+    const edCur = edOrig ? Object.assign({}, edOrig, edVals) : {};
+    const EDIT_KEYS = ['desc','postal','state','city','addr1','addr2','addr3','phone','extRef','nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'];
+    const edAll = edOrig ? validateStore(edCur, false) : {};
+    const edErrs = {};
+    EDIT_KEYS.forEach(k => { if (edAll[k]) edErrs[k] = edAll[k]; });
+    const edChanged = (k) => edVals[k] !== undefined && str(edVals[k]).trim() !== str(edOrig[k]);
+    const edDirty = !!edOrig && EDIT_KEYS.some(edChanged);
+    const edShown = (k) => { const e = edErrs[k]; if (!e) return null; return (ed.tried || edVals[k] !== undefined) ? e : null; };
+    const setEd = (k, v) => this.setState(st => st.jpEdit ? { jpEdit: Object.assign({}, st.jpEdit, { vals: Object.assign({}, st.jpEdit.vals, { [k]: v }) }) } : null);
+    const efld = (k, o) => {
+      const e = edShown(k);
+      const opt = o || {};
+      const raw = str(edCur[k]);
+      return {
+        id: 'jpe-f-' + k, label: opt.label || FIELD[k].label, desc: opt.desc || '', placeholder: opt.placeholder || '', lang: opt.lang || 'en',
+        value: k === 'phone' && edVals.phone === undefined ? raw.replace(/^\+81\s*/, '') : raw,
+        onChange: (ev) => setEd(k, ev.target.value),
+        err: e ? e.msg : '', canFix: !!(e && e.fix), fixLabel: (e && e.fixLabel) || '',
+        fix: (ev) => { prevent(ev); if (e && e.fix) setEd(k, e.fix(raw)); }
+      };
+    };
+    const edSummary = ed && ed.tried ? EDIT_KEYS.filter(k => edErrs[k]) : [];
+    const edPref = PREF[edCur.state] || null;
+    const ADDR_KEYS = ['postal','state','city','addr1','addr2','addr3','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'];
+
     return {
       isJpStores: s.view === 'jpstores',
       goJpStores: (e) => { prevent(e); this.setState({ view: 'jpstores', navMisc: null, dd: null }); },
+
+      isJpSettings: s.view === 'jpsettings',
+      goJpSettings: (e) => { prevent(e); this.setState({ view: 'jpsettings', navMisc: null, dd: null, jpsStoreId: null, jpsMenu: null, jpsBanner: null }); },
+      jpsList: !jpsSel,
+      jpsDetail: !!jpsSel,
+      jpsListDesc: 'Stores in Japan for ' + merchant + '. Select a store to see its details, including the Japanese store details shown on receipts and card statements.',
+      jpsEmpty: created.length === 0,
+      jpsAny: created.length > 0,
+      jpsNoResults: created.length > 0 && jpsFiltered.length === 0,
+      jpsCount: String(created.length),
+      jpsBannerShow: !!s.jpsBanner,
+      jpsBannerText: s.jpsBanner || '',
+      jpsDismissBanner: () => this.setState({ jpsBanner: null }),
+      // search + filters
+      jpsQuery: s.jpsQuery || '',
+      setJpsQuery: (e) => this.setState({ jpsQuery: e.target.value, jpsPage: 1 }),
+      jpsFilters: this._buildFilters('jps', created, JPS_DEFS),
+      jpsHasFilters: !!(jpsQ || jpsFilterCount),
+      clearJpsFilters: () => { const sel = Object.assign({}, this.state.dlSel || {}); Object.keys(sel).forEach(k => { if (k.indexOf('jps:') === 0) delete sel[k]; }); this.setState({ jpsQuery: '', jpsPage: 1, dlSel: sel, dlFilterMenu: null }); },
+      // selection
+      jpsAllSelected: jpsPaged.length > 0 && jpsPaged.every(st => jpsChecked[st.id]),
+      toggleAllJps: () => { const all = jpsPaged.length > 0 && jpsPaged.every(st => jpsChecked[st.id]); const next = Object.assign({}, jpsChecked); jpsPaged.forEach(st => { if (all) delete next[st.id]; else next[st.id] = true; }); setJpsChecked(next); },
+      jpsShowActionBar: jpsSelCount > 0 && !jpsSel && s.view === 'jpsettings',
+      jpsSelectionLabel: jpsSelCount + ' selected',
+      clearJpsSelection: () => this.setState({ jpsChecked: {} }),
+      openJpsBulkClose: (e) => { prevent(e); this.setState({ jpsBulkClose: true }); },
+      // pagination
+      jpsTotalItems: jpsFiltered.length,
+      jpsTotalPages: jpsTotalPages,
+      jpsPageNum: jpsPage,
+      setJpsPageSize: (e) => this.setState({ jpsPageSize: parseInt(e.target.value, 10), jpsPage: 1 }),
+      jpsPageFirst: () => this.setState({ jpsPage: 1 }),
+      jpsPagePrev: () => this.setState({ jpsPage: Math.max(1, jpsPage - 1) }),
+      jpsPageNext: () => this.setState({ jpsPage: Math.min(jpsTotalPages, jpsPage + 1) }),
+      jpsPageLast: () => this.setState({ jpsPage: jpsTotalPages }),
+      // bulk close
+      jpsBulkCloseOpen: !!s.jpsBulkClose,
+      jpsBulkCloseTitle: jpsSelCount === 1 ? 'Close store?' : 'Close ' + jpsSelCount + ' stores?',
+      jpsBulkCloseCancel: () => this.setState({ jpsBulkClose: false }),
+      jpsBulkCloseConfirm: () => {
+        const n = jpsSelCount || 1;
+        if (this._toastT) clearTimeout(this._toastT);
+        this._toastT = setTimeout(() => this.setState({ toastMsg: '' }), 4000);
+        this.setState({ jpsBulkClose: false, jpsChecked: {}, toastMsg: 'Closed ' + plural(n, 'store', 'stores') });
+      },
+      jpsRows: jpsPaged.map((st) => {
+        const menuOpen = s.jpsMenu === st.id;
+        const status = st.status || 'Active';
+        return {
+          attr: st.id, title: st.desc || 'Untitled store', nameJa: st.nameKanji, ref: st.ref, pref: prefLabel(st.state),
+          merchant: st.merchant || merchant,
+          status, tv: jpsTV[status] || 'green', notClosed: status !== 'Closed',
+          selected: !!jpsChecked[st.id],
+          onSelect: () => { const next = Object.assign({}, jpsChecked); if (next[st.id]) delete next[st.id]; else next[st.id] = true; setJpsChecked(next); },
+          open: (e) => { prevent(e); this.setState({ jpsStoreId: st.id, jpsMenu: null, jpsBanner: null }); },
+          menuOpen,
+          toggleMenu: (e) => { prevent(e); this.setState({ jpsMenu: menuOpen ? null : st.id }); },
+          doView: (e) => { prevent(e); this.setState({ jpsStoreId: st.id, jpsMenu: null, jpsBanner: null }); },
+          doEdit: (e) => { prevent(e); openEdit(st.id); },
+          doStatusChange: (e) => { prevent(e); this.setState({ jpsMenu: null, statusModal: { id: st.id, name: st.desc || 'Untitled store', status: status, target: null } }); },
+          doClose: (e) => { prevent(e); this.setState({ jpsMenu: null, jpsChecked: { [st.id]: true }, jpsBulkClose: true }); }
+        };
+      }),
+      jpsBack: (e) => { prevent(e); this.setState({ jpsStoreId: null, jpsBanner: null }); },
+      jpsEdit: (e) => { prevent(e); if (jpsSel) openEdit(jpsSel.id); },
+      jpsTitle: jpsSel ? (jpsSel.desc || 'Untitled store') : '',
+      jpsTitleJa: jpsSel ? [jpsSel.nameKanji, jpsSel.nameKana].filter(Boolean).join('  \u00b7  ') : '',
+      jpsStatus: jpsSel ? (jpsSel.status || 'Active') : '',
+      jpsDetails: jpsSel ? [
+        { label: 'Store reference', value: jpsSel.ref },
+        { label: 'Store ID', value: jpsSel.id },
+        { label: 'Merchant account', value: jpsSel.merchant || merchant },
+        { label: 'Store description', value: jpsSel.desc },
+        { label: 'Phone number', value: fmtPhone(jpsSel.phone) },
+        { label: 'External reference ID', value: jpsSel.extRef }
+      ] : [],
+      jpsAddress: jpsSel ? [
+        { label: 'Address', value: [jpsSel.addr1, jpsSel.addr2, jpsSel.addr3].filter(Boolean).join('\n') },
+        { label: 'Postal code', value: jpsSel.postal },
+        { label: 'City', value: jpsSel.city },
+        { label: 'Prefecture', value: prefLabel(jpsSel.state) },
+        { label: 'Country/Region', value: 'Japan' }
+      ] : [],
+      jpsJapanese: jpsSel ? [
+        { label: 'Store name (Kanji)', value: jpsSel.nameKanji, lang: 'ja' },
+        { label: 'Store name (Katakana)', value: jpsSel.nameKana, lang: 'ja' },
+        { label: 'Address (Kanji)', value: jaAddrKanji(jpsSel), lang: 'ja' },
+        { label: 'Address (Katakana)', value: jaAddrKana(jpsSel), lang: 'ja' }
+      ] : [],
+      jpsShopper: jpsSel ? [
+        { label: 'Shopper statement', value: jpsSel.shopper },
+        { label: 'Shopper statement (Katakana)', value: jpsSel.shopperKana, lang: 'ja' }
+      ] : [],
+
+      jpeOpen: !!edOrig,
+      jpeSub: edOrig ? (edOrig.desc || 'Untitled store') + '  \u00b7  ' + edOrig.ref : '',
+      jpeClose: () => this.setState({ jpEdit: null }),
+      jpeShowSummary: edSummary.length > 0,
+      jpeSummaryTitle: 'Fix ' + plural(edSummary.length, 'field', 'fields') + ' to save your changes',
+      jpeSummaryItems: edSummary.map(k => ({
+        label: FIELD[k].label + ': ' + edErrs[k].msg,
+        go: (e) => { prevent(e); const el = document.getElementById('jpe-f-' + k); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); } }
+      })),
+      jpeDesc: efld('desc', { desc: 'Shown in your Customer Area.' }),
+      jpePostal: efld('postal', { placeholder: '150-0043' }),
+      jpePrefValue: str(edCur.state),
+      jpePickPref: (v) => setEd('state', v),
+      jpePrefErr: edShown('state') ? edShown('state').msg : '',
+      jpeAddrFields: [
+        efld('city', { placeholder: 'Shibuya-ku' }),
+        efld('addr1', { placeholder: '1-1-1 Dogenzaka' }),
+        efld('addr2', { label: 'Address line 2 (optional)' }),
+        efld('addr3', { label: 'Address line 3 (optional)' })
+      ],
+      jpePhone: efld('phone', { placeholder: '3 1234 5678' }),
+      jpeExtRef: efld('extRef', { label: 'External reference ID (optional)', desc: 'Used by some payment methods and tax authorities to identify the store.' }),
+      jpePairRowsA: [
+        { desc: '', cells: [
+          efld('nameKanji', { label: 'Store name (Kanji)', lang: 'ja' }),
+          efld('nameKana', { label: 'Store name (Katakana)', lang: 'ja' }) ] }
+      ],
+      jpePairRowsB: [
+        { desc: 'Optional. City and ward, for example 渋谷区.', cells: [
+          efld('cityKanji', { label: 'City (Kanji)', lang: 'ja' }),
+          efld('cityKana', { label: 'City (Katakana)', lang: 'ja' }) ] },
+        { desc: 'Optional. Town or area name, for example 道玄坂.', cells: [
+          efld('districtKanji', { label: 'District (Kanji)', lang: 'ja' }),
+          efld('districtKana', { label: 'District (Katakana)', lang: 'ja' }) ] },
+        { desc: 'Optional. Block and building number, for example 1丁目1-1.', cells: [
+          efld('streetKanji', { label: 'Street (Kanji)', lang: 'ja' }),
+          efld('streetKana', { label: 'Street (Katakana)', lang: 'ja' }) ] }
+      ],
+      jpePrefPicked: !!edPref,
+      jpePrefKanji: edPref ? edPref.kanji : '',
+      jpePrefKana: edPref ? edPref.kana : '',
+      jpeFixed: edOrig ? [
+        { label: 'Store reference', value: edOrig.ref },
+        { label: 'Shopper statement', value: edOrig.shopper },
+        { label: 'Shopper statement (Katakana)', value: edOrig.shopperKana, lang: 'ja' }
+      ] : [],
+      jpeRisky: !!edOrig && ADDR_KEYS.some(edChanged),
+      jpeSaveDisabled: !edDirty,
+      jpeSave: () => {
+        if (!edDirty) return;
+        if (Object.keys(edErrs).length) {
+          this.setState(st => ({ jpEdit: Object.assign({}, st.jpEdit, { tried: true }) }));
+          const b = document.getElementById('jpe-body');
+          if (b) b.scrollTop = 0;
+          return;
+        }
+        const next = Object.assign({}, edOrig, finalizeStore(edCur, edOrig.source));
+        this.setState({ jpCreated: created.map(x => x.id === edOrig.id ? next : x), jpEdit: null, jpsBanner: 'Changes to ' + (next.desc || 'the store') + ' were saved.' });
+      },
 
       jpMerchant: merchant,
       jpMerchantDd: MERCHANTS.map(m => ({ value: m, label: m })),
@@ -5204,10 +5722,19 @@ class Component extends DCLogic {
       jpCreateStores: (e) => {
         prevent(e);
         if (!stores.length) return;
-        this.setState(st => ({ jpStores: [], jpOpenRow: null, csvOutcome: Object.assign({}, st.csvOutcome, { jp: null }), jpBanner: plural(stores.length, 'store was', 'stores were') + ' created in Japan for ' + merchant + '.' }));
+        const base = (s.jpCreated || []).length;
+        const made = stores.map((x, j) => { const id = mkStoreId(merchant + '|' + (x.ref || x.desc) + '|' + (base + j)); return Object.assign({}, x, { id, ref: x.ref || id, status: 'Active', merchant }); });
+        // land on the Stores list, filtered to Japan, with the new stores on top
+        if (this._toastT) clearTimeout(this._toastT);
+        this._toastT = setTimeout(() => this.setState({ toastMsg: '' }), 4000);
+        this.setState(st => ({ jpStores: [], jpOpenRow: null, jpCreated: (st.jpCreated || []).concat(made), jpJustCreated: made.map(x => x.id), csvOutcome: Object.assign({}, st.csvOutcome, { jp: null }), jpBannerLink: false, jpBanner: null,
+          view: 'stores', navMisc: null, storeQuery: '', storePage: 1, storeSelected: {}, dlSel: Object.assign({}, st.dlSel, { 'store:country': ['Japan'] }),
+          toastMsg: plural(stores.length, 'store', 'stores') + ' created in Japan for ' + merchant }));;
       },
       jpBannerShow: !!s.jpBanner,
       jpBannerText: s.jpBanner || '',
+      jpBannerLink: !!(s.jpBanner && s.jpBannerLink),
+      jpBannerGo: (e) => { prevent(e); this.setState(st => ({ view: 'stores', jpBanner: null, navMisc: null, storeQuery: '', storePage: 1, dlSel: Object.assign({}, st.dlSel, { 'store:country': ['Japan'] }) })); },
       jpDismissBanner: () => this.setState({ jpBanner: null }),
       jpStoresList: stores.map((st, i) => {
         const p = PREF[st.state] || { kanji: '', kana: '', en: '' };
@@ -5246,36 +5773,89 @@ class Component extends DCLogic {
         };
       }),
 
-      jpDrawerOpen: !!s.jpDrawerOpen,
-      openJpDrawer: (e) => { prevent(e); this.setState({ jpDrawerOpen: true, jpForm: {}, jpTried: false, jpBanner: null, jpLines: 0, jpSec: {} }); },
-      closeJpDrawer: () => this.setState({ jpDrawerOpen: false, jpTried: false }),
-      jpFillExample: (e) => {
-        prevent(e);
-        const ex = {};
-        FIELDS.forEach((f, i) => { ex[f.k] = SAMPLE_VALID[0][i]; });
-        ex.ref = 'JP-' + String(100 + stores.length);
-        ex.phone = '3 1234 5678';
-        this.setState({ jpForm: ex, jpTried: false });
+      // Added-stores outcome list, shown as a compact table (same shape as the CSV "Ready to add" table).
+      // Each cell stacks a primary line over secondary lines so every field users must check fits in five columns.
+      jpListCols: [
+        { key: 'row', label: 'Row', width: '56px', mono: true },
+        { key: 'title', label: 'Store' },
+        { key: 'name', label: 'Store name', lang: 'ja' },
+        { key: 'shopper', label: 'Shopper statement' },
+        { key: 'addr', label: 'Address and phone', width: 'minmax(0,1.5fr)' }
+      ].concat(jpMixed ? [{ key: 'source', label: 'Source', width: '120px' }] : [], [{ key: 'act', label: '', width: '48px' }]),
+      jpListRows: stores.map((st, i) => {
+        const gp = PREF[st.state] || { en: '', kanji: '' };
+        const jaAddr = [st.postal ? '\u3012' + st.postal : '', [gp.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join('')].filter(Boolean).join(' ');
+        const enAddr = [[st.addr1, st.addr2, st.addr3].filter(Boolean).join(', '), st.city, gp.en].filter(Boolean).join(', ');
+        return {
+          attr: String(i + 1),
+          row: st.csvLine ? String(st.csvLine) : '\u2014',
+          rowColor: st.csvLine ? undefined : TERTIARY,
+          title: stackCell([{ text: st.desc || 'Untitled store' }, st.ref ? { text: 'Reference: ' + st.ref } : { text: 'Reference generated when created', tone: TERTIARY }]),
+          name: stackCell([{ text: st.nameKanji || '\u2014' }, { text: st.nameKana || '\u2014' }]),
+          shopper: stackCell([{ text: st.shopper || '\u2014' }, { text: st.shopperKana || '\u2014', lang: 'ja' }]),
+          addr: stackCell([{ text: jaAddr || '\u2014', lang: 'ja' }, { text: enAddr || '\u2014' }, { text: fmtPhone(st.phone) }]),
+          source: st.source === 'CSV' ? 'From CSV' : 'Added manually',
+          act: React.createElement('button', { type: 'button', 'aria-label': 'Remove store', onClick: (e) => { e.stopPropagation(); this.setState({ jpStores: stores.filter((_, j) => j !== i), jpOpenRow: null }); }, style: { border: 0, background: 'none', cursor: 'pointer', color: 'var(--b-color-label-secondary)', padding: 0, display: 'inline-flex', alignItems: 'center', lineHeight: 0 } }, React.createElement(window.PXDesignSystem_25da7e.Icon, { name: 'bin', size: 16 }))
+        };
+      }),
+      // Click a row to open its full detail in the prefilled drawer.
+      openJpPending: (row) => {
+        const idx = (parseInt(row && row.attr, 10) || 1) - 1;
+        const st = stores[idx]; if (!st) return;
+        const f = { ref: st.ref || '', desc: st.desc || '', shopper: st.shopper || '', shopperKana: st.shopperKana || '', nameKanji: st.nameKanji || '', nameKana: st.nameKana || '', postal: st.postal || '', state: st.state || '', city: st.city || '', cityKanji: st.cityKanji || '', cityKana: st.cityKana || '', districtKanji: st.districtKanji || '', districtKana: st.districtKana || '', addr1: st.addr1 || '', streetKanji: st.streetKanji || '', streetKana: st.streetKana || '', addr2: st.addr2 || '', phone: st.phone || '' };
+        this.setState({ jpDrawerOpen: true, jpEditIdx: idx, jpEditId: null, jpEditName: st.desc || 'Store', jpForm: f, jpTried: false, jpBanner: null, jpLines: (st.addr2 ? 1 : 0), jpSec: {} });
       },
+
+      jpDrawerOpen: !!s.jpDrawerOpen,
+      openJpDrawer: (e) => { prevent(e); this.setState({ jpDrawerOpen: true, jpEditId: null, jpEditIdx: null, jpEditName: null, jpForm: {}, jpTried: false, jpBanner: null, jpLines: 0, jpSec: {} }); },
+      jpDrawerTitle: (s.jpEditId || s.jpEditIdx != null) ? ('Edit store · ' + (s.jpEditName || 'Store')) : 'Add store in Japan',
+      jpDrawerCta: (s.jpEditId || s.jpEditIdx != null) ? 'Save changes' : 'Add store',
+      closeJpDrawer: () => this.setState({ jpDrawerOpen: false, jpEditIdx: null, jpTried: false }),
+      jpFormFilled: Object.keys(jf).some(k => str(jf[k]).trim()),
+      jpFormEmpty: !Object.keys(jf).some(k => str(jf[k]).trim()),
+      jpFillValid: (e) => {
+        prevent(e);
+        const UNIQLO_EX = [
+          { desc:'UNIQLO Ginza', shopper:'UNIQLO GINZA', shopperKana:'ユニクロ ギンザ', nameKanji:'ユニクロ銀座店', nameKana:'ユニクロ ギンザテン', postal:'104-0061', state:'13', city:'Chuo-ku', cityKanji:'中央区', cityKana:'チュウオウク', districtKanji:'銀座', districtKana:'ギンザ', addr1:'6-9-5 Ginza', streetKanji:'6丁目9-5', streetKana:'6チョウメ9-5', addr2:'Ginza Komatsu East', phone:'3 6252 5181' },
+          { desc:'UNIQLO Shinjuku Honten', shopper:'UNIQLO SHINJUKU', shopperKana:'ユニクロ シンジュク', nameKanji:'ユニクロ新宿本店', nameKana:'ユニクロ シンジュクホンテン', postal:'160-0022', state:'13', city:'Shinjuku-ku', cityKanji:'新宿区', cityKana:'シンジュクク', districtKanji:'新宿', districtKana:'シンジュク', addr1:'3-29-1 Shinjuku', streetKanji:'3丁目29-1', streetKana:'3チョウメ29-1', addr2:'MI Shinjuku Bldg', phone:'3 6273 2010' },
+          { desc:'UNIQLO Harajuku', shopper:'UNIQLO HARAJUKU', shopperKana:'ユニクロ ハラジュク', nameKanji:'ユニクロ原宿店', nameKana:'ユニクロ ハラジュクテン', postal:'150-0001', state:'13', city:'Shibuya-ku', cityKanji:'渋谷区', cityKana:'シブヤク', districtKanji:'神宮前', districtKana:'ジングウマエ', addr1:'1-14-30 Jingumae', streetKanji:'1丁目14-30', streetKana:'1チョウメ14-30', addr2:'With Harajuku B1-1F', phone:'3 6438 9500' }
+        ];
+        this.setState({ jpForm: Object.assign({}, UNIQLO_EX[stores.length % UNIQLO_EX.length]), jpTried: false });
+      },
+      // Deliberately invalid data to surface every validation error at once (shows errors immediately).
+      jpFillErrors: (e) => {
+        prevent(e);
+        const bad = {
+          desc: '',
+          shopper: 'ユニクロ銀座',
+          shopperKana: '銀座',
+          nameKanji: 'ﾕﾆｸﾛ銀座店',
+          nameKana: 'ぎんざ',
+          postal: '12',
+          state: '13',
+          city: '渋谷区',
+          cityKanji: 'ｼﾌﾞﾔｸ',
+          cityKana: '渋谷区',
+          districtKanji: 'ｷﾞﾝｻﾞ',
+          districtKana: 'ぎんざ',
+          addr1: '銀座6-9-5',
+          streetKanji: 'ﾛｯﾎﾟﾝｷﾞ',
+          streetKana: 'ろっぽんぎ',
+          phone: '12'
+        };
+        this.setState({ jpForm: bad, jpTried: true, jpSec: { gen: true, addr: true, jp: true } });
+      },
+      jpClearForm: (e) => { prevent(e); this.setState({ jpForm: {}, jpTried: false, jpLines: 0 }); },
       jpShowSummary: summary.length > 0,
       jpSummaryTitle: 'Fix ' + plural(summary.length, 'field', 'fields') + ' to add this store',
-      jpSummaryItems: jpByField
-        ? summary.map(k => ({
-          label: (SUMMARY_LABEL[k] || FIELD[k].label) + ': ' + msgFor(formErrs[k].msg),
-          go: (e) => {
-            prevent(e);
-            const el = document.getElementById('jp-f-' + k);
-            if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); }
-          }
-        }))
-        : Object.keys(SEC_KEYS).map(id => ({ id, keys: summary.filter(k => secOf(k) === id) })).filter(g => g.keys.length).map(g => ({
-          label: SEC_KEYS[g.id].title + ': ' + plural(g.keys.length, 'field', 'fields') + ' to fix',
-          go: (e) => {
-            prevent(e);
-            if (!secOpen[g.id]) this.setState(st => ({ jpSec: Object.assign({}, st.jpSec, { [g.id]: true }) }));
-            setTimeout(() => { const el = document.getElementById('jp-f-' + g.keys[0]); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); } }, 50);
-          }
-        })),
+      jpSummaryItems: summary.map(k => ({
+        label: (SUMMARY_LABEL[k] || FIELD[k].label) + ': ' + msgFor(formErrs[k].msg),
+        go: (e) => {
+          prevent(e);
+          const el = document.getElementById('jp-f-' + k);
+          if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); }
+        }
+      })),
       jpLayout: jpByField ? 'field' : 'language',
       jpLayoutField: jpByField,
       jpSecGen: secState('gen'),
@@ -5297,21 +5877,21 @@ class Component extends DCLogic {
           row('shopperKana', 'kana', 'Shopper statement', { placeholder: 'アディエン シブヤ' }) ])
       ],
       jpGroupsAddr: [
-        group('city', 'City', 'City and ward.', [
-          row('city', 'en', 'City', { placeholder: 'Shibuya-ku' }),
-          row('cityKanji', 'kanji', 'City', { placeholder: '渋谷区' }),
-          row('cityKana', 'kana', 'City', { placeholder: 'シブヤク' }) ]),
-        group('district', 'District (optional)', 'Town or area name. In English, add it to the street.', [
-          row('districtKanji', 'kanji', 'District', { placeholder: '道玄坂' }),
-          row('districtKana', 'kana', 'District', { placeholder: 'ドウゲンザカ' }) ]),
-        group('street', 'Street', 'Block and building number.', [
-          row('addr1', 'en', 'Street', { placeholder: '1-1-1 Dogenzaka' }),
-          row('streetKanji', 'kanji', 'Street', { placeholder: '1丁目1-1' }),
-          row('streetKana', 'kana', 'Street', { placeholder: '1チョウメ1-1' }) ])
+        group('city', 'District/Town area, City/Ward', 'Kanji and Katakana are optional.', [
+          row('city', 'en', 'City/Ward', { placeholder: 'Shibuya-ku' }),
+          row('cityKanji', 'kanji', 'City/Ward', { placeholder: '渋谷区' }),
+          row('cityKana', 'kana', 'City/Ward', { placeholder: 'シブヤク' }) ]),
+        group('district', 'District/Town area (optional)', 'Town or area name. Kanji and Katakana are optional.', [
+          row('districtKanji', 'kanji', 'District/Town area', { placeholder: '道玄坂' }),
+          row('districtKana', 'kana', 'District/Town area', { placeholder: 'ドウゲンザカ' }) ]),
+        group('street', 'Chōme and Banchi', 'Separate chōme, banchi and gō numbers with hyphens.', [
+          row('addr1', 'en', 'Chōme and Banchi', { placeholder: 'e.g. 1-2-3' }),
+          row('streetKanji', 'kanji', 'Chōme and Banchi', { placeholder: '1丁目1-3' }),
+          row('streetKana', 'kana', 'Chōme and Banchi', { placeholder: '1チョウメ2-3' }) ])
       ],
       jpExtraLines: [
-        showLine2 ? field('addr2', { label: 'Address line 2 (optional)', desc: 'Building, floor or unit, in English.' }) : null,
-        showLine3 ? field('addr3', { label: 'Address line 3 (optional)', desc: 'In English.' }) : null
+        showLine2 ? field('addr2', { label: 'Building name/Floor/Room number (optional)', desc: 'For example, building name, floor or unit.' }) : null,
+        showLine3 ? field('addr3', { label: 'Additional address line (optional)', desc: '' }) : null
       ].filter(Boolean),
       jpCanAddLine: !showLine3,
       jpAddLine: (e) => {
@@ -5326,14 +5906,53 @@ class Component extends DCLogic {
         field('shopper', { desc: 'Shown on card statements and receipts, in Latin characters. You can\u2019t change shopper statements after the store is created.', placeholder: 'ADYEN SHIBUYA' }),
         field('shopperKana', { desc: 'The same name in full-width Katakana, for example \u30a2\u30c7\u30a3\u30a8\u30f3.', placeholder: 'アディエン シブヤ', lang: 'ja' })
       ],
-      jpPostal: field('postal', { placeholder: '150-0043' }),
-      jpAddrFields: [
-        field('city', { placeholder: 'Shibuya-ku' }),
-        field('addr1', { placeholder: '1-1-1 Dogenzaka' }),
-        field('addr2', { label: 'Address line 2 (optional)' }),
-        field('addr3', { label: 'Address line 3 (optional)' })
+      // Option A: group by concept — each attribute shows its required scripts together (plain InputFields).
+      jpcGen: [
+        field('ref', { label: 'Store reference (optional)', desc: 'Your own name to find the store. If you leave it empty, the auto-generated Store ID is used as the reference.' }),
+        field('desc', { desc: 'Your name for the store, shown in your Customer Area.' })
       ],
-      jpPhone: field('phone', { placeholder: '3 1234 5678' }),
+      jpcName: [
+        field('nameKanji', { label: 'Kanji', placeholder: 'ユニクロ銀座店', lang: 'ja' }),
+        field('nameKana', { label: 'Katakana', placeholder: 'ユニクロ ギンザテン', lang: 'ja' })
+      ],
+      jpcShopper: [
+        field('shopper', { label: 'English', placeholder: 'UNIQLO GINZA' }),
+        field('shopperKana', { label: 'Katakana', placeholder: 'ユニクロ ギンザ', lang: 'ja' })
+      ],
+      jpcNameDesc: 'Shown to shoppers in Japan, for example on receipts and the terminal.',
+      jpcShopperDesc: 'Shown on the shopper\u2019s bank or card statement. English for card networks, Katakana for Japanese issuers. You can\u2019t change the shopper statement after the store is created.',
+      jpShopperTip: React.createElement('span', { style: { display: 'block', width: 'max-content', maxWidth: '300px', whiteSpace: 'normal', lineHeight: 'var(--b-text-caption-line-height)' } }, 'Shown on the shopper\u2019s bank or card statement. English for card networks, Katakana for Japanese issuers. You can\u2019t change the shopper statement after the store is created.'),
+      jpDetailJaTip: React.createElement('span', { style: { display: 'block', width: 'max-content', maxWidth: '300px', whiteSpace: 'normal', lineHeight: 'var(--b-text-caption-line-height)' } }, 'Shown to shoppers in Japan, for example on receipts and the terminal.'),
+      jpTipStyle: { maxWidth: '240px', whiteSpace: 'normal' },
+      jpLinkStyle: { color: 'var(--b-color-link-primary, #0065C9)', textDecoration: 'underline', fontWeight: 'var(--b-text-body-stronger-font-weight)' },
+      jpcCityEn: field('city', { label: 'English', placeholder: 'Chuo-ku' }),
+      jpcCityJa: [
+        field('cityKanji', { label: 'Kanji', placeholder: '中央区', lang: 'ja' }),
+        field('cityKana', { label: 'Katakana', placeholder: 'チュウオウク', lang: 'ja' })
+      ],
+      jpcDistrictJa: [
+        field('districtKanji', { label: 'Kanji', placeholder: '銀座', lang: 'ja' }),
+        field('districtKana', { label: 'Katakana', placeholder: 'ギンザ', lang: 'ja' })
+      ],
+      jpcStreetEn: field('addr1', { label: 'English', placeholder: 'e.g. 1-2-3', desc: 'Separate chōme, banchi and gō numbers with hyphens' }),
+      jpcStreetJa: [
+        field('streetKanji', { label: 'Kanji', placeholder: '6丁目9-5', lang: 'ja' }),
+        field('streetKana', { label: 'Katakana', placeholder: '6チョウメ9-5', lang: 'ja' })
+      ],
+      jpcBuilding: field('addr2', { label: 'Building name/Floor/Room number (optional)' }),
+      jpPostal: field('postal', { placeholder: '150-0043' }),
+      jpPostal3: nfkc(str(jf.postal)).replace(/[^0-9]/g, '').slice(0, 3),
+      jpPostal4: nfkc(str(jf.postal)).replace(/[^0-9]/g, '').slice(3, 7),
+      jpPostalErr: (shownErr('postal') ? shownErr('postal').msg : ''),
+      setJpPostal3: (e) => { const d = nfkc(str(jf.postal)).replace(/[^0-9]/g, ''); const a = str(e.target.value).replace(/[^0-9]/g, '').slice(0, 3); const b = d.slice(3, 7); setJf('postal', b ? a + '-' + b : a); },
+      setJpPostal4: (e) => { const d = nfkc(str(jf.postal)).replace(/[^0-9]/g, ''); const b = str(e.target.value).replace(/[^0-9]/g, '').slice(0, 4); const a = d.slice(0, 3); setJf('postal', a + '-' + b); },
+      jpAddrFields: [
+        field('city', { label: 'District/Town area, City/Ward', placeholder: 'Shibuya-ku' }),
+        field('addr1', { label: 'Chōme and Banchi', placeholder: 'e.g. 1-2-3', desc: 'Separate chōme, banchi and gō numbers with hyphens' }),
+        field('addr2', { label: 'Building name/Floor/Room number (optional)' }),
+        field('addr3', { label: 'Additional address line (optional)' })
+      ],
+      jpPhone: field('phone', { placeholder: '3 1234 5678', desc: 'Enter your number without the 0 at the start.' }),
       jpDialDd: [{ value: '+81', label: 'Japan (+81)' }],
       jpPairRowsA: [
         { desc: '', cells: [
@@ -5341,15 +5960,15 @@ class Component extends DCLogic {
           field('nameKana', { label: 'Store name (Katakana)', placeholder: 'アディエン シブヤテン', lang: 'ja' }) ] }
       ],
       jpPairRowsB: [
-        { desc: 'City and ward, for example 渋谷区.', cells: [
-          field('cityKanji', { label: 'City (Kanji)', placeholder: '渋谷区', lang: 'ja' }),
-          field('cityKana', { label: 'City (Katakana)', placeholder: 'シブヤク', lang: 'ja' }) ] },
+        { desc: 'Optional. City and ward, for example 渋谷区.', cells: [
+          field('cityKanji', { label: 'City/Ward (Kanji)', placeholder: '渋谷区', lang: 'ja' }),
+          field('cityKana', { label: 'City/Ward (Katakana)', placeholder: 'シブヤク', lang: 'ja' }) ] },
         { desc: 'Optional. Town or area name, for example 道玄坂.', cells: [
-          field('districtKanji', { label: 'District (Kanji)', placeholder: '道玄坂', lang: 'ja' }),
-          field('districtKana', { label: 'District (Katakana)', placeholder: 'ドウゲンザカ', lang: 'ja' }) ] },
-        { desc: 'Block and building number, for example 1丁目1-1.', cells: [
-          field('streetKanji', { label: 'Street (Kanji)', placeholder: '1丁目1-1', lang: 'ja' }),
-          field('streetKana', { label: 'Street (Katakana)', placeholder: '1チョウメ1-1', lang: 'ja' }) ] }
+          field('districtKanji', { label: 'District/Town area (Kanji)', placeholder: '道玄坂', lang: 'ja' }),
+          field('districtKana', { label: 'District/Town area (Katakana)', placeholder: 'ドウゲンザカ', lang: 'ja' }) ] },
+        { desc: 'Optional. Separate chōme, banchi and gō numbers with hyphens, for example 1丁目1-3.', cells: [
+          field('streetKanji', { label: 'Chōme and Banchi (Kanji)', placeholder: '1丁目1-3', lang: 'ja' }),
+          field('streetKana', { label: 'Chōme and Banchi (Katakana)', placeholder: '1チョウメ1-3', lang: 'ja' }) ] }
       ],
       jpPrefDd: prefDd,
       jpPrefValue: jf.state || '',
@@ -5368,8 +5987,20 @@ class Component extends DCLogic {
           if (b) b.scrollTop = 0;
           return;
         }
+        if (s.jpEditIdx != null) {
+          const orig = stores[s.jpEditIdx];
+          const st2 = Object.assign(finalizeStore(jf, (orig && orig.source) || 'Manual'), orig && orig.csvLine ? { csvLine: orig.csvLine } : {});
+          this.setState({ jpStores: stores.map((x, j) => j === s.jpEditIdx ? st2 : x), jpDrawerOpen: false, jpEditIdx: null, jpEditName: null, jpForm: {}, jpTried: false, jpBanner: (st2.desc || 'Store') + ' was updated.' });
+          return;
+        }
         const st = finalizeStore(jf, 'Manual');
-        this.setState({ jpStores: stores.concat([st]), jpDrawerOpen: false, jpForm: {}, jpTried: false, jpOpenRow: stores.length, jpBanner: (st.desc || 'Store') + ' was added to the list.' });
+        if (s.jpEditId) {
+          if (this._toastT) clearTimeout(this._toastT);
+          this._toastT = setTimeout(() => this.setState({ toastMsg: '' }), 4000);
+          this.setState({ jpDrawerOpen: false, jpEditId: null, jpEditName: null, jpForm: {}, jpTried: false, toastMsg: 'Changes to ' + (st.desc || 'the store') + ' were saved.' });
+          return;
+        }
+        this.setState({ jpStores: stores.concat([st]), jpDrawerOpen: false, jpForm: {}, jpTried: false, jpOpenRow: stores.length, jpBannerLink: false, jpBanner: (st.desc || 'Store') + ' was added to the list.' });
       },
 
       _csv: {
@@ -5378,35 +6009,41 @@ class Component extends DCLogic {
         fields: FIELDS,
         guide: [
           { heading: 'Store details', note: 'Use Latin characters, the same as for stores in other countries.', label: 'Store detail columns', fields: FIELDS.slice(0, 12) },
-          { heading: 'Japanese store details', note: 'Shown to shoppers in Japan on receipts and card statements. Use full-width characters.', label: 'Japanese store detail columns', fields: FIELDS.slice(12) }
+          { heading: 'Japanese localized information', note: 'For stores in Japan, provide the store name in Kanji and full-width Katakana, and the shopper statement in Katakana. The Japanese address is optional. Shown to shoppers in Japan on receipts and card statements.', label: 'Japanese store detail columns', fields: FIELDS.slice(12) }
         ],
         guideText: {
-          desc: 'Shown in your Customer Area.',
-          ref: 'A unique name to find your store. If you leave it empty, we generate a store ID.',
-          shopper: 'Your company name on card statements and receipts. Latin characters only.',
-          addr1: 'Street and number. Latin characters only. Address lines 1 to 3 together can be up to 100 characters.',
-          addr2: 'Building, floor or unit. Latin characters only.',
-          addr3: 'Latin characters only.',
+          desc: 'Description of your store, shown in your Customer Area.',
+          ref: 'A unique alphanumeric name to find your store on our platform. Optional \u2014 if you leave it empty, we generate a store ID you can use as a reference.',
+          shopper: 'The name of your company shown on the shopper\u2019s bank or card statement and receipt. Latin characters only.',
+          addr1: 'Street and number, in Latin characters. Address lines 1 to 3 together can\u2019t be more than 100 characters.',
+          addr2: 'Optional. Building, floor or unit, in Latin characters.',
+          addr3: 'Optional. In Latin characters.',
           postal: '7 digits, for example 150-0043.',
-          city: 'Latin characters only, for example Shibuya-ku.',
-          state: 'Prefecture code from 01 to 47, for example 13 for Tokyo.',
-          country: 'Use JP.',
+          city: 'In Latin characters, for example Shibuya-ku.',
+          state: 'Prefecture code from 01 to 47 (Tokyo is 13). Download the Japanese prefecture reference for all codes.',
+          country: 'Two-letter ISO code. Use JP \u2014 this page only creates stores in Japan.',
           phone: 'A Japanese phone number, for example +81312345678.',
-          extRef: 'Used by some payment methods and tax authorities to identify the store.',
-          shopperKana: 'Shopper statement in full-width Katakana.',
+          extRef: 'Optional. Used by some payment methods and tax authorities to identify the store.',
+          shopperKana: 'Required in Japan. The shopper statement in full-width Katakana.',
           nameKana: 'Store name in full-width Katakana.',
           nameKanji: 'Store name in Kanji. Katakana and numbers are allowed.',
-          streetKana: 'Street in full-width Katakana, for example 1\u30c1\u30e7\u30a6\u30e11-1.',
-          cityKana: 'City in full-width Katakana, for example \u30b7\u30d6\u30e4\u30af.',
-          districtKana: 'District in full-width Katakana.',
-          streetKanji: 'Street in Kanji, for example 1\u4e01\u76ee1-1.',
-          cityKanji: 'City in Kanji, for example \u6e0b\u8c37\u533a.',
-          districtKanji: 'District in Kanji, for example \u9053\u7384\u5742.'
+          streetKana: 'Optional. Street in full-width Katakana, for example 1\u30c1\u30e7\u30a6\u30e11-1.',
+          cityKana: 'Optional. City in full-width Katakana, for example \u30b7\u30d6\u30e4\u30af.',
+          districtKana: 'Optional. District in full-width Katakana.',
+          streetKanji: 'Optional. Street in Kanji, for example 1\u4e01\u76ee1-1.',
+          cityKanji: 'Optional. City in Kanji, for example \u6e0b\u8c37\u533a.',
+          districtKanji: 'Optional. District in Kanji, for example \u9053\u7384\u5742.'
         },
-        restrictions: 'CSV file in UTF-8 or Shift_JIS, one store per row',
+        restrictions: 'CSV file in UTF-8 or Shift_JIS, up to 100 KB, one store per row',
+        maxBytes: 100 * 1024,
         fallbackEncoding: 'shift_jis', fallbackLabel: 'Shift_JIS',
+        // downloadable template matches the official Adyen JP example: API column names + one example row
+        templateHeader: FIELDS.map(f => f.api),
+        templateRow: ['Flagship Store', '0001', 'MyCompany', '1-1-1 Dogenzaka', '', '', '150-0043', 'Shibuya', '13', 'JP', '+81312345678', '', '\u30a2\u30c7\u30a3\u30a8\u30f3', '\u30a2\u30c7\u30a3\u30a8\u30f3', '\u6f22\u5b57', '\u30c9\u30a6\u30b2\u30f3\u30b6', '\u30b7\u30d6\u30e4', '\u30c9\u30a6\u30b2\u30f3\u30b6', '\u9053\u7384\u5742', '\u6e0b\u8c37', '\u9053\u7384\u5742'],
+        // prefecture reference: State code + English name for all 47 prefectures
+        prefReference: [['State', 'Prefecture']].concat(PREFS.map(p => [p[0], p[1]])),
         sampleValid: SAMPLE_VALID, sampleErrors: SAMPLE_ERRORS, sampleBig: SAMPLE_BIG, sampleBigFix: SAMPLE_BIG_FIX,
-        names: { browse: 'japan_stores.csv', valid: 'jp_stores_sample.csv', errors: 'jp_stores_with_errors.csv', big: 'jp_stores_50.csv', bigFix: 'jp_stores_50_to_fix.csv', template: 'japan_stores_template.csv' },
+        names: { browse: 'japan_stores.csv', valid: 'jp_stores_sample.csv', errors: 'jp_stores_with_errors.csv', big: 'jp_stores_50.csv', bigFix: 'jp_stores_50_to_fix.csv', template: 'JP-example.csv', prefRef: 'japan-prefectures-sample.csv' },
         existingRefs: stores.map(x => x.ref).filter(Boolean),
         rowCheck: (st, errs) => {
           const len = [st.addr1, st.addr2, st.addr3].filter(Boolean).join(' ').length;
@@ -5420,6 +6057,7 @@ class Component extends DCLogic {
         ],
         readyRow: (st) => { const p = PREF[st.state] || {}; return { title: st.desc, name: st.nameKanji, pref: (p.kanji || '') + '  ' + (p.en || '') }; },
         createLabel: 'Create ' + plural(stores.length, 'store', 'stores'),
+        outcomeHint: 'Check each store in the list below. References and shopper statements can\u2019t be changed after the stores are created.',
         add: (added) => ({ jpStores: stores.concat(added), jpOpenRow: null, jpBanner: null })
       }
     };
@@ -5431,6 +6069,8 @@ class Component extends DCLogic {
     const s = this.state;
     const c = s.csv || null;
     const cfg = c ? cfgs[c.ctx] : null;
+    const tpl = s.csvTpl || null;
+    const tplCfg = tpl ? cfgs[tpl] : null;
     const INK = 'var(--b-color-label-primary)';
     const SEC = 'var(--b-color-label-secondary)';
     const MUTED = 'var(--b-color-label-tertiary)';
@@ -5465,16 +6105,16 @@ class Component extends DCLogic {
       const first = body.split(/\r\n|\n|\r/)[0] || '';
       const delim = first.split(';').length > first.split(',').length ? ';' : ',';
       const recs = parseCsv(body, delim).filter(r => r.cells.some(x => x.trim() !== ''));
-      const base = { fileName, encoding, rowCount: Math.max(0, recs.length - 1), ready: [], errors: [], errRows: 0, ignored: [], fixable: [], fixedCount: 0 };
+      const base = { fileName, encoding, rowCount: Math.max(0, recs.length - 1), ready: [], errors: [], errRows: 0, ignored: [], fixable: [], fixedCount: 0, hdr: {} };
       if (!recs.length) return Object.assign(base, { fileError: 'This file is empty. Add a header row and at least one store.' });
-      // accept "Kanji" as an alias for the API's "Hani" naming
-      const key = (h) => str(h).trim().toLowerCase().replace(/kanji/g, 'hani');
+      // match on the column label or the original API name; "kanji"->"hani" lets either naming work
+      const key = (h) => str(h).trim().toLowerCase().replace(/[\s_()]/g, '').replace(/kanji/g, 'hani');
       const idx = {};
       recs[0].cells.forEach((h, i) => {
-        const f = F.find(x => key(x.csv) === key(h));
-        if (f) idx[f.k] = i; else if (str(h).trim()) base.ignored.push(str(h).trim());
+        const f = F.find(x => [x.csv, x.api].filter(Boolean).some(a => key(a) === key(h)));
+        if (f) { idx[f.k] = i; base.hdr[f.k] = str(h).trim(); } else if (str(h).trim()) base.ignored.push(str(h).trim());
       });
-      const missing = F.filter(f => f.col && idx[f.k] === undefined).map(f => f.csv);
+      const missing = F.filter(f => f.col && idx[f.k] === undefined).map(f => (conf.templateHeader && f.api) || f.csv);
       if (missing.length) return Object.assign(base, { missingCols: true, fileError: 'Missing ' + (missing.length === 1 ? 'column' : 'columns') + ': ' + missing.join(', ') + '. Download the template to get the right headers.' });
       if (recs.length === 1) return Object.assign(base, { fileError: 'This file only has a header row. Add at least one store.' });
       const rows = recs.slice(1).map(r => {
@@ -5515,7 +6155,7 @@ class Component extends DCLogic {
           const e = errs[k];
           const suggestion = e.fix ? e.fix(st[k]) : null;
           if (suggestion == null || suggestion === st[k]) allFixable = false; else patch[k] = suggestion;
-          res.errors.push({ row: r.line, column: byKey[k].csv, value: st[k], problem: e.msg + (suggestion != null ? ' Suggested: ' + suggestion : ''), fixable: suggestion != null });
+          res.errors.push({ row: r.line, column: (res.hdr && res.hdr[k]) || byKey[k].csv, value: st[k], problem: e.msg + (suggestion != null ? ' Suggested: ' + suggestion : ''), fixable: suggestion != null });
         });
         if (allFixable) res.fixable.push({ line: r.line, patch });
       });
@@ -5547,17 +6187,24 @@ class Component extends DCLogic {
       ? { csv: Object.assign({}, st.csv, { loading: null, result: res, guideOpen: res.missingCols ? true : (res.fileError ? st.csv.guideOpen : false) }) } : null);
     const setCsv = (patch) => this.setState(st => st.csv ? { csv: Object.assign({}, st.csv, patch) } : null);
     // Samples go through the same "Checking your file" step as a real upload; bigger files take a little longer.
+    // samples use the same headers as the downloadable template
+    const headerOf = (conf) => conf.templateHeader || conf.fields.map(f => f.csv);
     const runSample = (rows, name) => {
       if (!cfg) return;
       const ctx = c.ctx;
       setCsv({ loading: name, result: null });
-      setTimeout(() => settle(ctx, name, readCsv(cfg, toCsv([cfg.fields.map(f => f.csv)].concat(rows)), name, 'UTF-8')), 450 + rows.length * 12);
+      setTimeout(() => settle(ctx, name, readCsv(cfg, toCsv([headerOf(cfg)].concat(rows)), name, 'UTF-8')), 450 + rows.length * 12);
     };
     const loadFile = (file) => {
       if (!file || !cfg) return;
       const ctx = c.ctx;
       if (!/\.csv$/i.test(file.name) && file.type !== 'text/csv') {
         setCsv({ loading: null, result: { fileName: file.name, encoding: '', fileError: 'This isn\u2019t a CSV file. Save your spreadsheet as CSV and try again.', ready: [], errors: [] } });
+        return;
+      }
+      if (cfg.maxBytes && file.size > cfg.maxBytes) {
+        const kb = Math.ceil(file.size / 1024);
+        setCsv({ loading: null, result: { fileName: file.name, encoding: '', fileError: 'This file is ' + kb + ' KB. Files can be up to ' + Math.round(cfg.maxBytes / 1024) + ' KB. Split your stores into smaller files and upload them one at a time.', ready: [], errors: [] } });
         return;
       }
       setCsv({ loading: file.name, result: null });
@@ -5576,6 +6223,16 @@ class Component extends DCLogic {
     const parsed = !!(res && !res.fileError);
     const readyN = parsed ? res.ready.length : 0;
 
+    // CSV column reference split into required/optional, with example values from the template row.
+    const gfields = cfg ? cfg.fields : [];
+    const colName = (f) => (cfg && cfg.templateHeader && f.api) || f.csv;
+    const exOf = (i) => (cfg && cfg.templateRow && cfg.templateRow[i] != null && cfg.templateRow[i] !== '') ? cfg.templateRow[i] : '\u2014';
+    const reqFields = gfields.map((f, i) => ({ f: f, i: i })).filter(x => x.f.req);
+    const optFields = gfields.map((f, i) => ({ f: f, i: i })).filter(x => !x.f.req);
+    const reqPill = { display: 'inline-flex', alignItems: 'center', padding: '1px 8px', borderRadius: 'var(--b-border-radius-s)', background: 'var(--b-color-background-inverse-primary)', color: 'var(--b-color-label-inverse-primary)', fontSize: 'var(--b-text-caption-font-size)', fontWeight: 'var(--b-text-caption-stronger-font-weight, 600)', lineHeight: 'var(--b-text-caption-line-height)' };
+    const optPill = { display: 'inline-flex', alignItems: 'center', padding: '1px 8px', borderRadius: 'var(--b-border-radius-s)', background: 'transparent', border: '1px solid var(--b-color-outline-secondary)', color: 'var(--b-color-label-secondary)', fontSize: 'var(--b-text-caption-font-size)', fontWeight: 'var(--b-text-caption-stronger-font-weight, 600)', lineHeight: 'var(--b-text-caption-line-height)' };
+    const csvLinkStyle = { color: 'var(--b-color-label-primary)', textDecoration: 'underline', fontWeight: 'var(--b-text-body-stronger-font-weight)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: 'var(--b-text-body-font-size)' };
+
     const outcome = (ctx) => {
       const o = (s.csvOutcome || {})[ctx] || null;
       const conf = cfgs[ctx];
@@ -5585,7 +6242,7 @@ class Component extends DCLogic {
       out[ctx + 'OutcomeTitle'] = !o ? '' : (o.skipped ? o.added + ' of ' + plural(o.total, 'store', 'stores') : plural(o.added, 'store', 'stores')) + ' added from ' + o.fileName;
       out[ctx + 'OutcomeText'] = !o ? '' : o.skipped
         ? plural(o.skipped, 'row', 'rows') + ' had errors and ' + (o.skipped === 1 ? 'wasn\u2019t' : 'weren\u2019t') + ' added. Fix ' + (o.skipped === 1 ? 'it' : 'them') + ' in your file, then upload just ' + (o.skipped === 1 ? 'that row' : 'those rows') + ' again.'
-        : 'They\u2019re in the list below with a From CSV tag.' + (o.fixed ? ' ' + plural(o.fixed, 'row was', 'rows were') + ' fixed with the suggested values.' : '') + ' Stores aren\u2019t created until you select ' + conf.createLabel + '.';
+        : (conf.outcomeHint || 'They\u2019re in the list below with a From CSV tag.') + (o.fixed ? ' ' + plural(o.fixed, 'row was', 'rows were') + ' fixed with the suggested values.' : '') + ' Stores aren\u2019t created until you select ' + conf.createLabel + '.';
       out[ctx + 'OutcomeHasReport'] = !!(o && o.skipped);
       out[ctx + 'OutcomeReport'] = (e) => { prevent(e); if (o) download(reportName(o.fileName), toCsv(reportRows(o.errors))); };
       out[ctx + 'OutcomeDismiss'] = () => this.setState(st => ({ csvOutcome: Object.assign({}, st.csvOutcome, { [ctx]: null }) }));
@@ -5601,19 +6258,59 @@ class Component extends DCLogic {
       csvClose: () => this.setState({ csv: null }),
       csvIntro: cfg ? cfg.intro : '',
       csvReqText: cfg ? ('It has the ' + cfg.fields.length + ' columns your file needs and an example row. Keep the header row and add one store per row.') : '',
-      csvTemplate: (e) => { prevent(e); if (cfg) download(cfg.names.template, toCsv([cfg.fields.map(f => f.csv), cfg.sampleValid[0]])); },
+      csvTemplate: (e) => { prevent(e); if (cfg) download(cfg.names.template, toCsv([headerOf(cfg), cfg.templateRow || cfg.sampleValid[0]])); },
+      csvHasPrefRef: !!(cfg && cfg.prefReference),
+      csvPrefRef: (e) => { prevent(e); if (cfg && cfg.prefReference) download(cfg.names.prefRef, toCsv(cfg.prefReference)); },
+      csvTplActions: cfg ? [
+        React.createElement('a', { key: 't', href: '#', onClick: (e) => { prevent(e); download(cfg.names.template, toCsv([headerOf(cfg), cfg.templateRow || cfg.sampleValid[0]])); }, style: { color: 'var(--b-color-label-primary)', textDecoration: 'underline', fontWeight: 'var(--b-text-body-stronger-font-weight)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--b-text-body-font-size)' } }, 'CSV template'),
+        (cfg.prefReference ? React.createElement('a', { key: 'p', href: '#', onClick: (e) => { prevent(e); download(cfg.names.prefRef, toCsv(cfg.prefReference)); }, style: { color: 'var(--b-color-label-primary)', textDecoration: 'underline', fontWeight: 'var(--b-text-body-stronger-font-weight)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--b-text-body-font-size)' } }, 'Prefecture reference') : null)
+      ] : null,
       csvGuideOpen: !!(c && c.guideOpen),
       csvGuideToggle: (v) => setCsv({ guideOpen: !!v }),
       csvGuideMeta: cfg ? plural(cfg.fields.length, 'column', 'columns') : '',
       csvGuideCols: [
-        { key: 'col', label: 'Column', width: '250px', mono: true },
-        { key: 'req', label: 'Required', width: '96px' },
-        { key: 'desc', label: 'What to enter' }
+        { key: 'col', label: 'Column header', mono: true },
+        { key: 'req', label: 'Required', width: '120px' }
       ],
       csvGuide: cfg ? cfg.guide.map(g => ({
         heading: g.heading || '', note: g.note || '', label: g.label,
-        rows: g.fields.map(f => ({ attr: f.csv, col: f.csv, req: f.req ? 'Required' : 'Optional', reqColor: f.req ? INK : SEC, desc: cfg.guideText[f.k] || '' }))
+        rows: g.fields.map(f => ({ attr: f.csv, col: (cfg.templateHeader && f.api) || f.csv, req: f.req ? 'Required' : 'Optional', reqColor: f.req ? INK : SEC, desc: cfg.guideText[f.k] || '' }))
       })) : [],
+      // Single concise table: all columns in one list.
+      csvGuideFlat: cfg ? cfg.fields.map(f => ({ attr: f.csv, col: (cfg.templateHeader && f.api) || f.csv, req: f.req ? 'Required' : 'Optional', reqColor: f.req ? INK : SEC })) : [],
+      // Column requirements: required/optional split with examples (collapsible "Column requirements").
+      csvReqCount: reqFields.length,
+      csvOptCount: optFields.length,
+      csvColTotal: gfields.length,
+      csvGuideTitleNode: 'Column requirements',
+      csvGuideMetaLabel: (c && c.guideOpen) ? '' : 'Show columns and examples',
+      csvExCols: [ { key: 'col', label: 'Column header', mono: true }, { key: 'ex', label: 'Example', lang: 'ja' } ],
+      csvReqRows: reqFields.map(x => ({ attr: x.f.csv, col: colName(x.f), ex: exOf(x.i) })),
+      csvOptRows: optFields.map(x => ({ attr: x.f.csv, col: colName(x.f), ex: exOf(x.i) })),
+      csvReqNote: reqFields.length + ' columns. Every row must fill these in.',
+      csvOptNote: optFields.length + ' columns. Keep the header, leave cells blank.',
+      csvColsNote: gfields.length + ' columns. Keep the header row exactly as shown. Examples come from the template.',
+      csvStartActions: cfg ? [
+        React.createElement('a', { key: 't', href: '#', onClick: (e) => { prevent(e); download(cfg.names.template, toCsv([headerOf(cfg), cfg.templateRow || cfg.sampleValid[0]])); }, style: csvLinkStyle }, [ React.createElement('span', { key: 'i', style: { display: 'inline-flex', width: 16, height: 16 } }, React.createElement(window.PXDesignSystem_25da7e.Icon, { name: 'download', size: 16 })), React.createElement('span', { key: 'l' }, 'CSV template') ]),
+        (cfg.prefReference ? React.createElement('a', { key: 'p', href: '#', onClick: (e) => { prevent(e); download(cfg.names.prefRef, toCsv(cfg.prefReference)); }, style: csvLinkStyle }, 'Prefecture reference') : null)
+      ] : null,
+
+      // ---- CSV template page (opened from the "CSV template" link) ----
+      csvTplPageOpen: !!tplCfg,
+      csvTplTitle: tplCfg ? tplCfg.names.template : '',
+      csvTplIntro: tplCfg ? ('Every column in the CSV, what to enter, and an example row. Download the template to fill it in \u2014 keep the header row and add one store per row.') : '',
+      csvTplRefCols: [
+        { key: 'col', label: 'Column header', width: '230px', mono: true },
+        { key: 'req', label: 'Required', width: '96px' },
+        { key: 'desc', label: 'What to enter' },
+        { key: 'ex', label: 'Example', width: '150px', mono: true, lang: 'ja' }
+      ],
+      csvTplRef: tplCfg ? tplCfg.fields.map((f, i) => ({ attr: f.csv, col: (tplCfg.templateHeader && f.api) || f.csv, req: f.req ? 'Required' : 'Optional', reqColor: f.req ? INK : SEC, desc: tplCfg.guideText[f.k] || '', ex: (tplCfg.templateRow && tplCfg.templateRow[i]) || '\u2014' })) : [],
+      csvTplBack: (e) => { prevent(e); this.setState({ csvTpl: null, csv: { ctx: tpl, result: null, loading: null, guideOpen: false } }); },
+      csvTplClose: (e) => { prevent(e); this.setState({ csvTpl: null }); },
+      csvTplDownloadPage: (e) => { prevent(e); if (tplCfg) download(tplCfg.names.template, toCsv([headerOf(tplCfg), tplCfg.templateRow || tplCfg.sampleValid[0]])); },
+      csvTplHasPref: !!(tplCfg && tplCfg.prefReference),
+      csvTplPrefPage: (e) => { prevent(e); if (tplCfg && tplCfg.prefReference) download(tplCfg.names.prefRef, toCsv(tplCfg.prefReference)); },
       csvFileTitle: loading ? 'Checking your file' : parsed ? 'Review your file' : 'Upload your file',
       csvShowUploader: !!cfg && !loading && !parsed,
       csvUploaderError: false,
@@ -5624,7 +6321,7 @@ class Component extends DCLogic {
         if (!cfg) return;
         const ctx = c.ctx; const name = cfg.names.browse;
         setCsv({ loading: name, result: null });
-        setTimeout(() => settle(ctx, name, readCsv(cfg, toCsv([cfg.fields.map(f => f.csv)].concat(cfg.sampleValid)), name, 'UTF-8')), 700);
+        setTimeout(() => settle(ctx, name, readCsv(cfg, toCsv([headerOf(cfg)].concat(cfg.sampleValid)), name, 'UTF-8')), 700);
       },
       csvHasFile: loading || !!res,
       csvLoading: loading,
@@ -5635,7 +6332,7 @@ class Component extends DCLogic {
       csvShowSamples: !!cfg && !loading && !res,
       csvSampleValidLabel: cfg ? plural(cfg.sampleValid.length, 'valid store', 'valid stores') : '',
       csvSampleErrorsLabel: 'A file with errors',
-      csvSampleBigLabel: cfg ? plural(cfg.sampleBig.length, 'store', 'stores') : '',
+      csvSampleBigLabel: cfg ? cfg.sampleBig.length + ' stores' : '',
       csvSampleBigFixLabel: cfg ? plural(cfg.sampleBig.length, 'store', 'stores') + ', 3 to fix' : '',
       csvSampleValid: (e) => { prevent(e); runSample(cfg.sampleValid, cfg.names.valid); },
       csvSampleErrors: (e) => { prevent(e); runSample(cfg.sampleErrors, cfg.names.errors); },
@@ -5683,7 +6380,7 @@ class Component extends DCLogic {
       csvAdd: () => {
         if (!cfg || !readyN) return;
         const ctx = c.ctx;
-        const added = res.ready.map(r => r.store);
+        const added = res.ready.map(r => Object.assign({}, r.store, { csvLine: r.line }));
         const o = { fileName: res.fileName, added: added.length, skipped: res.errRows, total: res.rowCount, errors: res.errors, fixed: res.fixedCount || 0 };
         this.setState(st => Object.assign({ csv: null, csvOutcome: Object.assign({}, st.csvOutcome, { [ctx]: o }) }, cfg.add(added)));
         setTimeout(() => {
@@ -5788,12 +6485,88 @@ class Component extends DCLogic {
     const DETAIL_TAG = { Active: { v:'green', l:'Active' }, Pause: { v:'orange', l:'Paused' }, Pending: { v:'blue', l:'Pending' }, Closed: { v:'grey', l:'Closed' } };
     const detailTag = DETAIL_TAG[detailStatus] || DETAIL_TAG.Active;
 
+    // ---- change store status modal (Stores row menu > Change store status) ----
+    const SM_VALUES = ['Active', 'Inactive', 'Inactive with modifications', 'Closed'];
+    const SM_OPTS = [
+      { value: 'Active', label: 'Active' },
+      { value: 'Inactive', label: 'Inactive' },
+      { value: 'Inactive with modifications', label: 'Inactive with modifications' },
+      { value: 'Closed', label: 'Close' }
+    ];
+    const SM_ALERT = {
+      Inactive: { type: 'warning', desc: 'The store can\u2019t take new payments, but pending payments can still be captured.' },
+      'Inactive with modifications': { type: 'warning', desc: 'The store can\u2019t take new payments, but pending payments, refunds, chargebacks, and other modifications are still allowed.' },
+      Closed: { type: 'critical', desc: 'Closing a store is permanent and can\u2019t be undone. Review the impact below before you close it.' }
+    };
+    // statusModal carries the store's name + current status, so it works from the Stores grid and the JP grid alike
+    const sm = s.statusModal || null;
+    const smOrig = sm ? (SM_VALUES.indexOf(sm.status) !== -1 ? sm.status : 'Active') : '';
+    const smTarget = sm ? (sm.target || smOrig) : '';
+    const smDirty = !!sm && smTarget !== smOrig;
+    const smAlert = smDirty ? SM_ALERT[smTarget] : null;
+    const setSmTarget = (v) => this.setState(st2 => ({ statusModal: Object.assign({}, st2.statusModal, { target: v }) }));
+
+    // "About this store" (store settings) reflects the store opened from the list; defaults to the sample store
+    const sv = s.storeView || null;
+    const SV_TAG2 = { Active:{v:'green',l:'Active'}, Inactive:{v:'orange',l:'Inactive'}, 'Inactive with modifications':{v:'orange',l:'Inactive with modifications'}, Pending:{v:'blue',l:'Pending'}, Closed:{v:'grey',l:'Closed'} };
+    const svTag = sv ? (SV_TAG2[sv.status] || SV_TAG2.Active) : SV_TAG2.Active;
+    const mkStoreIdFrom = (seed) => { let h = 2166136261; const s2 = String(seed || ''); for (let i = 0; i < s2.length; i++) h = Math.imul(h ^ s2.charCodeAt(i), 16777619) >>> 0; const C = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let o = 'ST'; for (let i = 0; i < 23; i++) { h = Math.imul(h ^ (h >>> 13), 1597334677) >>> 0; o += C[h % 32]; } return o; };
+
     return {
+      storeViewName: sv ? (sv.name || 'Untitled store') : 'Store 1_Amsterdam',
+      storeViewStatus: svTag.l,
+      storeViewStatusVariant: svTag.v,
+      storeViewRef: sv ? (sv.code || '\u2014') : 'Store 1_Amsterdam',
+      storeViewId: sv ? mkStoreIdFrom(sv.code || sv.name) : 'ST3294D22322BD5PPM6852ZKW',
+      storeViewAddress: sv ? (sv.street || '\u2014') : 'Depijp',
+      storeViewZip: sv ? (sv.zip || '\u2014') : '1075NS',
+      storeViewCity: sv ? (sv.city || '\u2014') : 'Amsterdam',
+      storeViewCountry: sv ? (sv.country || '\u2014') : 'Netherlands',
+      storeViewMerchant: sv ? (sv.merchant || '\u2014') : 'AdyenTechSupportTest',
+      storeViewShopper: sv ? ([sv.shopper, sv.shopperKana].filter(Boolean).join('  \u00b7  ') || '\u2014') : 'MyCompany',
+      storeViewPhone: sv ? (sv.phone ? '+81 ' + sv.phone : '\u2014') : '\u2014',
+      storeViewHasJa: !!(sv && (sv.nameKanji || sv.nameKana || sv.cityKanji)),
+      storeViewNameJa: sv ? ([sv.nameKanji, sv.nameKana].filter(Boolean).join('  \u00b7  ') || '\u2014') : '',
+      storeViewPrefJa: sv ? (sv.prefJa || '\u2014') : '',
+      storeViewCityJa: sv ? [sv.cityKanji, sv.cityKana].filter(Boolean).join('  \u00b7  ') : '',
+      storeViewTerminals: sv ? String(sv.terminals != null ? sv.terminals : 0) : '1',
+      storeViewTermOnline: sv ? String(sv.termOnline || 0) : '0',
+      storeViewTermWeek: sv ? String(sv.termWeek || 0) : '1',
+      storeViewTermOff: sv ? String(sv.termOff || 0) : '0',
       storeDetailStatus: detailTag.l,
       storeDetailStatusVariant: detailTag.v,
+      // ---- change store status modal ----
+      statusModalOpen: !!sm,
+      statusModalStoreName: sm ? (sm.name || '') : '',
+      statusTargetValue: smTarget,
+      statusOptions: SM_OPTS,
+      pickStatusTarget: (v) => setSmTarget(v),
+      statusAlertShow: !!smAlert,
+      statusAlertType: smAlert ? smAlert.type : 'warning',
+      statusAlertDesc: smAlert ? smAlert.desc : '',
+      statusShowCloseBullets: smTarget === 'Closed' && smDirty,
+      statusConfirmDisabled: !smDirty,
+      closeStatusModal: () => this.setState({ statusModal: null }),
+      confirmStatusChange: () => {
+        if (!sm || !smDirty) return;
+        const msg = smTarget === 'Closed' ? 'Closed 1 store' : ('Store status changed to ' + smTarget);
+        if (this._toastT) clearTimeout(this._toastT);
+        this._toastT = setTimeout(() => this.setState({ toastMsg: '' }), 4000);
+        this.setState({ statusModal: null, toastMsg: msg });
+      },
       // ---- edit store side panel ----
       openEditStore: () => { const ids = Object.keys(selected).filter(k => selected[k]); if (!ids.length) return; this.setState({ editId: ids[0], editVals: {}, efStatusMenuOpen: false, efTried: false }); },
-      editThisStore: (e) => { if (e) e.preventDefault(); const cur = STORES.find(x => x.name === 'Store 1_Amsterdam') || STORES[0]; this.setState({ hdrMenuOpen: false, editId: cur.id, editVals: {}, efStatusMenuOpen: false, efTried: false }); },
+      editThisStore: (e) => {
+        if (e) e.preventDefault();
+        const vsv = s.storeView;
+        if (vsv && vsv.country === 'Japan') {
+          const f = { ref: vsv.code || '', desc: vsv.name || '', shopper: vsv.shopper || 'UNIQLO', shopperKana: vsv.shopperKana || 'ユニクロ', nameKanji: vsv.nameKanji || '', nameKana: vsv.nameKana || '', postal: vsv.zip || '', state: '13', city: vsv.city || '', cityKanji: vsv.cityKanji || '', cityKana: vsv.cityKana || '', districtKanji: vsv.districtKanji || '', districtKana: vsv.districtKana || '', addr1: vsv.addr1 || vsv.street || '', streetKanji: vsv.streetKanji || '', streetKana: vsv.streetKana || '', addr2: vsv.addr2 || '', phone: vsv.phone || '' };
+          this.setState({ hdrMenuOpen: false, jpDrawerOpen: true, jpEditId: vsv.code || 'store', jpEditName: vsv.name, jpForm: f, jpTried: false, jpBanner: null, jpLines: (vsv.addr2 ? 1 : 0), jpSec: {} });
+          return;
+        }
+        const cur = STORES.find(x => x.name === 'Store 1_Amsterdam') || STORES[0];
+        this.setState({ hdrMenuOpen: false, editId: cur.id, editVals: {}, efStatusMenuOpen: false, efTried: false });
+      },
       changeThisStoreStatus: (e) => { if (e) e.preventDefault(); const cur = STORES.find(x => x.name === 'Store 1_Amsterdam') || STORES[0]; this.setState({ hdrMenuOpen: false, storeSelected: { [cur.id]: true }, bulkOpen: true, bulkStep: 1, bulkTarget: null, ack: false, typed: '' }); },
       ownerPanelOpen: !!s.ownerPanelOpen,
       ownerConfirmOpen: !!s.ownerConfirmOpen,
@@ -7488,6 +8261,7 @@ class Component extends DCLogic {
           navDevices: ['devices'],
           navStores: ['stores', 'store', 'storedetail', 'addstores'],
           navJpStores: ['jpstores'],
+          navJpSettings: ['jpsettings'],
           navTTP: ['ttp'],
           navSoftware: ['landing', 'wizard']
         };
@@ -7831,7 +8605,7 @@ class Component extends DCLogic {
       crumbDevSettings: s.view === 'timeline',
       crumbStoresLink: s.view === 'addstores' || s.view === 'jpstores',
       goDeviceSettingsCrumb: (e) => { if (e) e.preventDefault(); this.setState({ view: 'settings', settingsSection: s.tlReturnSection || 'connwifi' }); },
-      breadcrumbLeaf: s.view === 'wizard' ? 'Schedule update' : s.view === 'ttp' ? 'Soft POS software' : s.view === 'merchant' ? 'Merchant settings' : s.view === 'store' ? 'Store settings' : s.view === 'mobile' ? 'Device settings' : s.view === 'timeline' ? 'Terminal timeline' : s.view === 'settings' ? (s.settingsSection === 'terminalthemes' ? 'Terminal themes' : s.settingsSection === 'edittheme' ? 'Edit theme' : 'Device settings') : s.view === 'storedetail' ? 'Store detail' : s.view === 'addstores' ? 'Add stores' : s.view === 'jpstores' ? 'Stores (JP)' : s.view === 'stores' ? 'Stores' : s.view === 'devices' ? 'Device list' : 'Terminal software',
+      breadcrumbLeaf: s.view === 'wizard' ? 'Schedule update' : s.view === 'ttp' ? 'Soft POS software' : s.view === 'merchant' ? 'Merchant settings' : s.view === 'store' ? 'Store settings' : s.view === 'mobile' ? 'Device settings' : s.view === 'timeline' ? 'Terminal timeline' : s.view === 'settings' ? (s.settingsSection === 'terminalthemes' ? 'Terminal themes' : s.settingsSection === 'edittheme' ? 'Edit theme' : 'Device settings') : s.view === 'storedetail' ? 'Store detail' : s.view === 'addstores' ? 'Add stores' : s.view === 'jpstores' ? '(JP) Add stores' : s.view === 'jpsettings' ? 'Device settings (JP)' : s.view === 'stores' ? 'Stores' : s.view === 'devices' ? 'Device list' : 'Terminal software',
       next: () => this.setState(st => ({ wizardStep: Math.min(4, st.wizardStep + 1) })),
       back: () => this.setState(st => ({ wizardStep: Math.max(0, st.wizardStep - 1) })),
       cancelWizard: () => setV({ view:'landing', submitted:false }),

@@ -332,7 +332,8 @@
           h('span', { style: Object.assign({}, BODY, { marginTop: 'var(--b-spacer-060)', color: dis ? C.dis : C.ink, fontWeight: 'var(--b-text-body-stronger-font-weight)', pointerEvents: 'none' }) }, p.title || 'Drag and drop a file here'),
           p.description ? h('span', { style: Object.assign({}, BODY, { marginTop: 'var(--b-spacer-020)', color: C.sec, pointerEvents: 'none' }) }, p.description) : null,
           h('span', { style: Object.assign({}, BODY, { marginTop: 'var(--b-spacer-060)', padding: '3px 9px', border: '1px solid ' + (dis ? C.outlineDis : 'var(--b-color-outline-secondary)'), borderRadius: 'var(--b-border-radius-m)', background: C.bg, color: dis ? C.dis : C.ink, fontWeight: 'var(--b-text-body-stronger-font-weight)', pointerEvents: 'none' }) }, p.buttonLabel || 'Select file'),
-          p.restrictions ? h('span', { style: Object.assign({}, CAPTION, { marginTop: 'var(--b-spacer-040)', color: err ? 'var(--b-color-label-on-background-critical-weak)' : C.sec, pointerEvents: 'none' }) }, p.restrictions) : null),
+          p.restrictions ? h('span', { style: Object.assign({}, CAPTION, { marginTop: 'var(--b-spacer-040)', color: err ? 'var(--b-color-label-on-background-critical-weak)' : C.sec, pointerEvents: 'none' }) }, p.restrictions) : null,
+          p.children ? h('div', { onClick: function (e) { e.stopPropagation(); }, onKeyDown: function (e) { e.stopPropagation(); }, style: { marginTop: 'var(--b-spacer-070)', width: '100%', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 'var(--b-spacer-040)', cursor: 'default' } }, p.children) : null),
         h('input', {
           id: p.inputId, ref: inp, type: 'file', accept: p.accept, tabIndex: -1, 'aria-hidden': 'true',
           onChange: function (e) { send(e.target.files); },
@@ -440,14 +441,23 @@
     function Table(p) {
       var cols = p.columns || [];
       var tmpl = cols.map(function (c) { return c.width || 'minmax(0,1fr)'; }).join(' ');
-      var cell = function (c) { return { padding: 'var(--b-spacer-050) var(--b-spacer-060)', minWidth: 0, overflowWrap: 'anywhere', fontFamily: c.mono ? 'var(--b-font-family-secondary, var(--b-text-body-font-family))' : undefined }; };
-      return h('div', { role: 'table', 'aria-label': p.ariaLabel, style: Object.assign({}, BODY, { border: '1px solid var(--b-color-outline-primary)', borderRadius: 'var(--b-border-radius-m)', overflow: 'hidden', background: C.bg }) },
-        h('div', { role: 'row', style: { display: 'grid', gridTemplateColumns: tmpl, borderBottom: '1px solid ' + C.sep, background: C.bg } },
+      var cell = function (c) { return { padding: 'var(--b-spacer-050) var(--b-spacer-060)', minWidth: 0, overflowWrap: 'break-word', wordBreak: 'normal', fontFamily: c.mono ? 'var(--b-font-family-secondary, var(--b-text-body-font-family))' : undefined }; };
+      var mw = p.minWidth || null;
+      return h('div', { role: 'table', 'aria-label': p.ariaLabel, style: Object.assign({}, BODY, { border: '1px solid var(--b-color-outline-primary)', borderRadius: 'var(--b-border-radius-m)', overflowX: mw ? 'auto' : 'hidden', overflowY: 'hidden', background: C.bg }) },
+        h('div', { role: 'row', style: { display: 'grid', gridTemplateColumns: tmpl, minWidth: mw || undefined, borderBottom: '1px solid ' + C.sep, background: C.bg } },
           cols.map(function (c) { return h('div', { key: c.key, role: 'columnheader', style: Object.assign(cell(c), CAPTION, { color: C.sec, fontWeight: 'var(--b-text-caption-stronger-font-weight, 500)', fontFamily: 'var(--b-text-body-font-family)' }) }, c.label); })),
-        h('div', { className: 'bk-scroll', style: { maxHeight: p.maxHeight || 'none', overflowY: p.maxHeight ? 'auto' : 'visible' } },
+        h('div', { className: 'bk-scroll', style: { minWidth: mw || undefined, maxHeight: p.maxHeight || 'none', overflowY: p.maxHeight ? 'auto' : 'visible' } },
           (p.rows || []).map(function (r, i) {
-            var attrs = { key: i, role: 'row', style: { display: 'grid', gridTemplateColumns: tmpl, borderTop: i ? '1px solid ' + C.sep : 0 } };
+            var clickable = !!p.onRowClick;
+            var attrs = { key: i, role: 'row', style: { display: 'grid', gridTemplateColumns: tmpl, borderTop: i ? '1px solid ' + C.sep : 0, cursor: clickable ? 'pointer' : undefined } };
             if (p.rowAttr) attrs[p.rowAttr] = r.attr;
+            if (clickable) {
+              attrs.tabIndex = 0;
+              attrs.onClick = function () { p.onRowClick(r, i); };
+              attrs.onKeyDown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onRowClick(r, i); } };
+              attrs.onMouseEnter = function (e) { e.currentTarget.style.background = 'var(--b-color-background-primary-hover)'; };
+              attrs.onMouseLeave = function (e) { e.currentTarget.style.background = ''; };
+            }
             return h('div', attrs, cols.map(function (c) {
               var tone = r[c.key + 'Color'] || (c.tone === 'critical' ? C.crit : c.tone === 'secondary' ? C.sec : C.ink);
               return h('div', { key: c.key, role: 'cell', lang: c.lang, style: Object.assign(cell(c), { color: tone }) }, r[c.key]);
