@@ -1152,7 +1152,7 @@
           </div>
           <sc-if value="{{ asOutcomeShow }}" hint-placeholder-val="{{ false }}">
           <div id="as-csv-outcome" data-csv-outcome="as" role="status" tabindex="-1" style="margin-bottom:var(--b-spacer-070);outline:none">
-            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="{{ asOutcomeType }}" title="{{ asOutcomeTitle }}" onClose="{{ asOutcomeDismiss }}" hint-size="100%,80px"><span>{{ asOutcomeText }}</span><sc-if value="{{ asOutcomeHasReport }}" hint-placeholder-val="{{ false }}"> <x-import component-from-global-scope="BentoKit.Link" onClick="{{ asOutcomeReport }}">Download error report</x-import></sc-if></x-import>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="{{ asOutcomeType }}" icon="{{ asOutcomeIcon }}" title="{{ asOutcomeTitle }}" onClose="{{ asOutcomeDismiss }}" hint-size="100%,80px"><span>{{ asOutcomeText }}</span><sc-if value="{{ asOutcomeHasReport }}" hint-placeholder-val="{{ false }}"> <x-import component-from-global-scope="BentoKit.Link" onClick="{{ asOutcomeReport }}">Download error report</x-import></sc-if></x-import>
           </div>
           </sc-if>
           <x-import component-from-global-scope="PXDesignSystem_25da7e.Card" hint-size="100%,200px">
@@ -1274,7 +1274,7 @@
           </sc-if>
           <sc-if value="{{ jpOutcomeShow }}" hint-placeholder-val="{{ false }}">
           <div id="jp-csv-outcome" data-csv-outcome="jp" role="status" tabindex="-1" style="margin-bottom:var(--b-spacer-070);outline:none">
-            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="{{ jpOutcomeType }}" title="{{ jpOutcomeTitle }}" onClose="{{ jpOutcomeDismiss }}" hint-size="100%,80px"><span>{{ jpOutcomeText }}</span><sc-if value="{{ jpOutcomeHasReport }}" hint-placeholder-val="{{ false }}"> <x-import component-from-global-scope="BentoKit.Link" onClick="{{ jpOutcomeReport }}">Download error report</x-import></sc-if></x-import>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="{{ jpOutcomeType }}" icon="{{ jpOutcomeIcon }}" title="{{ jpOutcomeTitle }}" onClose="{{ jpOutcomeDismiss }}" hint-size="100%,80px"><span>{{ jpOutcomeText }}</span><sc-if value="{{ jpOutcomeHasReport }}" hint-placeholder-val="{{ false }}"> <x-import component-from-global-scope="BentoKit.Link" onClick="{{ jpOutcomeReport }}">Download error report</x-import></sc-if></x-import>
           </div>
           </sc-if>
           <sc-if value="{{ jpStoresEmpty }}" hint-placeholder-val="{{ true }}">
@@ -1284,8 +1284,30 @@
           </sc-if>
           <sc-if value="{{ jpStoresAny }}" hint-placeholder-val="{{ false }}">
           <x-import component-from-global-scope="BentoKit.Table" ariaLabel="Stores to create" columns="{{ jpListCols }}" rows="{{ jpListRows }}" rowAttr="data-jp-store-row" onRowClick="{{ openJpPending }}" maxHeight="{{ 420 }}" hint-size="100%,300px"></x-import>
-          <div style="display:flex;justify-content:flex-end;margin-top:var(--b-spacer-080)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="primary" onClick="{{ jpCreateStores }}" hint-size="140px,36px">{{ jpCreateLabel }}</x-import></div>
           </sc-if>
+          <sc-if value="{{ jpStoresAny }}" hint-placeholder-val="{{ false }}">
+          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:360;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+            <button type="button" aria-label="Clear all stores" onClick="{{ jpClearAll }}" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--b-border-radius-m);background:none;color:var(--b-color-label-inverse-primary);cursor:pointer;flex-shrink:0"><span style="width:16px;height:16px;display:inline-flex;line-height:0"><x-import component-from-global-scope="PXDesignSystem_25da7e.Icon" name="cross" size="16" hint-size="16px,16px"></x-import></span></button>
+            <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ jpCreateLabel }}</span>
+            <div role="group" style="margin-left:32px;display:flex;align-items:center;gap:8px">
+              <button type="button" onClick="{{ jpCreateStores }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Submit request</button>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ JAPAN: DELETE STORE CONFIRMATION ============ -->
+      <sc-if value="{{ jpDeleteOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;z-index:9999;background:rgba(0,18,34,0.5);display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--b-text-body-font-family)">
+        <div role="dialog" aria-modal="true" aria-label="Delete store" style="background:var(--b-color-background-modal, var(--b-color-background-primary));border-radius:var(--b-border-radius-l);box-shadow:var(--b-shadow-high);width:min(460px,92vw);overflow:hidden">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:24px 24px 0">
+            <h3 style="margin:0;font-family:var(--b-text-title-font-family);font-size:18px;font-weight:700;color:var(--b-color-label-primary)">Delete store</h3>
+            <x-import component-from-global-scope="PXDesignSystem_25da7e.IconButton" icon="cross" variant="tertiary" onClick="{{ jpDeleteCancel }}" aria-label="Close" hint-size="32px,32px"></x-import>
+          </div>
+          <div style="padding:12px 24px 24px;color:var(--b-color-label-secondary);font-size:var(--b-text-body-font-size);line-height:var(--b-text-body-line-height)">Are you sure you wish to delete the store information?</div>
+          <div style="display:flex;justify-content:flex-end;padding:0 24px 24px"><button type="button" onClick="{{ jpDeleteConfirm }}" style="display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:0;border-radius:var(--b-border-radius-m);background:var(--b-color-background-critical-strong);color:#fff;font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:var(--b-text-body-stronger-font-weight);cursor:pointer;white-space:nowrap">Delete store</button></div>
         </div>
       </div>
       </sc-if>
@@ -1300,6 +1322,13 @@
             <x-import component-from-global-scope="PXDesignSystem_25da7e.Alert" type="critical" title="{{ jpSummaryTitle }}" hint-size="100%,120px"><ul style="margin:0;padding-left:18px">
               <sc-for list="{{ jpSummaryItems }}" as="it" hint-placeholder-count="2"><li><a href="#" onClick="{{ it.go }}" style="color:inherit;text-decoration:underline">{{ it.label }}</a></li></sc-for>
             </ul></x-import>
+            </sc-if>
+
+            <sc-if value="{{ jpFormEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:var(--b-spacer-060);padding:var(--b-spacer-060) var(--b-spacer-070);border-radius:var(--b-border-radius-m);background:var(--b-color-background-secondary)">
+              <div style="flex:1;min-width:0;color:var(--b-color-label-secondary)">Don't want to fill everything in? Start from a valid example.</div>
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="secondary" condensed="{{ true }}" onClick="{{ jpFillValid }}" hint-size="140px,32px">Use valid example</x-import>
+            </div>
             </sc-if>
 
             <x-import component-from-global-scope="BentoKit.FormTitle" title="General information"></x-import>
@@ -2126,10 +2155,10 @@
 
         <!-- PROFILE CONFIG SAVE BAR -->
         <sc-if value="{{ showCfgSaveBar }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:360;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px 0 24px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+        <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:360;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
           <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ cfgChgLabel }}</span>
-          <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:8px">
-            <button type="button" onClick="{{ cancelCfgChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,0.32);border-radius:var(--b-border-radius-m);background:transparent;color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
+          <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:32px">
+            <button type="button" onClick="{{ cancelCfgChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
             <button type="button" onClick="{{ openSaveCfg }}" style="display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:var(--b-border-radius-m);background:var(--b-color-background-primary);color:var(--b-color-label-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:600;cursor:pointer;white-space:nowrap">Save</button>
           </div>
         </div>
@@ -2385,10 +2414,10 @@
           </sc-if>
 
           <sc-if value="{{ showOpiBar }}" hint-placeholder-val="{{ false }}">
-          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:9000;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px 0 24px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:9000;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
             <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ opiBarLabel }}</span>
-            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:8px">
-              <button type="button" onClick="{{ opiCancel }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,0.32);border-radius:var(--b-border-radius-m);background:transparent;color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
+            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:32px">
+              <button type="button" onClick="{{ opiCancel }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
               <button type="button" onClick="{{ opiSave }}" style="display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:var(--b-border-radius-m);background:var(--b-color-background-primary);color:var(--b-color-label-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:600;cursor:pointer;white-space:nowrap">Save</button>
             </div>
           </div>
@@ -2432,10 +2461,10 @@
             </div>
           </div>
           <sc-if value="{{ showRfSaveBar }}" hint-placeholder-val="{{ false }}">
-          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:9000;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px 0 24px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:9000;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
             <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">1 unsaved change</span>
-            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:8px">
-              <button type="button" onClick="{{ rfCancelEdit }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,0.32);border-radius:var(--b-border-radius-m);background:transparent;color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
+            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:32px">
+              <button type="button" onClick="{{ rfCancelEdit }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
               <button type="button" onClick="{{ rfSaveEdit }}" style="display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:var(--b-border-radius-m);background:var(--b-color-background-primary);color:var(--b-color-label-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:600;cursor:pointer;white-space:nowrap">Save</button>
             </div>
           </div>
@@ -2715,28 +2744,28 @@
 
           <!-- ===== SOFTPOS SAVE ACTION BAR ===== -->
           <sc-if value="{{ showSaveBar }}" hint-placeholder-val="{{ false }}">
-          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px 0 24px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
             <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ changeCountLabel }}</span>
-            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:8px">
-              <button type="button" onClick="{{ cancelChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,0.32);border-radius:var(--b-border-radius-m);background:transparent;color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background-color:rgba(255,255,255,0.12)">Cancel</button>
+            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:32px">
+              <button type="button" onClick="{{ cancelChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background-color:rgba(255,255,255,0.12)">Cancel</button>
               <button type="button" onClick="{{ saveChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:var(--b-border-radius-m);background:var(--b-color-background-primary);color:var(--b-color-label-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:600;cursor:pointer;white-space:nowrap">Save</button>
             </div>
           </div>
           </sc-if>
           <sc-if value="{{ wipSaveBarShow }}" hint-placeholder-val="{{ false }}">
-          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px 0 24px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
             <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ wipSaveBarLabel }}</span>
-            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:8px">
-              <button type="button" onClick="{{ wipCancelChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,0.32);border-radius:var(--b-border-radius-m);background:transparent;color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background-color:rgba(255,255,255,0.12)">Cancel</button>
+            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:32px">
+              <button type="button" onClick="{{ wipCancelChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background-color:rgba(255,255,255,0.12)">Cancel</button>
               <button type="button" onClick="{{ wipSaveChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:var(--b-border-radius-m);background:var(--b-color-background-primary);color:var(--b-color-label-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:600;cursor:pointer;white-space:nowrap">Save</button>
             </div>
           </div>
           </sc-if>
           <sc-if value="{{ eipSaveBarShow }}" hint-placeholder-val="{{ false }}">
-          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px 0 24px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
             <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ eipSaveBarLabel }}</span>
-            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:8px">
-              <button type="button" onClick="{{ eipCancelChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,0.32);border-radius:var(--b-border-radius-m);background:transparent;color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background-color:rgba(255,255,255,0.12)">Cancel</button>
+            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:32px">
+              <button type="button" onClick="{{ eipCancelChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background-color:rgba(255,255,255,0.12)">Cancel</button>
               <button type="button" onClick="{{ eipSaveChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:var(--b-border-radius-m);background:var(--b-color-background-primary);color:var(--b-color-label-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:600;cursor:pointer;white-space:nowrap">Save</button>
             </div>
           </div>
@@ -2744,10 +2773,10 @@
 
           <!-- ===== STATIC IP SAVE ACTION BAR ===== -->
           <sc-if value="{{ showNetSaveBar }}" hint-placeholder-val="{{ false }}">
-          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px 0 24px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
+          <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:360;display:flex;align-items:center;gap:var(--b-spacer-060);height:56px;padding-left:20px;padding-right:16px;border-radius:28px;background:var(--b-color-background-inverse-primary);color:var(--b-color-label-inverse-primary);box-shadow:var(--b-shadow-high);font-family:var(--b-text-body-font-family)">
             <span style="font-size:var(--b-text-body-font-size);font-weight:600;white-space:nowrap">{{ netSaveLabel }}</span>
-            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:8px">
-              <button type="button" onClick="{{ cancelNetChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,0.32);border-radius:var(--b-border-radius-m);background:transparent;color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
+            <div role="group" style="display:flex;align-items:center;gap:8px;margin-left:32px">
+              <button type="button" onClick="{{ cancelNetChanges }}" style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border:0;border-radius:var(--b-border-radius-m);background:rgba(255,255,255,0.14);color:var(--b-color-label-inverse-primary);font-family:var(--b-text-body-font-family);font-size:var(--b-text-body-font-size);font-weight:500;cursor:pointer;white-space:nowrap">Cancel</button>
               <button type="button" onClick="{{ askApplyNet }}" style="{{ netSaveBtnStyle }}">Save</button>
             </div>
           </div>
@@ -5718,7 +5747,8 @@ class Component extends DCLogic {
       jpStoresCount: stores.length || '',
       jpStoresEmpty: stores.length === 0,
       jpStoresAny: stores.length > 0,
-      jpCreateLabel: 'Create ' + plural(stores.length, 'store', 'stores'),
+      jpCreateLabel: plural(stores.length, 'store', 'stores') + ' ready to submit',
+      jpClearAll: () => this.setState({ jpStores: [], jpOpenRow: null, jpBanner: null }),
       jpCreateStores: (e) => {
         prevent(e);
         if (!stores.length) return;
@@ -5729,7 +5759,7 @@ class Component extends DCLogic {
         this._toastT = setTimeout(() => this.setState({ toastMsg: '' }), 4000);
         this.setState(st => ({ jpStores: [], jpOpenRow: null, jpCreated: (st.jpCreated || []).concat(made), jpJustCreated: made.map(x => x.id), csvOutcome: Object.assign({}, st.csvOutcome, { jp: null }), jpBannerLink: false, jpBanner: null,
           view: 'stores', navMisc: null, storeQuery: '', storePage: 1, storeSelected: {}, dlSel: Object.assign({}, st.dlSel, { 'store:country': ['Japan'] }),
-          toastMsg: plural(stores.length, 'store', 'stores') + ' created in Japan for ' + merchant }));;
+          toastMsg: (stores.length === 1 ? 'The store has been added. We\u2019ll activate it soon.' : stores.length + ' stores have been added. We\u2019ll activate them soon.') }));;
       },
       jpBannerShow: !!s.jpBanner,
       jpBannerText: s.jpBanner || '',
@@ -5795,9 +5825,13 @@ class Component extends DCLogic {
           shopper: stackCell([{ text: st.shopper || '\u2014' }, { text: st.shopperKana || '\u2014', lang: 'ja' }]),
           addr: stackCell([{ text: jaAddr || '\u2014', lang: 'ja' }, { text: enAddr || '\u2014' }, { text: fmtPhone(st.phone) }]),
           source: st.source === 'CSV' ? 'From CSV' : 'Added manually',
-          act: React.createElement('button', { type: 'button', 'aria-label': 'Remove store', onClick: (e) => { e.stopPropagation(); this.setState({ jpStores: stores.filter((_, j) => j !== i), jpOpenRow: null }); }, style: { border: 0, background: 'none', cursor: 'pointer', color: 'var(--b-color-label-secondary)', padding: 0, display: 'inline-flex', alignItems: 'center', lineHeight: 0 } }, React.createElement(window.PXDesignSystem_25da7e.Icon, { name: 'bin', size: 16 }))
+          act: React.createElement('button', { type: 'button', 'aria-label': 'Remove store', onClick: (e) => { e.stopPropagation(); this.setState({ jpDeleteIdx: i }); }, style: { border: 0, background: 'none', cursor: 'pointer', color: 'var(--b-color-label-secondary)', padding: 0, display: 'inline-flex', alignItems: 'center', lineHeight: 0 } }, React.createElement(window.PXDesignSystem_25da7e.Icon, { name: 'bin', size: 16 }))
         };
       }),
+      // Delete confirmation popup for a pending store.
+      jpDeleteOpen: s.jpDeleteIdx != null,
+      jpDeleteCancel: (e) => { prevent(e); this.setState({ jpDeleteIdx: null }); },
+      jpDeleteConfirm: (e) => { prevent(e); const idx = s.jpDeleteIdx; this.setState({ jpStores: stores.filter((_, j) => j !== idx), jpOpenRow: null, jpDeleteIdx: null }); },
       // Click a row to open its full detail in the prefilled drawer.
       openJpPending: (row) => {
         const idx = (parseInt(row && row.attr, 10) || 1) - 1;
@@ -5990,7 +6024,7 @@ class Component extends DCLogic {
         if (s.jpEditIdx != null) {
           const orig = stores[s.jpEditIdx];
           const st2 = Object.assign(finalizeStore(jf, (orig && orig.source) || 'Manual'), orig && orig.csvLine ? { csvLine: orig.csvLine } : {});
-          this.setState({ jpStores: stores.map((x, j) => j === s.jpEditIdx ? st2 : x), jpDrawerOpen: false, jpEditIdx: null, jpEditName: null, jpForm: {}, jpTried: false, jpBanner: (st2.desc || 'Store') + ' was updated.' });
+          this.setState({ jpStores: stores.map((x, j) => j === s.jpEditIdx ? st2 : x), jpDrawerOpen: false, jpEditIdx: null, jpEditName: null, jpForm: {}, jpTried: false, jpBanner: null });
           return;
         }
         const st = finalizeStore(jf, 'Manual');
@@ -6000,7 +6034,7 @@ class Component extends DCLogic {
           this.setState({ jpDrawerOpen: false, jpEditId: null, jpEditName: null, jpForm: {}, jpTried: false, toastMsg: 'Changes to ' + (st.desc || 'the store') + ' were saved.' });
           return;
         }
-        this.setState({ jpStores: stores.concat([st]), jpDrawerOpen: false, jpForm: {}, jpTried: false, jpOpenRow: stores.length, jpBannerLink: false, jpBanner: (st.desc || 'Store') + ' was added to the list.' });
+        this.setState({ jpStores: stores.concat([st]), jpDrawerOpen: false, jpForm: {}, jpTried: false, jpOpenRow: stores.length, jpBannerLink: false, jpBanner: null });
       },
 
       _csv: {
@@ -6237,8 +6271,9 @@ class Component extends DCLogic {
       const o = (s.csvOutcome || {})[ctx] || null;
       const conf = cfgs[ctx];
       const out = {};
-      out[ctx + 'OutcomeShow'] = !!o;
+      out[ctx + 'OutcomeShow'] = !!(o && o.skipped);
       out[ctx + 'OutcomeType'] = o && o.skipped ? 'warning' : 'success';
+      out[ctx + 'OutcomeIcon'] = o && o.skipped ? 'warning-filled' : 'checkmark-circle-fill';
       out[ctx + 'OutcomeTitle'] = !o ? '' : (o.skipped ? o.added + ' of ' + plural(o.total, 'store', 'stores') : plural(o.added, 'store', 'stores')) + ' added from ' + o.fileName;
       out[ctx + 'OutcomeText'] = !o ? '' : o.skipped
         ? plural(o.skipped, 'row', 'rows') + ' had errors and ' + (o.skipped === 1 ? 'wasn\u2019t' : 'weren\u2019t') + ' added. Fix ' + (o.skipped === 1 ? 'it' : 'them') + ' in your file, then upload just ' + (o.skipped === 1 ? 'that row' : 'those rows') + ' again.'
