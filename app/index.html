@@ -61,7 +61,7 @@
 <script>
 (function(){
   if (document.querySelector('script[src*="bento-kit.js"]')) return;
-  var el = document.createElement('script'); el.src = 'bento-kit.js'; document.head.appendChild(el);
+  var el = document.createElement('script'); el.src = '../bento-kit.js'; document.head.appendChild(el);
 })();
 </script>
 <style>
@@ -1418,7 +1418,18 @@
               </div>
             </div>
 
-            <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpcBuilding.id }}" label="{{ jpcBuilding.label }}" placeholder="{{ jpcBuilding.placeholder }}" value="{{ jpcBuilding.value }}" onChange="{{ jpcBuilding.onChange }}" errorMessage="{{ jpcBuilding.err }}" hint-size="100%,64px"></x-import>
+            <div>
+              <div style="font-size:14px;font-weight:var(--b-text-body-stronger-font-weight);color:var(--b-color-label-primary);margin-bottom:var(--b-spacer-040)">Building name/Floor/Room number (optional)</div>
+              <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ jpcBuilding.id }}" label="{{ jpcBuilding.label }}" placeholder="{{ jpcBuilding.placeholder }}" value="{{ jpcBuilding.value }}" onChange="{{ jpcBuilding.onChange }}" errorMessage="{{ jpcBuilding.err }}" hint-size="100%,64px"></x-import>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;align-items:start;margin-top:var(--b-spacer-060)">
+                <sc-for list="{{ jpcBuildingJa }}" as="f" hint-placeholder-count="2">
+                <div style="min-width:0">
+                  <x-import component-from-global-scope="PXDesignSystem_25da7e.InputField" id="{{ f.id }}" label="{{ f.label }}" placeholder="{{ f.placeholder }}" lang="{{ f.lang }}" value="{{ f.value }}" onChange="{{ f.onChange }}" errorMessage="{{ f.err }}" hint-size="100%,64px"></x-import>
+                  <sc-if value="{{ f.canFix }}" hint-placeholder-val="{{ false }}"><div style="margin-top:var(--b-spacer-020)"><x-import component-from-global-scope="PXDesignSystem_25da7e.Button" variant="tertiary" condensed="{{ true }}" onClick="{{ f.fix }}" hint-size="160px,28px">{{ f.fixLabel }}</x-import></div></sc-if>
+                </div>
+                </sc-for>
+              </div>
+            </div>
             <x-import component-from-global-scope="BentoKit.PhoneField" id="jp-f-phone" label="Phone number" dial="+81" dialOptions="{{ jpDialDd }}" dialDisabled="{{ true }}" placeholder="{{ jpPhone.placeholder }}" value="{{ jpPhone.value }}" onChange="{{ jpPhone.onChange }}" errorMessage="{{ jpPhone.err }}" hint-size="100%,64px"></x-import>
             <div style="margin-top:calc(-1 * var(--b-spacer-040));font-size:var(--b-text-caption-font-size);line-height:var(--b-text-caption-line-height);color:var(--b-color-label-secondary)">Enter your number without the 0 at the start.</div>
           </div>
@@ -4810,6 +4821,7 @@ class Component extends DCLogic {
       cityKanji: st.cityKanji || '', cityKana: st.cityKana || '',
       districtKanji: st.districtKanji || '', districtKana: st.districtKana || '',
       streetKanji: st.streetKanji || '', streetKana: st.streetKana || '',
+      buildingKanji: st.buildingKanji || '', buildingKana: st.buildingKana || '',
       prefJa: (st.state === '13') ? '東京都 · トウキョウト' : (st.prefJa || ''),
       terminals: st.terminals || 0, termOff: st.termOff || 0, termWeek: st.termWeek || 0, termOnline: st.termOnline || 0
     }));
@@ -4979,13 +4991,13 @@ class Component extends DCLogic {
         auth7Color: auPct > 0 ? 'var(--b-color-background-success-strong)' : 'var(--b-color-background-critical-strong)',
         selected: !!selected[st.id],
         onSelect: () => this.setState({ storeSelected: Object.assign({}, selected, { [st.id]: !selected[st.id] }) }),
-        open: (e) => { if (e) e.preventDefault(); this.setState({ view:'store', navMisc: null, settingsSection: null, storeView: { name: st.name, code: st.code, status: st.status, street: st.street, addr1: st.addr1, addr2: st.addr2, addr3: st.addr3, zip: st.zip, city: st.city, country: st.country, merchant: st.merchant, shopper: st.shopper, shopperKana: st.shopperKana, phone: st.phone, terminals: st.terminals, termOnline: st.termOnline, termWeek: st.termWeek, termOff: st.termOff, nameKanji: st.nameKanji, nameKana: st.nameKana, cityKanji: st.cityKanji, cityKana: st.cityKana, districtKanji: st.districtKanji, districtKana: st.districtKana, streetKanji: st.streetKanji, streetKana: st.streetKana, prefJa: st.prefJa } }); },
+        open: (e) => { if (e) e.preventDefault(); this.setState({ view:'store', navMisc: null, settingsSection: null, storeView: { name: st.name, code: st.code, status: st.status, street: st.street, addr1: st.addr1, addr2: st.addr2, addr3: st.addr3, zip: st.zip, city: st.city, country: st.country, merchant: st.merchant, shopper: st.shopper, shopperKana: st.shopperKana, phone: st.phone, terminals: st.terminals, termOnline: st.termOnline, termWeek: st.termWeek, termOff: st.termOff, nameKanji: st.nameKanji, nameKana: st.nameKana, cityKanji: st.cityKanji, cityKana: st.cityKana, districtKanji: st.districtKanji, districtKana: st.districtKana, streetKanji: st.streetKanji, streetKana: st.streetKana, buildingKanji: st.buildingKanji, buildingKana: st.buildingKana, prefJa: st.prefJa } }); },
         menuOpen: s.rowMenu === ('store:' + st.id),
         toggleMenu: (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } this.setState(st2 => ({ rowMenu: st2.rowMenu === ('store:' + st.id) ? null : ('store:' + st.id) })); },
         doEditStore: (e) => {
           if (e) e.preventDefault();
           if (st.country === 'Japan') {
-            const f = { ref: st.code || '', desc: st.name || '', shopper: st.shopper || 'UNIQLO', shopperKana: st.shopperKana || 'ユニクロ', nameKanji: st.nameKanji || '', nameKana: st.nameKana || '', postal: st.zip || '', state: '13', city: st.city || '', cityKanji: st.cityKanji || '', cityKana: st.cityKana || '', districtKanji: st.districtKanji || '', districtKana: st.districtKana || '', addr1: st.addr1 || st.street || '', streetKanji: st.streetKanji || '', streetKana: st.streetKana || '', addr2: st.addr2 || '', phone: st.phone || '' };
+            const f = { ref: st.code || '', desc: st.name || '', shopper: st.shopper || 'UNIQLO', shopperKana: st.shopperKana || 'ユニクロ', nameKanji: st.nameKanji || '', nameKana: st.nameKana || '', postal: st.zip || '', state: '13', city: st.city || '', cityKanji: st.cityKanji || '', cityKana: st.cityKana || '', districtKanji: st.districtKanji || '', districtKana: st.districtKana || '', addr1: st.addr1 || st.street || '', streetKanji: st.streetKanji || '', streetKana: st.streetKana || '', buildingKanji: st.buildingKanji || '', buildingKana: st.buildingKana || '', addr2: st.addr2 || '', phone: st.phone || '' };
             this.setState({ rowMenu: null, jpDrawerOpen: true, jpEditId: st.id, jpEditName: st.name, jpForm: f, jpTried: false, jpBanner: null, jpLines: (st.addr2 ? 1 : 0), jpSec: {} });
             return;
           }
@@ -5368,7 +5380,9 @@ class Component extends DCLogic {
       { k:'districtKana', csv:'District (Katakana)', api:'LocalizedAddressKanaDistrict', label:'District (Katakana)', check:kanaIssue },
       { k:'streetKanji', csv:'Street (Kanji)', api:'LocalizedAddressHaniStreet', label:'Street (Kanji)', check:kanjiIssue },
       { k:'cityKanji', csv:'City (Kanji)', api:'LocalizedAddressHaniCity', label:'City (Kanji)', check:kanjiIssue },
-      { k:'districtKanji', csv:'District (Kanji)', api:'LocalizedAddressHaniDistrict', label:'District (Kanji)', check:kanjiIssue }
+      { k:'districtKanji', csv:'District (Kanji)', api:'LocalizedAddressHaniDistrict', label:'District (Kanji)', check:kanjiIssue },
+      { k:'buildingKana', csv:'Building (Katakana)', api:'LocalizedAddressKanaBuilding', label:'Building name/Floor/Room number (Katakana)', check:kanaIssue },
+      { k:'buildingKanji', csv:'Building (Kanji)', api:'LocalizedAddressHaniBuilding', label:'Building name/Floor/Room number (Kanji)', check:kanjiIssue }
     ];
     const FIELD = {};
     FIELDS.forEach(f => { FIELD[f.k] = f; });
@@ -5407,6 +5421,14 @@ class Component extends DCLogic {
       ['UNIQLO Roppongi Hills','UQ-TKY-009','UNIQLO ROPPONGI','6-10-1 Roppongi','Roppongi Hills','','106-0032','Minato-ku','13','JP','+81357869001','','ユニクロ ロッポンギ','ユニクロ ロッポンギヒルズテン','ユニクロ六本木ヒルズ店','6チョウメ10-1','ミナトク','ロッポンギ','6丁目10-1','港区','六本木'],
       ['UNIQLO Kinshicho','UQ-TKY-010','UNIQLO KINSHICHO','3-1-2 Kotobashi','','','130-0022','Sumida-ku','13','JP','+81356379001','','ユニクロ キンシチョウ','ユニクロ キンシチョウテン','ユニクロ錦糸町店','3チョウメ1-2','スミダク','コウトウバシ','3丁目1-2','墨田区','江東橋']
     ];
+    // Japanese building names for the sample rows that have an English building (AddressLine2)
+    const BUILDING_JA = {
+      'Ginza Komatsu East': ['ギンザコマツ ヒガシカン', '銀座小松 東館'], 'MI Shinjuku Bldg': ['エムアイ シンジュクビル', 'MI新宿ビル'],
+      'With Harajuku': ['ウィズ ハラジュク', 'ウィズ原宿'], 'Shibuya Prime': ['シブヤ プライム', '渋谷プライム'],
+      'Ikebukuro Tobu 9-10F': ['イケブクロ トウブ 9-10カイ', '池袋東武 9-10階'], 'Yoshiike Main Bldg': ['ヨシイケ ホンテンビル', '吉池本店ビル'],
+      'LaLaport Toyosu': ['ララポート トヨス', 'ららぽーと豊洲'], 'Roppongi Hills': ['ロッポンギ ヒルズ', '六本木ヒルズ']
+    };
+    SAMPLE_VALID.forEach(r => { const b = BUILDING_JA[r[4]]; if (b) r.push(b[0], b[1]); });
     const SAMPLE_ERRORS = [
       ['Ginza Store','JP-1001','ADYEN GINZA','4-6-16 Ginza','','','104-0061','Chuo-ku','13','JP','+81335671234','','アディエン ギンザ','アディエン ギンザテン','アディエン銀座店','4チョウメ6-16','チュウオウク','ギンザ','4丁目6-16','中央区','銀座'],
       ['Sapporo Store','JP-1002','ADYEN SAPPORO','3-1 Kita 5-jo Nishi','','','060-0005','Sapporo-shi Chuo-ku','1','JP','+81112345678','','アディエン サッポロ','ｱﾃﾞｨｴﾝ ｻｯﾎﾟﾛﾃﾝ','アディエン札幌店','キタ5ジョウニシ3-1','サッポロシチュウオウク','','北5条西3-1','札幌市中央区',''],
@@ -5471,12 +5493,12 @@ class Component extends DCLogic {
     const showLine3 = (s.jpLines || 0) >= 2 || !!str(jf.addr3);
     const showLine2 = (s.jpLines || 0) >= 1 || !!str(jf.addr2) || showLine3;
     const ORDER = jpByField
-      ? ['ref','desc','nameKanji','nameKana','shopper','shopperKana','postal','state','city','cityKanji','cityKana','districtKanji','districtKana','addr1','streetKanji','streetKana','addr2','addr3','phone']
-      : ['ref','desc','shopper','shopperKana','postal','state','city','addr1','addr2','addr3','phone','nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'];
+      ? ['ref','desc','nameKanji','nameKana','shopper','shopperKana','postal','state','city','cityKanji','cityKana','districtKanji','districtKana','addr1','streetKanji','streetKana','addr2','buildingKanji','buildingKana','addr3','phone']
+      : ['ref','desc','shopper','shopperKana','postal','state','city','addr1','addr2','addr3','phone','nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana','buildingKanji','buildingKana'];
     const SEC_KEYS = {
       gen: { title: 'General information', keys: ['ref','desc','shopper','shopperKana'], req: ['desc','shopper','shopperKana'] },
       addr: { title: 'Store address', keys: ['postal','state','city','addr1','addr2','addr3','phone'], req: ['postal','state','city','addr1','phone'] },
-      jp: { title: 'Japanese store details', keys: ['nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'], req: ['nameKanji','nameKana'] }
+      jp: { title: 'Japanese store details', keys: ['nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana','buildingKanji','buildingKana'], req: ['nameKanji','nameKana'] }
     };
     const secOf = (k) => Object.keys(SEC_KEYS).find(id => SEC_KEYS[id].keys.indexOf(k) !== -1) || null;
     const secOpen = Object.assign({ gen: true }, s.jpSec || {});
@@ -5526,8 +5548,8 @@ class Component extends DCLogic {
     });
     const created = s.jpCreated || SEED_CREATED;
     const prefLabel = (code) => { const p = PREF[code]; return p ? p.en + ' (' + code + ')' : str(code); };
-    const jaAddrKanji = (st) => { const p = PREF[st.state] || {}; return '\u3012' + st.postal + ' ' + [p.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join(''); };
-    const jaAddrKana = (st) => { const p = PREF[st.state] || {}; return [p.kana, st.cityKana, st.districtKana, st.streetKana].filter(Boolean).join(' '); };
+    const jaAddrKanji = (st) => { const p = PREF[st.state] || {}; return '\u3012' + st.postal + ' ' + [p.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join('') + (st.buildingKanji ? ' ' + st.buildingKanji : ''); };
+    const jaAddrKana = (st) => { const p = PREF[st.state] || {}; return [p.kana, st.cityKana, st.districtKana, st.streetKana, st.buildingKana].filter(Boolean).join(' '); };
     const jpsSel = created.find(x => x.id === s.jpsStoreId) || null;
     const openEdit = (id) => this.setState({ jpsMenu: null, jpEdit: { id, vals: {}, tried: false } });
 
@@ -5554,7 +5576,7 @@ class Component extends DCLogic {
     const edOrig = ed ? (created.find(x => x.id === ed.id) || null) : null;
     const edVals = (ed && ed.vals) || {};
     const edCur = edOrig ? Object.assign({}, edOrig, edVals) : {};
-    const EDIT_KEYS = ['desc','postal','state','city','addr1','addr2','addr3','phone','extRef','nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'];
+    const EDIT_KEYS = ['desc','postal','state','city','addr1','addr2','addr3','phone','extRef','nameKanji','nameKana','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana','buildingKanji','buildingKana'];
     const edAll = edOrig ? validateStore(edCur, false) : {};
     const edErrs = {};
     EDIT_KEYS.forEach(k => { if (edAll[k]) edErrs[k] = edAll[k]; });
@@ -5576,7 +5598,7 @@ class Component extends DCLogic {
     };
     const edSummary = ed && ed.tried ? EDIT_KEYS.filter(k => edErrs[k]) : [];
     const edPref = PREF[edCur.state] || null;
-    const ADDR_KEYS = ['postal','state','city','addr1','addr2','addr3','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana'];
+    const ADDR_KEYS = ['postal','state','city','addr1','addr2','addr3','cityKanji','cityKana','districtKanji','districtKana','streetKanji','streetKana','buildingKanji','buildingKana'];
 
     return {
       isJpStores: s.view === 'jpstores',
@@ -5711,7 +5733,10 @@ class Component extends DCLogic {
           efld('districtKana', { label: 'District (Katakana)', lang: 'ja' }) ] },
         { desc: 'Optional. Block and building number, for example 1丁目1-1.', cells: [
           efld('streetKanji', { label: 'Street (Kanji)', lang: 'ja' }),
-          efld('streetKana', { label: 'Street (Katakana)', lang: 'ja' }) ] }
+          efld('streetKana', { label: 'Street (Katakana)', lang: 'ja' }) ] },
+        { desc: 'Optional. Building name, floor and room number, for example 渋谷ビル3階.', cells: [
+          efld('buildingKanji', { label: 'Building (Kanji)', lang: 'ja' }),
+          efld('buildingKana', { label: 'Building (Katakana)', lang: 'ja' }) ] }
       ],
       jpePrefPicked: !!edPref,
       jpePrefKanji: edPref ? edPref.kanji : '',
@@ -5776,7 +5801,7 @@ class Component extends DCLogic {
             { label: 'Store reference', value: st.ref || 'Generated when the store is created' },
             { label: 'Store name', value: [st.nameKanji, st.nameKana].filter(Boolean).join('\n'), lang: 'ja' },
             { label: 'Address', value: [st.addr1, st.addr2, st.addr3].filter(Boolean).join(', ') + '\n' + [st.postal, st.city + ',', p.en].filter(Boolean).join(' ') + ', Japan' },
-            { label: 'Japanese address', value: '\u3012' + st.postal + ' ' + [p.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join(''), lang: 'ja' },
+            { label: 'Japanese address', value: '\u3012' + st.postal + ' ' + [p.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join('') + (st.buildingKanji ? ' ' + st.buildingKanji : ''), lang: 'ja' },
             { label: 'Phone number', value: fmtPhone(st.phone) }
           ],
           source: st.source === 'CSV' ? 'From CSV' : 'Added manually',
@@ -5797,6 +5822,8 @@ class Component extends DCLogic {
             { label: 'District (Katakana)', value: st.districtKana, lang: 'ja' },
             { label: 'Street (Kanji)', value: st.streetKanji, lang: 'ja' },
             { label: 'Street (Katakana)', value: st.streetKana, lang: 'ja' },
+            { label: 'Building (Kanji)', value: st.buildingKanji, lang: 'ja' },
+            { label: 'Building (Katakana)', value: st.buildingKana, lang: 'ja' },
             { label: 'Shopper statement (Katakana)', value: st.shopperKana, lang: 'ja' }
           ],
           remove: () => this.setState({ jpStores: stores.filter((_, j) => j !== i), jpOpenRow: null })
@@ -5814,7 +5841,7 @@ class Component extends DCLogic {
       ].concat(jpMixed ? [{ key: 'source', label: 'Source', width: '120px' }] : [], [{ key: 'act', label: '', width: '48px' }]),
       jpListRows: stores.map((st, i) => {
         const gp = PREF[st.state] || { en: '', kanji: '' };
-        const jaAddr = [st.postal ? '\u3012' + st.postal : '', [gp.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join('')].filter(Boolean).join(' ');
+        const jaAddr = [st.postal ? '\u3012' + st.postal : '', [gp.kanji, st.cityKanji, st.districtKanji, st.streetKanji].filter(Boolean).join('') + (st.buildingKanji ? ' ' + st.buildingKanji : '')].filter(Boolean).join(' ');
         const enAddr = [[st.addr1, st.addr2, st.addr3].filter(Boolean).join(', '), st.city, gp.en].filter(Boolean).join(', ');
         return {
           attr: String(i + 1),
@@ -5836,7 +5863,7 @@ class Component extends DCLogic {
       openJpPending: (row) => {
         const idx = (parseInt(row && row.attr, 10) || 1) - 1;
         const st = stores[idx]; if (!st) return;
-        const f = { ref: st.ref || '', desc: st.desc || '', shopper: st.shopper || '', shopperKana: st.shopperKana || '', nameKanji: st.nameKanji || '', nameKana: st.nameKana || '', postal: st.postal || '', state: st.state || '', city: st.city || '', cityKanji: st.cityKanji || '', cityKana: st.cityKana || '', districtKanji: st.districtKanji || '', districtKana: st.districtKana || '', addr1: st.addr1 || '', streetKanji: st.streetKanji || '', streetKana: st.streetKana || '', addr2: st.addr2 || '', phone: st.phone || '' };
+        const f = { ref: st.ref || '', desc: st.desc || '', shopper: st.shopper || '', shopperKana: st.shopperKana || '', nameKanji: st.nameKanji || '', nameKana: st.nameKana || '', postal: st.postal || '', state: st.state || '', city: st.city || '', cityKanji: st.cityKanji || '', cityKana: st.cityKana || '', districtKanji: st.districtKanji || '', districtKana: st.districtKana || '', addr1: st.addr1 || '', streetKanji: st.streetKanji || '', streetKana: st.streetKana || '', buildingKanji: st.buildingKanji || '', buildingKana: st.buildingKana || '', addr2: st.addr2 || '', phone: st.phone || '' };
         this.setState({ jpDrawerOpen: true, jpEditIdx: idx, jpEditId: null, jpEditName: st.desc || 'Store', jpForm: f, jpTried: false, jpBanner: null, jpLines: (st.addr2 ? 1 : 0), jpSec: {} });
       },
 
@@ -5850,9 +5877,9 @@ class Component extends DCLogic {
       jpFillValid: (e) => {
         prevent(e);
         const UNIQLO_EX = [
-          { desc:'UNIQLO Ginza', shopper:'UNIQLO GINZA', shopperKana:'ユニクロ ギンザ', nameKanji:'ユニクロ銀座店', nameKana:'ユニクロ ギンザテン', postal:'104-0061', state:'13', city:'Chuo-ku', cityKanji:'中央区', cityKana:'チュウオウク', districtKanji:'銀座', districtKana:'ギンザ', addr1:'6-9-5 Ginza', streetKanji:'6丁目9-5', streetKana:'6チョウメ9-5', addr2:'Ginza Komatsu East', phone:'3 6252 5181' },
-          { desc:'UNIQLO Shinjuku Honten', shopper:'UNIQLO SHINJUKU', shopperKana:'ユニクロ シンジュク', nameKanji:'ユニクロ新宿本店', nameKana:'ユニクロ シンジュクホンテン', postal:'160-0022', state:'13', city:'Shinjuku-ku', cityKanji:'新宿区', cityKana:'シンジュクク', districtKanji:'新宿', districtKana:'シンジュク', addr1:'3-29-1 Shinjuku', streetKanji:'3丁目29-1', streetKana:'3チョウメ29-1', addr2:'MI Shinjuku Bldg', phone:'3 6273 2010' },
-          { desc:'UNIQLO Harajuku', shopper:'UNIQLO HARAJUKU', shopperKana:'ユニクロ ハラジュク', nameKanji:'ユニクロ原宿店', nameKana:'ユニクロ ハラジュクテン', postal:'150-0001', state:'13', city:'Shibuya-ku', cityKanji:'渋谷区', cityKana:'シブヤク', districtKanji:'神宮前', districtKana:'ジングウマエ', addr1:'1-14-30 Jingumae', streetKanji:'1丁目14-30', streetKana:'1チョウメ14-30', addr2:'With Harajuku B1-1F', phone:'3 6438 9500' }
+          { desc:'UNIQLO Ginza', shopper:'UNIQLO GINZA', shopperKana:'ユニクロ ギンザ', nameKanji:'ユニクロ銀座店', nameKana:'ユニクロ ギンザテン', postal:'104-0061', state:'13', city:'Chuo-ku', cityKanji:'中央区', cityKana:'チュウオウク', districtKanji:'銀座', districtKana:'ギンザ', addr1:'6-9-5 Ginza', streetKanji:'6丁目9-5', streetKana:'6チョウメ9-5', addr2:'Ginza Komatsu East', buildingKanji:'銀座小松 東館', buildingKana:'ギンザコマツ ヒガシカン', phone:'3 6252 5181' },
+          { desc:'UNIQLO Shinjuku Honten', shopper:'UNIQLO SHINJUKU', shopperKana:'ユニクロ シンジュク', nameKanji:'ユニクロ新宿本店', nameKana:'ユニクロ シンジュクホンテン', postal:'160-0022', state:'13', city:'Shinjuku-ku', cityKanji:'新宿区', cityKana:'シンジュクク', districtKanji:'新宿', districtKana:'シンジュク', addr1:'3-29-1 Shinjuku', streetKanji:'3丁目29-1', streetKana:'3チョウメ29-1', addr2:'MI Shinjuku Bldg', buildingKanji:'MI新宿ビル', buildingKana:'エムアイ シンジュクビル', phone:'3 6273 2010' },
+          { desc:'UNIQLO Harajuku', shopper:'UNIQLO HARAJUKU', shopperKana:'ユニクロ ハラジュク', nameKanji:'ユニクロ原宿店', nameKana:'ユニクロ ハラジュクテン', postal:'150-0001', state:'13', city:'Shibuya-ku', cityKanji:'渋谷区', cityKana:'シブヤク', districtKanji:'神宮前', districtKana:'ジングウマエ', addr1:'1-14-30 Jingumae', streetKanji:'1丁目14-30', streetKana:'1チョウメ14-30', addr2:'With Harajuku B1-1F', buildingKanji:'ウィズ原宿 B1-1F', buildingKana:'ウィズ ハラジュク B1-1F', phone:'3 6438 9500' }
         ];
         this.setState({ jpForm: Object.assign({}, UNIQLO_EX[stores.length % UNIQLO_EX.length]), jpTried: false });
       },
@@ -5921,7 +5948,10 @@ class Component extends DCLogic {
         group('street', 'Chōme and Banchi', 'Separate chōme, banchi and gō numbers with hyphens.', [
           row('addr1', 'en', 'Chōme and Banchi', { placeholder: 'e.g. 1-2-3' }),
           row('streetKanji', 'kanji', 'Chōme and Banchi', { placeholder: '1丁目1-3' }),
-          row('streetKana', 'kana', 'Chōme and Banchi', { placeholder: '1チョウメ2-3' }) ])
+          row('streetKana', 'kana', 'Chōme and Banchi', { placeholder: '1チョウメ2-3' }) ]),
+        group('building', 'Building name/Floor/Room number (optional)', 'Kanji and Katakana are optional.', [
+          row('buildingKanji', 'kanji', 'Building name/Floor/Room number', { placeholder: '渋谷ビル3階' }),
+          row('buildingKana', 'kana', 'Building name/Floor/Room number', { placeholder: 'シブヤビル 3カイ' }) ])
       ],
       jpExtraLines: [
         showLine2 ? field('addr2', { label: 'Building name/Floor/Room number (optional)', desc: 'For example, building name, floor or unit.' }) : null,
@@ -5973,7 +6003,11 @@ class Component extends DCLogic {
         field('streetKanji', { label: 'Kanji', placeholder: '6丁目9-5', lang: 'ja' }),
         field('streetKana', { label: 'Katakana', placeholder: '6チョウメ9-5', lang: 'ja' })
       ],
-      jpcBuilding: field('addr2', { label: 'Building name/Floor/Room number (optional)' }),
+      jpcBuilding: field('addr2', { label: 'English', placeholder: 'Ginza Komatsu East 3F' }),
+      jpcBuildingJa: [
+        field('buildingKanji', { label: 'Kanji', placeholder: '銀座小松 東館3階', lang: 'ja' }),
+        field('buildingKana', { label: 'Katakana', placeholder: 'ギンザコマツ ヒガシカン 3カイ', lang: 'ja' })
+      ],
       jpPostal: field('postal', { placeholder: '150-0043' }),
       jpPostal3: nfkc(str(jf.postal)).replace(/[^0-9]/g, '').slice(0, 3),
       jpPostal4: nfkc(str(jf.postal)).replace(/[^0-9]/g, '').slice(3, 7),
@@ -6002,7 +6036,10 @@ class Component extends DCLogic {
           field('districtKana', { label: 'District/Town area (Katakana)', placeholder: 'ドウゲンザカ', lang: 'ja' }) ] },
         { desc: 'Optional. Separate chōme, banchi and gō numbers with hyphens, for example 1丁目1-3.', cells: [
           field('streetKanji', { label: 'Chōme and Banchi (Kanji)', placeholder: '1丁目1-3', lang: 'ja' }),
-          field('streetKana', { label: 'Chōme and Banchi (Katakana)', placeholder: '1チョウメ1-3', lang: 'ja' }) ] }
+          field('streetKana', { label: 'Chōme and Banchi (Katakana)', placeholder: '1チョウメ1-3', lang: 'ja' }) ] },
+        { desc: 'Optional. Building name, floor and room number, for example 渋谷ビル3階.', cells: [
+          field('buildingKanji', { label: 'Building name/Floor/Room number (Kanji)', placeholder: '渋谷ビル3階', lang: 'ja' }),
+          field('buildingKana', { label: 'Building name/Floor/Room number (Katakana)', placeholder: 'シブヤビル 3カイ', lang: 'ja' }) ] }
       ],
       jpPrefDd: prefDd,
       jpPrefValue: jf.state || '',
@@ -6066,14 +6103,16 @@ class Component extends DCLogic {
           districtKana: 'Optional. District in full-width Katakana.',
           streetKanji: 'Optional. Street in Kanji, for example 1\u4e01\u76ee1-1.',
           cityKanji: 'Optional. City in Kanji, for example \u6e0b\u8c37\u533a.',
-          districtKanji: 'Optional. District in Kanji, for example \u9053\u7384\u5742.'
+          districtKanji: 'Optional. District in Kanji, for example \u9053\u7384\u5742.',
+          buildingKana: 'Optional. Building name, floor and room number in full-width Katakana.',
+          buildingKanji: 'Optional. Building name, floor and room number in Kanji, for example \u6e0b\u8c37\u30d3\u30eb3\u968e.'
         },
         restrictions: 'CSV file in UTF-8 or Shift_JIS, up to 100 KB, one store per row',
         maxBytes: 100 * 1024,
         fallbackEncoding: 'shift_jis', fallbackLabel: 'Shift_JIS',
         // downloadable template matches the official Adyen JP example: API column names + one example row
         templateHeader: FIELDS.map(f => f.api),
-        templateRow: ['Flagship Store', '0001', 'MyCompany', '1-1-1 Dogenzaka', '', '', '150-0043', 'Shibuya', '13', 'JP', '+81312345678', '', '\u30a2\u30c7\u30a3\u30a8\u30f3', '\u30a2\u30c7\u30a3\u30a8\u30f3', '\u6f22\u5b57', '\u30c9\u30a6\u30b2\u30f3\u30b6', '\u30b7\u30d6\u30e4', '\u30c9\u30a6\u30b2\u30f3\u30b6', '\u9053\u7384\u5742', '\u6e0b\u8c37', '\u9053\u7384\u5742'],
+        templateRow: ['Flagship Store', '0001', 'MyCompany', '1-1-1 Dogenzaka', '', '', '150-0043', 'Shibuya', '13', 'JP', '+81312345678', '', '\u30a2\u30c7\u30a3\u30a8\u30f3', '\u30a2\u30c7\u30a3\u30a8\u30f3', '\u6f22\u5b57', '\u30c9\u30a6\u30b2\u30f3\u30b6', '\u30b7\u30d6\u30e4', '\u30c9\u30a6\u30b2\u30f3\u30b6', '\u9053\u7384\u5742', '\u6e0b\u8c37', '\u9053\u7384\u5742', '', ''],
         // prefecture reference: State code + English name for all 47 prefectures
         prefReference: [['State', 'Prefecture']].concat(PREFS.map(p => [p[0], p[1]])),
         sampleValid: SAMPLE_VALID, sampleErrors: SAMPLE_ERRORS, sampleBig: SAMPLE_BIG, sampleBigFix: SAMPLE_BIG_FIX,
@@ -6595,7 +6634,7 @@ class Component extends DCLogic {
         if (e) e.preventDefault();
         const vsv = s.storeView;
         if (vsv && vsv.country === 'Japan') {
-          const f = { ref: vsv.code || '', desc: vsv.name || '', shopper: vsv.shopper || 'UNIQLO', shopperKana: vsv.shopperKana || 'ユニクロ', nameKanji: vsv.nameKanji || '', nameKana: vsv.nameKana || '', postal: vsv.zip || '', state: '13', city: vsv.city || '', cityKanji: vsv.cityKanji || '', cityKana: vsv.cityKana || '', districtKanji: vsv.districtKanji || '', districtKana: vsv.districtKana || '', addr1: vsv.addr1 || vsv.street || '', streetKanji: vsv.streetKanji || '', streetKana: vsv.streetKana || '', addr2: vsv.addr2 || '', phone: vsv.phone || '' };
+          const f = { ref: vsv.code || '', desc: vsv.name || '', shopper: vsv.shopper || 'UNIQLO', shopperKana: vsv.shopperKana || 'ユニクロ', nameKanji: vsv.nameKanji || '', nameKana: vsv.nameKana || '', postal: vsv.zip || '', state: '13', city: vsv.city || '', cityKanji: vsv.cityKanji || '', cityKana: vsv.cityKana || '', districtKanji: vsv.districtKanji || '', districtKana: vsv.districtKana || '', addr1: vsv.addr1 || vsv.street || '', streetKanji: vsv.streetKanji || '', streetKana: vsv.streetKana || '', buildingKanji: vsv.buildingKanji || '', buildingKana: vsv.buildingKana || '', addr2: vsv.addr2 || '', phone: vsv.phone || '' };
           this.setState({ hdrMenuOpen: false, jpDrawerOpen: true, jpEditId: vsv.code || 'store', jpEditName: vsv.name, jpForm: f, jpTried: false, jpBanner: null, jpLines: (vsv.addr2 ? 1 : 0), jpSec: {} });
           return;
         }
