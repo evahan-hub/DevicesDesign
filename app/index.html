@@ -52,7 +52,7 @@
 <link rel="stylesheet" href="../_ds/px-design-system-25da7e27-3560-4727-ad22-c443a79dda21/styles.css">
 <script>
 (function(){
-  var src = '_ds/px-design-system-25da7e27-3560-4727-ad22-c443a79dda21/_ds_bundle.js';
+  var src = '../_ds/px-design-system-25da7e27-3560-4727-ad22-c443a79dda21/_ds_bundle.js';
   function go(){ if (document.querySelector('script[src*="_ds_bundle"]')) return; var el = document.createElement('script'); el.src = src; document.head.appendChild(el); }
   if (window.React) { go(); }
   else { var t = setInterval(function(){ if (window.React) { clearInterval(t); go(); } }, 10); }
@@ -4213,7 +4213,7 @@ class Component extends DCLogic {
     if (this._dsHealed) return;
     if (document.querySelector('script[src*="_ds_bundle"]')) return;
     this._dsHealed = true;
-    const src = '_ds/px-design-system-25da7e27-3560-4727-ad22-c443a79dda21/_ds_bundle.js';
+    const src = '../_ds/px-design-system-25da7e27-3560-4727-ad22-c443a79dda21/_ds_bundle.js';
     const el = document.createElement('script');
     el.src = src + '?reheal=1';
     el.onload = () => this.forceUpdate();
